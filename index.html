@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070d0a" />
+  <title>Felt & Stack — Poker Buy-In Counter</title>
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.bottom-0{bottom:0}.left-3{left:.75rem}.top-0{top:0}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.-mr-2{margin-right:-.5rem}.-mt-1\.5{margin-top:-.375rem}.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-3\.5{margin-bottom:.875rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.max-h-72{max-height:18rem}.w-1\.5{width:.375rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[4\.5rem\]{min-width:4.5rem}.max-w-3xl{max-width:48rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-\[1\.3fr_1\.3fr_1fr\]{grid-template-columns:1.3fr 1.3fr 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-white\/\[0\.06\]>:not([hidden])~:not([hidden]){border-color:hsla(0,0%,100%,.06)}.divide-white\/\[0\.08\]>:not([hidden])~:not([hidden]){border-color:hsla(0,0%,100%,.08)}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-rose-500\/35{border-color:rgba(244,63,94,.35)}.border-white\/\[0\.06\]{border-color:hsla(0,0%,100%,.06)}.border-white\/\[0\.08\]{border-color:hsla(0,0%,100%,.08)}.border-white\/\[0\.12\]{border-color:hsla(0,0%,100%,.12)}.border-white\/\[0\.14\]{border-color:hsla(0,0%,100%,.14)}.border-white\/\[0\.1\]{border-color:hsla(0,0%,100%,.1)}.bg-\[\#070d0a\]{--tw-bg-opacity:1;background-color:rgb(7 13 10/var(--tw-bg-opacity,1))}.bg-\[\#0f1a14\]{--tw-bg-opacity:1;background-color:rgb(15 26 20/var(--tw-bg-opacity,1))}.bg-\[\#0f1a14\]\/90{background-color:rgba(15,26,20,.9)}.bg-\[\#0f1a14\]\/95{background-color:rgba(15,26,20,.95)}.bg-\[\#d4af37\]{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.bg-\[\#d4af37\]\/15{background-color:rgba(212,175,55,.15)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-transparent{background-color:transparent}.bg-white\/\[0\.04\]{background-color:hsla(0,0%,100%,.04)}.bg-white\/\[0\.06\]{background-color:hsla(0,0%,100%,.06)}.bg-white\/\[0\.08\]{background-color:hsla(0,0%,100%,.08)}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-\[calc\(0\.75rem\+env\(safe-area-inset-bottom\)\)\]{padding-bottom:calc(.75rem + env(safe-area-inset-bottom))}.pl-4{padding-left:1rem}.pl-7{padding-left:1.75rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-normal{letter-spacing:0}.tracking-tight{letter-spacing:-.025em}.text-\[\#070d0a\]{--tw-text-opacity:1;color:rgb(7 13 10/var(--tw-text-opacity,1))}.text-\[\#93a39a\]{--tw-text-opacity:1;color:rgb(147 163 154/var(--tw-text-opacity,1))}.text-\[\#c9a3a3\]{--tw-text-opacity:1;color:rgb(201 163 163/var(--tw-text-opacity,1))}.text-\[\#d4af37\]{--tw-text-opacity:1;color:rgb(212 175 55/var(--tw-text-opacity,1))}.text-\[\#f3f6f4\]{--tw-text-opacity:1;color:rgb(243 246 244/var(--tw-text-opacity,1))}.text-\[\#f3f6f4\]\/90{color:rgba(243,246,244,.9)}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-\[\#8a9a91\]::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(138 154 145/var(--tw-placeholder-opacity,1))}.placeholder-\[\#8a9a91\]::placeholder{--tw-placeholder-opacity:1;color:rgb(138 154 145/var(--tw-placeholder-opacity,1))}.opacity-40{opacity:.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_0_8px_rgba\(52\2c 211\2c 153\2c 0\.85\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(52\2c 211\2c 153\2c 0\.85\)\]{--tw-shadow:0 0 8px rgba(52,211,153,.85);--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_4px_14px_-4px_rgba\(212\2c 175\2c 55\2c 0\.5\)\]{--tw-shadow:0 4px 14px -4px rgba(212,175,55,.5);--tw-shadow-colored:0 4px 14px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_6px_18px_-6px_rgba\(16\2c 185\2c 129\2c 0\.5\)\]{--tw-shadow:0 6px 18px -6px rgba(16,185,129,.5);--tw-shadow-colored:0 6px 18px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_6px_20px_-6px_rgba\(212\2c 175\2c 55\2c 0\.45\)\]{--tw-shadow:0 6px 20px -6px rgba(212,175,55,.45);--tw-shadow-colored:0 6px 20px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.\[overflow-wrap\:anywhere\]{overflow-wrap:anywhere}.selection\:bg-emerald-500\/25 ::-moz-selection{background-color:rgba(16,185,129,.25)}.selection\:bg-emerald-500\/25 ::selection{background-color:rgba(16,185,129,.25)}.selection\:text-emerald-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:text-emerald-200 ::selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:bg-emerald-500\/25::-moz-selection{background-color:rgba(16,185,129,.25)}.selection\:bg-emerald-500\/25::selection{background-color:rgba(16,185,129,.25)}.selection\:text-emerald-200::-moz-selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.selection\:text-emerald-200::selection{--tw-text-opacity:1;color:rgb(167 243 208/var(--tw-text-opacity,1))}.first\:mt-0:first-child{margin-top:0}.hover\:border-rose-500\/30:hover{border-color:rgba(244,63,94,.3)}.hover\:border-white\/\[0\.16\]:hover{border-color:hsla(0,0%,100%,.16)}.hover\:border-white\/\[0\.2\]:hover{border-color:hsla(0,0%,100%,.2)}.hover\:bg-\[\#13221a\]:hover{--tw-bg-opacity:1;background-color:rgb(19 34 26/var(--tw-bg-opacity,1))}.hover\:bg-\[\#d4af37\]\/25:hover{background-color:rgba(212,175,55,.25)}.hover\:bg-\[\#e0bf54\]:hover{--tw-bg-opacity:1;background-color:rgb(224 191 84/var(--tw-bg-opacity,1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/10:hover{background-color:rgba(244,63,94,.1)}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,.2)}.hover\:bg-rose-950\/25:hover{background-color:rgba(76,5,25,.25)}.hover\:bg-white\/\[0\.04\]:hover{background-color:hsla(0,0%,100%,.04)}.hover\:bg-white\/\[0\.06\]:hover{background-color:hsla(0,0%,100%,.06)}.hover\:bg-white\/\[0\.08\]:hover{background-color:hsla(0,0%,100%,.08)}.hover\:bg-white\/\[0\.12\]:hover{background-color:hsla(0,0%,100%,.12)}.hover\:bg-white\/\[0\.1\]:hover{background-color:hsla(0,0%,100%,.1)}.hover\:text-\[\#f3f6f4\]:hover{--tw-text-opacity:1;color:rgb(243 246 244/var(--tw-text-opacity,1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.focus\:border-\[\#d4af37\]\/60:focus{border-color:rgba(212,175,55,.6)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus-visible\:outline:focus-visible{outline-style:solid}.focus-visible\:outline-2:focus-visible{outline-width:2px}.focus-visible\:outline-\[\#d4af37\]:focus-visible{outline-color:#d4af37}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.aria-\[invalid\=true\]\:border-rose-400\/60[aria-invalid=true]{border-color:rgba(251,113,133,.6)}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-3{gap:.75rem}.sm\:p-5{padding:1.25rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style>
+  <!-- Inter is an optional enhancement: the page falls back to the system font when offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-obsidian: #070d0a;
+      --bg-card: #0f1a14;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --gold: #d4af37;
+      --text-primary: #f3f6f4;
+      --text-muted: #93a39a;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, input, select {
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background-color: var(--bg-obsidian);
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(16, 185, 129, 0.11) 0%, transparent 70%),
+        radial-gradient(circle at 85% 95%, rgba(212, 175, 55, 0.05) 0%, transparent 45%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--text-primary);
+      padding-bottom: calc(7.5rem + env(safe-area-inset-bottom));
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    .surface-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .surface-header {
+      background-color: rgba(7, 13, 10, 0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .surface-dock {
+      background-color: rgba(7, 13, 10, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .text-gold { color: var(--gold); }
+
+    /* Visible keyboard focus on dark felt */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .btn-spring {
+      transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 160ms ease,
+                  border-color 160ms ease,
+                  box-shadow 160ms ease,
+                  color 160ms ease,
+                  opacity 160ms ease;
+    }
+    .btn-spring:active:not(:disabled) { transform: scale(0.96); }
+
+    @keyframes buyin-flash {
+      0% {
+        box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+        border-color: rgba(212, 175, 55, 0.65);
+      }
+      100% {
+        box-shadow: 0 0 0 10px rgba(212, 175, 55, 0), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+    .flash-gold { animation: buyin-flash 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    @keyframes sheet-enter {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Native dialogs */
+    dialog.sheet {
+      width: min(calc(100% - 2rem), 28rem);
+      max-height: min(90vh, 46rem);
+      max-height: min(90dvh, 46rem);
+      overflow-y: auto;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 1rem;
+      background-color: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.8);
+    }
+    dialog.sheet.sheet-wide { width: min(calc(100% - 1.5rem), 38rem); }
+    dialog.sheet[open] { animation: sheet-enter 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    dialog.sheet::backdrop {
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* Toast (lives in the top layer so it also shows over dialogs) */
+    #toast {
+      position: fixed;
+      inset: auto auto calc(6.5rem + env(safe-area-inset-bottom)) 50%;
+      transform: translateX(-50%);
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      overflow: visible;
+      width: max-content;
+      max-width: calc(100vw - 2rem);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 180ms ease;
+    }
+    #toast.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .subtle-scroll::-webkit-scrollbar { width: 6px; }
+    .subtle-scroll::-webkit-scrollbar-track { background: transparent; }
+    .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/25 selection:text-emerald-200">
+
+  <!-- Screen-reader announcements for the running pot -->
+  <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
+
+  <!-- Sticky Overview Header -->
+  <header class="sticky top-0 z-30 surface-header">
+    <div class="mx-auto max-w-3xl px-4 py-4 sm:px-6">
+      <div class="flex items-center justify-between gap-4">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#93a39a]">
+            <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]"></span>
+            Total Table Pot
+          </div>
+          <div id="hero-total-pot" class="tabular-nums mt-0.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-gold leading-none">$0</div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div class="rounded-2xl border border-white/[0.08] bg-[#0f1a14]/90 px-3.5 py-2 sm:px-4 text-right">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#93a39a]">Buy-ins</div>
+            <div id="hero-total-buyins" class="tabular-nums text-lg sm:text-xl font-bold text-[#f3f6f4] leading-tight">0</div>
+          </div>
+          <div class="rounded-2xl border border-white/[0.08] bg-[#0f1a14]/90 px-3.5 py-2 sm:px-4 text-right">
+            <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#93a39a]">Players</div>
+            <div id="hero-total-players" class="tabular-nums text-lg sm:text-xl font-bold text-[#f3f6f4] leading-tight">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 pt-6 sm:px-6 space-y-6">
+
+    <!-- Buy-in amount for NEW buy-ins ($100, $200, $500, $1,000) -->
+    <section>
+      <div class="mb-3 flex items-center justify-between gap-2 px-1">
+        <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">Buy-in amount</span>
+        <span class="text-xs font-medium text-[#93a39a]">SGD · new buy-ins only</span>
+      </div>
+      <div id="buyin-segmented" role="radiogroup" aria-label="Amount for the next buy-in" class="surface-card grid grid-cols-4 gap-1.5 rounded-2xl p-1.5">
+        <button type="button" data-amount="10000" role="radio" aria-checked="true" class="preset-pill btn-spring tabular-nums rounded-lg py-3 text-sm sm:text-base font-bold">$100</button>
+        <button type="button" data-amount="20000" role="radio" aria-checked="false" class="preset-pill btn-spring tabular-nums rounded-lg py-3 text-sm sm:text-base font-bold">$200</button>
+        <button type="button" data-amount="50000" role="radio" aria-checked="false" class="preset-pill btn-spring tabular-nums rounded-lg py-3 text-sm sm:text-base font-bold">$500</button>
+        <button type="button" data-amount="100000" role="radio" aria-checked="false" class="preset-pill btn-spring tabular-nums rounded-lg py-3 text-sm sm:text-base font-bold">$1,000</button>
+      </div>
+    </section>
+
+    <!-- Add Player -->
+    <section class="surface-card rounded-2xl p-4 sm:p-5">
+      <form id="add-player-form" class="flex gap-2.5 sm:gap-3">
+        <input
+          id="player-name-input"
+          type="text"
+          maxlength="24"
+          autocomplete="off"
+          autocapitalize="words"
+          enterkeyhint="done"
+          aria-label="Player name"
+          placeholder="Player name (e.g. Alex)"
+          class="flex-1 min-w-0 rounded-xl border border-white/[0.1] bg-[#070d0a] px-4 py-3 text-base font-medium text-[#f3f6f4] placeholder-[#8a9a91] transition focus:border-[#d4af37]/60 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#d4af37]"
+        />
+        <button type="submit" class="btn-spring inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#d4af37] px-4 sm:px-6 py-3 text-sm font-bold text-[#070d0a] shadow-[0_6px_20px_-6px_rgba(212,175,55,0.45)] hover:bg-[#e0bf54] whitespace-nowrap">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add Player
+        </button>
+      </form>
+    </section>
+
+    <!-- Player cards -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">Active Players</h2>
+        <span class="text-xs text-[#93a39a]">Starts with 1 buy-in</span>
+      </div>
+
+      <div id="empty-state" class="surface-card rounded-2xl border-dashed border-white/[0.12] px-6 py-14 text-center">
+        <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] border border-white/[0.08] text-[#d4af37]">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
+        </div>
+        <h3 class="text-base font-semibold text-[#f3f6f4]">No players at the table</h3>
+        <p class="mt-1 text-sm text-[#93a39a]">Add a name above to deal them into the game.</p>
+      </div>
+
+      <div id="players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- Secondary actions -->
+    <section class="grid grid-cols-2 gap-2.5 pt-2">
+      <button id="toggle-log-btn" type="button" aria-expanded="false" aria-controls="activity-log-section" class="surface-card btn-spring flex h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-[#f3f6f4] hover:border-white/[0.16] hover:bg-[#13221a]">
+        <svg class="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <span>Activity (<span id="log-count" class="tabular-nums">0</span>)</span>
+      </button>
+
+      <button id="reset-modal-btn" type="button" class="surface-card btn-spring flex h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-rose-300 hover:border-rose-500/30 hover:bg-rose-950/25">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        Reset Table
+      </button>
+    </section>
+
+    <!-- Activity log -->
+    <section id="activity-log-section" class="hidden surface-card rounded-2xl overflow-hidden">
+      <div class="border-b border-white/[0.08] px-4 py-3.5 sm:px-5">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0">
+            <h3 class="text-sm font-semibold text-[#f3f6f4]">Activity log</h3>
+            <p class="mt-0.5 text-xs text-[#93a39a]">Undo reverses the newest entry first.</p>
+          </div>
+          <button id="log-copy-btn" type="button" class="btn-spring h-10 shrink-0 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3.5 text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Copy log</button>
+        </div>
+      </div>
+      <div id="activity-log-list" class="subtle-scroll max-h-72 overflow-y-auto divide-y divide-white/[0.06] px-4 py-1 sm:px-5 text-sm"></div>
+    </section>
+
+  </main>
+
+  <!-- Bottom dock: always reachable by thumb -->
+  <nav id="dock" aria-label="Table actions" class="fixed inset-x-0 bottom-0 z-40 surface-dock">
+    <div class="mx-auto grid max-w-3xl grid-cols-[1.3fr_1.3fr_1fr] gap-2.5 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
+      <button id="undo-btn" type="button" disabled class="surface-card btn-spring flex h-14 min-w-0 items-center gap-2.5 rounded-xl px-3.5 text-left hover:bg-[#13221a] disabled:opacity-40 disabled:pointer-events-none">
+        <svg class="h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        <span class="min-w-0 leading-tight">
+          <span class="block text-sm font-semibold text-[#f3f6f4]">Undo</span>
+          <span id="undo-label" class="block truncate text-xs text-[#93a39a]">Nothing to undo</span>
+        </span>
+      </button>
+
+      <button id="redo-btn" type="button" disabled class="surface-card btn-spring flex h-14 min-w-0 items-center gap-2.5 rounded-xl px-3.5 text-left hover:bg-[#13221a] disabled:opacity-40 disabled:pointer-events-none">
+        <svg class="h-4 w-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.13-9.36L23 10"></path></svg>
+        <span class="min-w-0 leading-tight">
+          <span class="block text-sm font-semibold text-[#f3f6f4]">Redo</span>
+          <span id="redo-label" class="block truncate text-xs text-[#93a39a]">Nothing to redo</span>
+        </span>
+      </button>
+
+      <button id="settle-btn" type="button" class="btn-spring flex h-14 items-center justify-center gap-2 rounded-xl bg-[#d4af37] px-3 text-sm font-bold text-[#070d0a] shadow-[0_6px_20px_-6px_rgba(212,175,55,0.45)] hover:bg-[#e0bf54]">
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
+        Settle up
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <div class="flex items-center gap-3 rounded-full border border-white/[0.12] bg-[#0f1a14]/95 py-1.5 pl-4 pr-2 text-sm font-medium text-[#f3f6f4] shadow-2xl backdrop-blur-md">
+      <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
+      <span id="toast-message" class="py-1.5">Done</span>
+      <button id="toast-undo" type="button" class="btn-spring hidden h-9 shrink-0 rounded-full bg-[#d4af37]/15 px-4 text-sm font-bold text-gold hover:bg-[#d4af37]/25">Undo</button>
+    </div>
+  </div>
+
+  <!-- Reset dialog -->
+  <dialog id="reset-dialog" class="sheet" aria-labelledby="reset-title" aria-describedby="reset-summary">
+    <div class="p-6">
+      <h2 id="reset-title" class="text-lg font-bold text-[#f3f6f4]">Reset the table?</h2>
+      <p id="reset-summary" class="mt-2 text-sm leading-relaxed text-[#93a39a]"></p>
+      <div class="mt-6 space-y-2.5">
+        <button id="cancel-reset" type="button" autofocus class="btn-spring w-full rounded-xl border border-white/[0.14] bg-white/[0.08] px-4 py-3.5 text-sm font-bold text-[#f3f6f4] hover:bg-white/[0.12]">Cancel, keep everything</button>
+        <button id="confirm-reset-counts" type="button" class="btn-spring w-full rounded-xl border border-white/[0.14] bg-transparent px-4 py-3 text-left hover:bg-white/[0.06]">
+          <span class="block text-sm font-bold text-[#f3f6f4]">New round, keep players</span>
+          <span class="mt-0.5 block text-xs text-[#93a39a]">Clears all buy-ins and final stacks. Everyone starts at 0.</span>
+        </button>
+        <button id="confirm-clear-all" type="button" class="btn-spring w-full rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-left hover:bg-rose-500/20">
+          <span class="block text-sm font-bold text-rose-300">Clear everyone</span>
+          <span class="mt-0.5 block text-xs text-[#c9a3a3]">Removes all players and their buy-ins.</span>
+        </button>
+      </div>
+      <p class="mt-4 text-xs text-[#93a39a]">You can undo a reset straight afterwards.</p>
+    </div>
+  </dialog>
+
+  <!-- Copy fallback dialog (only if sharing and clipboard both fail) -->
+  <dialog id="copy-dialog" class="sheet" aria-labelledby="copy-title">
+    <div class="p-6">
+      <h2 id="copy-title" class="text-lg font-bold text-[#f3f6f4]">Copy this message</h2>
+      <p class="mt-2 text-sm text-[#93a39a]">Your browser blocked automatic copying. Press and hold the text, choose Select all, then Copy.</p>
+      <textarea id="copy-text" readonly rows="9" aria-label="Message to copy" class="mt-4 w-full rounded-xl border border-white/[0.1] bg-[#070d0a] p-3 text-base leading-relaxed text-[#f3f6f4]"></textarea>
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <button id="copy-select" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.06] text-sm font-bold text-[#f3f6f4] hover:bg-white/[0.1]">Select all</button>
+        <button id="copy-done" type="button" class="btn-spring h-12 rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Settle-up dialog -->
+  <dialog id="settle-dialog" class="sheet sheet-wide" aria-labelledby="settle-title">
+    <div class="sticky top-0 z-10 border-b border-white/[0.08] bg-[#0f1a14]">
+     <div class="flex items-center justify-between gap-3 px-5 py-3">
+      <h2 id="settle-title" class="text-lg font-bold text-[#f3f6f4]">Settle up</h2>
+      <button id="settle-close" type="button" aria-label="Close settle up" class="btn-spring flex h-11 w-11 items-center justify-center rounded-lg text-[#93a39a] hover:bg-white/[0.06] hover:text-[#f3f6f4]">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+     </div>
+     <div id="settle-summary" class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-white/[0.06] px-5 py-2.5 text-sm"></div>
+    </div>
+
+    <div class="space-y-5 px-5 py-5">
+      <div id="settle-mode" role="radiogroup" aria-label="Settle-up method" class="grid grid-cols-2 gap-1.5 rounded-xl bg-[#070d0a] p-1.5 border border-white/[0.06]">
+        <button type="button" role="radio" data-mode="host" aria-checked="true" class="mode-pill btn-spring rounded-lg py-3 text-sm font-bold">Pay via host</button>
+        <button type="button" role="radio" data-mode="net" aria-checked="false" class="mode-pill btn-spring rounded-lg py-3 text-sm font-bold">Net transfers</button>
+      </div>
+      <p id="settle-hint" class="text-sm leading-relaxed text-[#93a39a]"></p>
+
+      <div id="host-row">
+        <label for="host-select" class="text-sm font-semibold text-[#f3f6f4]">Host (holds the money)</label>
+        <select id="host-select" class="mt-1.5 w-full rounded-xl border border-white/[0.1] bg-[#070d0a] px-4 py-3 text-base font-medium text-[#f3f6f4]"></select>
+      </div>
+
+      <div>
+        <div class="mb-1 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">
+          <span>Players</span>
+          <span>Final stack (SGD)</span>
+        </div>
+        <ul id="settle-list" class="divide-y divide-white/[0.08]"></ul>
+        <p class="mt-2 text-xs text-[#93a39a]">Enter what each player cashes out with, not their profit. Empty counts as $0.</p>
+      </div>
+
+      <p id="settle-check" class="flex items-start gap-2 text-sm leading-relaxed"></p>
+
+      <div id="settle-result" aria-live="polite"></div>
+
+      <div class="space-y-2.5 pt-1">
+        <button id="settle-copy" type="button" class="btn-spring h-12 w-full rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54] disabled:opacity-40 disabled:pointer-events-none">Copy settle-up (who pays whom)</button>
+        <button id="settle-copy-totals" type="button" class="btn-spring h-12 w-full rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08] disabled:opacity-40 disabled:pointer-events-none">Copy total buy-ins &amp; final stacks</button>
+        <div class="flex gap-2.5">
+          <button id="settle-share" type="button" class="btn-spring hidden h-12 flex-1 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08] disabled:opacity-40 disabled:pointer-events-none">Share&hellip;</button>
+          <button id="settle-clear" type="button" class="btn-spring h-12 flex-1 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Clear final stacks</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'felt_stack_v3_state';
+      var LEGACY_KEY = 'felt_stack_v2_state';
+      var ALLOWED_UNITS = [10000, 20000, 50000, 100000]; // cents
+      var MAX_HISTORY = 50;
+      var MAX_NAME = 24;
+      var MAX_CENTS = 1000000000;
+
+      // Money is stored as integer cents. Each player holds a list of buy-ins (cents each).
+      var state = {
+        buyInUnit: 10000,
+        players: [],   // { id, name, buyIns: [cents], cashOut: cents | null }
+        history: [],   // newest first: { id, time, text, full, snap: { players, buyInUnit } }
+        settle: { mode: 'host', hostId: null },
+        redo: []       // newest first: { entry, after: { players, buyInUnit } }; cleared by any new action
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      var heroTotalPot = $('hero-total-pot');
+      var heroTotalBuyins = $('hero-total-buyins');
+      var heroTotalPlayers = $('hero-total-players');
+      var srStatus = $('sr-status');
+      var presetPills = document.querySelectorAll('.preset-pill');
+      var addPlayerForm = $('add-player-form');
+      var playerNameInput = $('player-name-input');
+      var emptyState = $('empty-state');
+      var playersList = $('players-list');
+      var toggleLogBtn = $('toggle-log-btn');
+      var logCountEl = $('log-count');
+      var activityLogSection = $('activity-log-section');
+      var activityLogList = $('activity-log-list');
+      var undoBtn = $('undo-btn');
+      var undoLabel = $('undo-label');
+      var redoBtn = $('redo-btn');
+      var redoLabel = $('redo-label');
+      var logCopyBtn = $('log-copy-btn');
+      var settleBtn = $('settle-btn');
+      var resetBtn = $('reset-modal-btn');
+      var resetDialog = $('reset-dialog');
+      var resetSummary = $('reset-summary');
+      var confirmResetCounts = $('confirm-reset-counts');
+      var confirmClearAll = $('confirm-clear-all');
+      var cancelReset = $('cancel-reset');
+      var copyDialog = $('copy-dialog');
+      var copyText$ = $('copy-text');
+      var settleDialog = $('settle-dialog');
+      var settleClose = $('settle-close');
+      var settleMode = $('settle-mode');
+      var settleHint = $('settle-hint');
+      var hostRow = $('host-row');
+      var hostSelect = $('host-select');
+      var settleList = $('settle-list');
+      var settleCheck = $('settle-check');
+      var settleSummary = $('settle-summary');
+      var settleResult = $('settle-result');
+      var settleClear = $('settle-clear');
+      var settleCopy = $('settle-copy');
+      var settleShare = $('settle-share');
+      var settleCopyTotals = $('settle-copy-totals');
+      var toastEl = $('toast');
+      var toastMessage = $('toast-message');
+      var toastUndo = $('toast-undo');
+
+      var toastTimer = null;
+      var flashId = null;
+
+      /* ---------- helpers ---------- */
+
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      var nf0 = new Intl.NumberFormat('en-SG', { maximumFractionDigits: 0 });
+      var nf2 = new Intl.NumberFormat('en-SG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      function fmt(cents) {
+        var neg = cents < 0;
+        var a = Math.abs(cents);
+        var body = a % 100 === 0 ? nf0.format(a / 100) : nf2.format(a / 100);
+        return (neg ? '\u2212' : '') + '$' + body;
+      }
+
+      function fmtSigned(cents) {
+        return cents > 0 ? '+' + fmt(cents) : fmt(cents);
+      }
+
+      function sum(arr) {
+        var s = 0;
+        for (var i = 0; i < arr.length; i++) s += arr[i];
+        return s;
+      }
+
+      function plural(n, one, many) { return n === 1 ? one : many; }
+
+      // A player's list holds buy-ins (positive cents) and deductions (negative cents).
+      function totalIn(p) { return sum(p.buyIns); }
+      function buyInCount(p) { return p.buyIns.filter(function (a) { return a > 0; }).length; }
+      function totalPot() { return sum(state.players.map(totalIn)); }
+      function totalBuyIns() { return sum(state.players.map(buyInCount)); }
+
+      // Buy-ins first (smallest to largest), then deductions.
+      function groupAmounts(buyIns) {
+        var map = {};
+        buyIns.forEach(function (a) { map[a] = (map[a] || 0) + 1; });
+        return Object.keys(map).map(Number).sort(function (a, b) {
+          if ((a > 0) !== (b > 0)) return a > 0 ? -1 : 1;
+          return Math.abs(a) - Math.abs(b);
+        }).map(function (a) { return [a, map[a]]; });
+      }
+
+      function breakdownText(buyIns, sep) {
+        var g = groupAmounts(buyIns);
+        if (g.length < 2) return '';
+        return g.map(function (pair) {
+          return pair[0] > 0
+            ? pair[1] + ' \u00d7 ' + fmt(pair[0])
+            : '\u2212' + pair[1] + ' \u00d7 ' + fmt(-pair[0]);
+        }).join(sep);
+      }
+
+      function fmtTime(iso) {
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleString('en-SG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
+      }
+
+      function clonePlayers(players) {
+        return players.map(function (p) {
+          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), cashOut: p.cashOut };
+        });
+      }
+
+      function currentHost() {
+        var found = state.players.filter(function (p) { return p.id === state.settle.hostId; })[0];
+        return found || state.players[0] || null;
+      }
+
+      /* ---------- persistence (validates everything it reads) ---------- */
+
+      function cleanPlayer(p) {
+        if (!p || typeof p !== 'object') return null;
+        var name = typeof p.name === 'string' ? Array.from(p.name.trim()).slice(0, MAX_NAME).join('') : '';
+        if (!name) return null;
+        var id = typeof p.id === 'string' && p.id ? p.id.slice(0, 40) : uid();
+        var buyIns = Array.isArray(p.buyIns)
+          ? p.buyIns.filter(function (n) { return Number.isInteger(n) && n !== 0 && Math.abs(n) <= MAX_CENTS; })
+          : [];
+        var cashOut = Number.isInteger(p.cashOut) && p.cashOut >= 0 && p.cashOut <= MAX_CENTS ? p.cashOut : null;
+        return { id: id, name: name, buyIns: buyIns, cashOut: cashOut };
+      }
+
+      function cleanPlayers(list) {
+        return (Array.isArray(list) ? list : []).map(cleanPlayer).filter(Boolean);
+      }
+
+      function applyParsed(parsed) {
+        if (!parsed || typeof parsed !== 'object') return;
+        if (ALLOWED_UNITS.indexOf(parsed.buyInUnit) !== -1) state.buyInUnit = parsed.buyInUnit;
+        state.players = cleanPlayers(parsed.players);
+        if (Array.isArray(parsed.history)) {
+          state.history = parsed.history.map(function (h) {
+            if (!h || typeof h.text !== 'string' || !h.snap) return null;
+            var snapUnit = ALLOWED_UNITS.indexOf(h.snap.buyInUnit) !== -1 ? h.snap.buyInUnit : state.buyInUnit;
+            return {
+              id: typeof h.id === 'string' ? h.id : uid(),
+              time: typeof h.time === 'string' ? h.time : '',
+              text: h.text.slice(0, 120),
+              full: !!h.full,
+              snap: { players: cleanPlayers(h.snap.players), buyInUnit: snapUnit }
+            };
+          }).filter(Boolean).slice(0, MAX_HISTORY);
+        }
+        if (parsed.settle && typeof parsed.settle === 'object') {
+          if (parsed.settle.mode === 'host' || parsed.settle.mode === 'net') state.settle.mode = parsed.settle.mode;
+          if (typeof parsed.settle.hostId === 'string') state.settle.hostId = parsed.settle.hostId;
+        }
+      }
+
+      // Older versions saved { buyInUnit: dollars, players: [{ id, name, count }] }.
+      function migrateLegacy(old) {
+        if (!old || typeof old !== 'object') return;
+        var unit = ([100, 200, 500, 1000].indexOf(old.buyInUnit) !== -1 ? old.buyInUnit : 100) * 100;
+        state.buyInUnit = unit;
+        var players = Array.isArray(old.players) ? old.players : [];
+        state.players = players.map(function (p) {
+          var count = Number.isInteger(p && p.count) && p.count >= 0 && p.count <= 1000 ? p.count : 0;
+          var buyIns = [];
+          for (var i = 0; i < count; i++) buyIns.push(unit);
+          return cleanPlayer({ id: p && p.id, name: p && p.name, buyIns: buyIns, cashOut: null });
+        }).filter(Boolean);
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) { applyParsed(JSON.parse(raw)); return; }
+          var legacy = localStorage.getItem(LEGACY_KEY);
+          if (legacy) migrateLegacy(JSON.parse(legacy));
+        } catch (err) {
+          console.error('Could not read saved table:', err);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          console.error('Could not save table:', err);
+        }
+      }
+
+      /* ---------- history: strict newest-first undo ---------- */
+
+      // Call BEFORE changing state, so the snapshot is the state to return to.
+      function commit(text, opts) {
+        state.history.unshift({
+          id: uid(),
+          time: new Date().toISOString(),
+          text: text,
+          full: !!(opts && opts.full),
+          snap: { players: clonePlayers(state.players), buyInUnit: state.buyInUnit }
+        });
+        if (state.history.length > MAX_HISTORY) state.history.length = MAX_HISTORY;
+        state.redo = [];
+      }
+
+      function undo() {
+        var entry = state.history.shift();
+        if (!entry) return;
+        state.redo.unshift({ entry: entry, after: { players: clonePlayers(state.players), buyInUnit: state.buyInUnit } });
+        var restored = clonePlayers(entry.snap.players);
+        if (!entry.full) {
+          // Final stacks typed after this action must survive undoing the action.
+          var current = {};
+          state.players.forEach(function (p) { current[p.id] = p; });
+          restored.forEach(function (p) { if (current[p.id]) p.cashOut = current[p.id].cashOut; });
+        }
+        state.players = restored;
+        state.buyInUnit = entry.snap.buyInUnit;
+        showToast('Undid: ' + entry.text);
+        render();
+        if (settleDialog.open) { renderSettleRows(); updateSettle(); }
+      }
+
+      function redo() {
+        var r = state.redo.shift();
+        if (!r) return;
+        var restored = clonePlayers(r.after.players);
+        if (!r.entry.full) {
+          var current = {};
+          state.players.forEach(function (p) { current[p.id] = p; });
+          restored.forEach(function (p) { if (current[p.id]) p.cashOut = current[p.id].cashOut; });
+        }
+        state.players = restored;
+        state.buyInUnit = r.after.buyInUnit;
+        state.history.unshift(r.entry);
+        showToast('Redid: ' + r.entry.text);
+        render();
+        if (settleDialog.open) { renderSettleRows(); updateSettle(); }
+      }
+
+      /* ---------- toast ---------- */
+
+      function showToast(msg, opts) {
+        var withUndo = !!(opts && opts.undo) && state.history.length > 0;
+        toastMessage.textContent = msg;
+        toastUndo.classList.toggle('hidden', !withUndo);
+        try {
+          if (typeof toastEl.showPopover === 'function' && toastEl.matches(':popover-open')) toastEl.hidePopover();
+        } catch (e) { /* ignore */ }
+        // A modal dialog makes everything outside it inert, so while one is open
+        // the toast must live inside it or its Undo button can't be pressed.
+        var openDialogEl = document.querySelector('dialog.sheet[open]');
+        var wantedParent = openDialogEl || document.body;
+        if (toastEl.parentNode !== wantedParent) wantedParent.appendChild(toastEl);
+        try {
+          if (typeof toastEl.showPopover === 'function') toastEl.showPopover();
+        } catch (e) { /* popover unsupported: plain fixed element still works */ }
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(hideToast, withUndo ? 6000 : 2600);
+      }
+
+      function hideToast() {
+        toastEl.classList.remove('is-visible');
+        try {
+          if (typeof toastEl.hidePopover === 'function' && toastEl.matches(':popover-open')) toastEl.hidePopover();
+        } catch (e) { /* ignore */ }
+      }
+
+      /* ---------- dialogs ---------- */
+
+      function openDialog(d) {
+        if (typeof d.showModal === 'function') {
+          if (!d.open) d.showModal();
+        } else {
+          d.setAttribute('open', '');
+        }
+      }
+
+      function closeDialog(d) {
+        if (typeof d.close === 'function') d.close();
+        else d.removeAttribute('open');
+      }
+
+      [resetDialog, copyDialog, settleDialog].forEach(function (d) {
+        d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
+      });
+
+      /* ---------- sharing ---------- */
+
+      function copyViaClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
+        }
+        return Promise.resolve(false);
+      }
+
+      function copyViaSelection(text) {
+        try {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          var host = document.querySelector('dialog[open]') || document.body;
+          host.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          var selected = document.activeElement === ta && ta.selectionEnd - ta.selectionStart === text.length;
+          var ok = selected && document.execCommand('copy');
+          host.removeChild(ta);
+          return !!ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      function openCopyDialog(text) {
+        copyText$.value = text;
+        openDialog(copyDialog);
+        copyText$.focus();
+        copyText$.select();
+      }
+
+      // Default action: put the plain text on the clipboard, ready to paste into a chat.
+      function copyMessage(text, what) {
+        return copyViaClipboard(text).then(function (ok) {
+          if (!ok) ok = copyViaSelection(text);
+          if (ok) showToast('Copied ' + (what || 'the message') + '. Paste it into your group chat.');
+          else openCopyDialog(text);
+        });
+      }
+
+      // Optional: the phone's share sheet, sending only the text (never the page).
+      function systemShare(text) {
+        if (typeof navigator.share !== 'function') return copyMessage(text);
+        return navigator.share({ text: text }).then(
+          function () {},
+          function (err) {
+            if (err && err.name === 'AbortError') return;
+            return copyMessage(text);
+          }
+        );
+      }
+
+      function buildSummary() {
+        var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+        var n = totalBuyIns();
+        var lines = [
+          'Poker buy-ins \u00b7 ' + date,
+          'Pot: ' + fmt(totalPot()) + ' (' + n + ' ' + plural(n, 'buy-in', 'buy-ins') + ')',
+          ''
+        ];
+        state.players.forEach(function (p) {
+          var c = buyInCount(p);
+          var mix = breakdownText(p.buyIns, ', ');
+          lines.push(p.name + ': ' + c + ' ' + plural(c, 'buy-in', 'buy-ins') + ' \u00b7 ' + fmt(totalIn(p)) + (mix ? ' (' + mix + ')' : ''));
+        });
+        return lines.join('\n');
+      }
+
+      // Per-player buy-in vs final stack, plus the net, for the group chat.
+      function buildTotalsText() {
+        var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+        var t = settleTotals();
+        var lines = ['Poker buy-ins & final stacks \u00b7 ' + date, ''];
+        state.players.forEach(function (p) {
+          var net = stackOf(p) - totalIn(p);
+          lines.push(p.name + ': in ' + fmt(totalIn(p)) + ' \u00b7 out ' + fmt(stackOf(p)) + ' \u00b7 ' + (net > 0 ? '+' : net < 0 ? '\u2212' : '') + fmt(Math.abs(net)));
+        });
+        lines.push('');
+        lines.push('Total in: ' + fmt(t.pot) + ' \u00b7 Total out: ' + fmt(t.sumOut));
+        if (t.diff !== 0) lines.push('Check: final stacks are ' + fmt(Math.abs(t.diff)) + (t.diff > 0 ? ' short of' : ' over') + ' the pot.');
+        return lines.join('\n');
+      }
+
+      // Activity log, oldest first so it reads like the night happened.
+      function buildLogText() {
+        var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+        var lines = ['Poker activity log \u00b7 ' + date, ''];
+        state.history.slice().reverse().forEach(function (e) {
+          lines.push(fmtTime(e.time) + ' \u00b7 ' + e.text);
+        });
+        return lines.join('\n');
+      }
+
+      /* ---------- settle-up maths (integer cents) ---------- */
+
+      function parseMoney(str) {
+        var cleaned = String(str).replace(/[\s,$]/g, '');
+        if (cleaned === '') return { value: null };
+        if (!/^\d+(\.\d{0,2})?$/.test(cleaned)) return { invalid: true };
+        var cents = Math.round(parseFloat(cleaned) * 100);
+        if (!isFinite(cents) || cents > MAX_CENTS) return { invalid: true };
+        return { value: cents };
+      }
+
+      // An empty final-stack field counts as $0, so only players with chips need typing.
+      function stackOf(p) { return p.cashOut === null ? 0 : p.cashOut; }
+      function anyStackEntered() { return state.players.some(function (p) { return p.cashOut !== null; }); }
+
+      function settleTotals() {
+        var pot = totalPot();
+        var sumOut = sum(state.players.map(stackOf));
+        return { pot: pot, sumOut: sumOut, diff: pot - sumOut };
+      }
+
+      // Net result of each player = final stack (empty = $0) minus what they put in.
+      function netTransfers() {
+        var debtors = [];
+        var creditors = [];
+        state.players.forEach(function (p) {
+          var net = stackOf(p) - totalIn(p);
+          if (net < 0) debtors.push({ name: p.name, amt: -net });
+          else if (net > 0) creditors.push({ name: p.name, amt: net });
+        });
+        var byAmt = function (a, b) { return b.amt - a.amt; };
+        debtors.sort(byAmt);
+        creditors.sort(byAmt);
+        var out = [];
+        var i = 0;
+        var j = 0;
+        while (i < debtors.length && j < creditors.length) {
+          var t = Math.min(debtors[i].amt, creditors[j].amt);
+          out.push({ text: debtors[i].name + ' pays ' + creditors[j].name, amt: t });
+          debtors[i].amt -= t;
+          creditors[j].amt -= t;
+          if (debtors[i].amt === 0) i++;
+          if (creditors[j].amt === 0) j++;
+        }
+        var left = 0;
+        for (var a = i; a < debtors.length; a++) left += debtors[a].amt;
+        for (var b = j; b < creditors.length; b++) left += creditors[b].amt;
+        return { lines: out, unmatched: left };
+      }
+
+      // Returns { groups: [{ title, lines: [{ text, amt }], empty }], footer }
+      function settlement() {
+        var none = !anyStackEntered();
+        var byAmt = function (a, b) { return b.amt - a.amt; };
+
+        if (state.settle.mode === 'net') {
+          var r = none ? { lines: [], unmatched: 0 } : netTransfers();
+          return {
+            groups: [{
+              title: 'Transfers between players',
+              lines: r.lines,
+              empty: none ? 'Enter final stacks to see who pays whom.' : 'Nobody owes anyone.'
+            }],
+            footer: r.unmatched > 0
+              ? 'The last ' + fmt(r.unmatched) + ' can\u2019t be matched yet. Check every final stack is in and that they add up to the pot.'
+              : ''
+          };
+        }
+
+        // Via host: players who are down pay the host, the host pays players who are up.
+        var host = currentHost();
+        var hostName = host ? host.name : 'The host';
+        var pay = [];
+        var payout = [];
+        state.players.forEach(function (p) {
+          if (none || (host && p.id === host.id)) return;
+          var net = stackOf(p) - totalIn(p);
+          if (net < 0) pay.push({ text: p.name + ' pays ' + hostName, amt: -net });
+          else if (net > 0) payout.push({ text: hostName + ' pays ' + p.name, amt: net });
+        });
+        pay.sort(byAmt);
+        payout.sort(byAmt);
+        var collected = sum(pay.map(function (l) { return l.amt; }));
+        var paidOut = sum(payout.map(function (l) { return l.amt; }));
+        var footer = '';
+        if (!none) {
+          var hostNet = collected - paidOut;
+          footer = hostName + ' collects ' + fmt(collected) + ' and pays out ' + fmt(paidOut) +
+            (hostNet === 0 ? ', so ends level.' : ', so ends ' + fmtSigned(hostNet) + '.');
+        }
+        return {
+          groups: [
+            { title: 'Pay the host', lines: pay, empty: none ? 'Enter final stacks first.' : 'Nobody is down.' },
+            { title: 'Host pays out', lines: payout, empty: none ? 'Enter final stacks first.' : 'Nobody is up.' }
+          ],
+          footer: footer
+        };
+      }
+
+      // Compact message for the group chat: just who pays whom.
+      function buildSettleText() {
+        var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+        var t = settleTotals();
+        var s = settlement();
+        var lines = ['Poker settle-up \u00b7 ' + date];
+        s.groups.forEach(function (g) {
+          lines.push('');
+          lines.push(g.title);
+          if (g.lines.length) {
+            g.lines.forEach(function (l) { lines.push('\u2022 ' + l.text + ' ' + fmt(l.amt)); });
+          } else {
+            lines.push('\u2022 ' + g.empty);
+          }
+        });
+        if (t.diff !== 0) {
+          lines.push('');
+          lines.push('Check: final stacks are ' + fmt(Math.abs(t.diff)) + (t.diff > 0 ? ' short of' : ' over') + ' the ' + fmt(t.pot) + ' pot.');
+        }
+        return lines.join('\n');
+      }
+
+      /* ---------- rendering ---------- */
+
+      var ACTIVE_PILL = 'btn-spring tabular-nums rounded-lg py-3 text-sm sm:text-base font-bold bg-[#d4af37] text-[#070d0a] shadow-[0_4px_14px_-4px_rgba(212,175,55,0.5)]';
+      var IDLE_PILL = 'btn-spring tabular-nums rounded-lg py-3 text-sm sm:text-base font-semibold text-[#93a39a] hover:text-[#f3f6f4] hover:bg-white/[0.04]';
+
+      function renderPills() {
+        presetPills.forEach(function (pill) {
+          var active = Number(pill.dataset.amount) === state.buyInUnit;
+          pill.setAttribute('aria-checked', String(active));
+          pill.className = 'preset-pill ' + (active ? ACTIVE_PILL : IDLE_PILL);
+        });
+      }
+
+      function cardHtml(p) {
+        var count = buyInCount(p);
+        var total = totalIn(p);
+        var name = escapeHtml(p.name);
+        var mix = breakdownText(p.buyIns, ' \u00b7 ');
+        var flash = flashId === p.id ? 'flash-gold' : '';
+        var unitText = fmt(state.buyInUnit);
+        return '' +
+          '<article data-id="' + p.id + '" class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4 ' + flash + '">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<h3 class="min-w-0 pt-1 text-lg font-bold leading-snug text-[#f3f6f4] [overflow-wrap:anywhere]">' + name + '</h3>' +
+              '<button type="button" data-action="remove" data-id="' + p.id + '" aria-label="Remove ' + name + '" title="Remove player" class="btn-spring -mr-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#93a39a] hover:bg-rose-500/10 hover:text-rose-300">' +
+                '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
+              '</button>' +
+            '</div>' +
+            '<div>' +
+              '<div class="flex items-baseline justify-between gap-3">' +
+                '<div class="tabular-nums text-4xl font-extrabold leading-none tracking-tight text-[#f3f6f4]">' + count +
+                  '<span class="ml-2 text-sm font-semibold tracking-normal text-[#93a39a]">' + plural(count, 'buy-in', 'buy-ins') + '</span></div>' +
+                '<div class="tabular-nums text-xl font-bold text-gold">' + fmt(total) +
+                  '<span class="ml-1 text-sm font-medium text-[#93a39a]">in</span></div>' +
+              '</div>' +
+              (mix ? '<div class="mt-1.5 tabular-nums text-xs text-[#93a39a]">' + mix + '</div>' : '') +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" data-action="dec" data-id="' + p.id + '"' + (total < state.buyInUnit ? ' disabled' : '') + ' aria-label="Deduct ' + unitText + ' from ' + name + '" class="btn-spring tabular-nums flex h-12 min-w-[4.5rem] shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#070d0a] px-3 text-base font-bold text-[#93a39a] hover:text-[#f3f6f4] hover:border-white/[0.2] disabled:opacity-30 disabled:pointer-events-none">\u2212' + unitText + '</button>' +
+              '<button type="button" data-action="inc" data-id="' + p.id + '" aria-label="Add a ' + unitText + ' buy-in for ' + name + '" class="btn-spring tabular-nums flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-500 px-4 text-base font-bold text-[#070d0a] shadow-[0_6px_18px_-6px_rgba(16,185,129,0.5)] hover:bg-emerald-400">+ ' + unitText + ' buy-in</button>' +
+            '</div>' +
+          '</article>';
+      }
+
+      function renderLog() {
+        logCountEl.textContent = state.history.length;
+        if (!state.history.length) {
+          activityLogList.innerHTML = '<p class="py-6 text-center text-xs text-[#93a39a]">No actions recorded yet.</p>';
+          return;
+        }
+        activityLogList.innerHTML = state.history.map(function (entry) {
+          return '<div class="flex items-baseline justify-between gap-4 py-3">' +
+            '<span class="min-w-0 text-[#f3f6f4]/90 [overflow-wrap:anywhere]">' + escapeHtml(entry.text) + '</span>' +
+            '<span class="tabular-nums shrink-0 text-xs font-medium text-[#93a39a]">' + escapeHtml(fmtTime(entry.time)) + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      function renderDock() {
+        var latest = state.history[0];
+        undoBtn.disabled = !latest;
+        undoLabel.textContent = latest ? latest.text : 'Nothing to undo';
+        undoBtn.setAttribute('aria-label', latest ? 'Undo: ' + latest.text : 'Nothing to undo');
+        undoBtn.title = latest ? latest.text : '';
+        var nextRedo = state.redo[0];
+        redoBtn.disabled = !nextRedo;
+        redoLabel.textContent = nextRedo ? nextRedo.entry.text : 'Nothing to redo';
+        redoBtn.setAttribute('aria-label', nextRedo ? 'Redo: ' + nextRedo.entry.text : 'Nothing to redo');
+        redoBtn.title = nextRedo ? nextRedo.entry.text : '';
+        settleShare.classList.toggle('hidden', typeof navigator.share !== 'function');
+      }
+
+      function render() {
+        saveState();
+        renderPills();
+
+        var buyIns = totalBuyIns();
+        var pot = totalPot();
+        heroTotalPot.textContent = fmt(pot);
+        heroTotalBuyins.textContent = buyIns;
+        heroTotalPlayers.textContent = state.players.length;
+        srStatus.textContent = 'Pot ' + fmt(pot) + ', ' + buyIns + ' ' + plural(buyIns, 'buy-in', 'buy-ins') + ', ' + state.players.length + ' ' + plural(state.players.length, 'player', 'players');
+
+        if (!state.players.length) {
+          emptyState.classList.remove('hidden');
+          playersList.innerHTML = '';
+        } else {
+          emptyState.classList.add('hidden');
+          playersList.innerHTML = state.players.map(cardHtml).join('');
+        }
+        flashId = null;
+
+        renderLog();
+        renderDock();
+      }
+
+      function refocus(id, preferred) {
+        var find = function (action) {
+          return playersList.querySelector('button[data-action="' + action + '"][data-id="' + id + '"]');
+        };
+        var el = find(preferred);
+        if (!el || el.disabled) el = find('inc');
+        if (el) el.focus({ preventScroll: true });
+      }
+
+      /* ---------- actions ---------- */
+
+      presetPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var val = Number(pill.dataset.amount);
+          if (ALLOWED_UNITS.indexOf(val) === -1 || val === state.buyInUnit) return;
+          commit('Next buy-in set to ' + fmt(val));
+          state.buyInUnit = val;
+          render();
+          showToast('Next buy-ins are ' + fmt(val) + '. Existing buy-ins keep their amount.');
+        });
+      });
+
+      addPlayerForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = Array.from(playerNameInput.value.trim()).slice(0, MAX_NAME).join('');
+        if (!name) { playerNameInput.focus(); return; }
+        commit('Added ' + name + ' (1 buy-in, ' + fmt(state.buyInUnit) + ')');
+        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], cashOut: null };
+        state.players.push(player);
+        flashId = player.id;
+        playerNameInput.value = '';
+        playerNameInput.focus();
+        render();
+      });
+
+      playersList.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.dataset.action;
+        var id = btn.dataset.id;
+        var idx = state.players.findIndex(function (p) { return p.id === id; });
+        if (idx === -1) return;
+        var player = state.players[idx];
+
+        var unit = state.buyInUnit;
+        if (action === 'inc') {
+          // If a deduction of this exact amount exists, adding cancels it out.
+          var deductionAt = player.buyIns.lastIndexOf(-unit);
+          commit(deductionAt !== -1 ? '+' + fmt(unit) + ' back to ' + player.name : '+' + fmt(unit) + ' buy-in for ' + player.name);
+          if (deductionAt !== -1) player.buyIns.splice(deductionAt, 1);
+          else player.buyIns.push(unit);
+          flashId = player.id;
+          render();
+          refocus(id, 'inc');
+        } else if (action === 'dec') {
+          // Deducts the amount currently selected, not whatever was added last.
+          if (totalIn(player) < unit) return;
+          var buyInAt = player.buyIns.lastIndexOf(unit);
+          commit('\u2212' + fmt(unit) + ' from ' + player.name);
+          if (buyInAt !== -1) player.buyIns.splice(buyInAt, 1);
+          else player.buyIns.push(-unit);
+          flashId = player.id;
+          render();
+          refocus(id, 'dec');
+        } else if (action === 'remove') {
+          var n = buyInCount(player);
+          commit('Removed ' + player.name + ' (' + n + ' ' + plural(n, 'buy-in', 'buy-ins') + ')');
+          state.players.splice(idx, 1);
+          render();
+          showToast('Removed ' + player.name, { undo: true });
+        }
+      });
+
+      undoBtn.addEventListener('click', undo);
+      toastUndo.addEventListener('click', function () { hideToast(); undo(); });
+
+      redoBtn.addEventListener('click', redo);
+      logCopyBtn.addEventListener('click', function () {
+        if (!state.history.length) { showToast('Nothing in the activity log yet'); return; }
+        copyMessage(buildLogText(), 'the activity log');
+      });
+
+      toggleLogBtn.addEventListener('click', function () {
+        var opening = activityLogSection.classList.contains('hidden');
+        activityLogSection.classList.toggle('hidden');
+        toggleLogBtn.setAttribute('aria-expanded', String(opening));
+        if (opening) activityLogSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+
+      /* ----- reset ----- */
+
+      resetBtn.addEventListener('click', function () {
+        if (!state.players.length) { showToast('The table is already empty'); return; }
+        var n = state.players.length;
+        var b = totalBuyIns();
+        resetSummary.textContent = n + ' ' + plural(n, 'player', 'players') + ' \u00b7 ' + b + ' ' + plural(b, 'buy-in', 'buy-ins') + ' \u00b7 ' + fmt(totalPot()) + ' in the pot.';
+        openDialog(resetDialog);
+      });
+      cancelReset.addEventListener('click', function () { closeDialog(resetDialog); });
+
+      confirmResetCounts.addEventListener('click', function () {
+        var b = totalBuyIns();
+        commit('New round (cleared ' + b + ' ' + plural(b, 'buy-in', 'buy-ins') + ')', { full: true });
+        state.players.forEach(function (p) { p.buyIns = []; p.cashOut = null; });
+        closeDialog(resetDialog);
+        render();
+        showToast('New round started', { undo: true });
+      });
+
+      confirmClearAll.addEventListener('click', function () {
+        var n = state.players.length;
+        commit('Cleared table (' + n + ' ' + plural(n, 'player', 'players') + ')', { full: true });
+        state.players = [];
+        closeDialog(resetDialog);
+        render();
+        showToast('Table cleared', { undo: true });
+      });
+
+      /* ----- copy fallback ----- */
+
+      $('copy-select').addEventListener('click', function () { copyText$.focus(); copyText$.select(); });
+      $('copy-done').addEventListener('click', function () { closeDialog(copyDialog); });
+
+      /* ----- settle-up ----- */
+
+      var MODE_ACTIVE = 'mode-pill btn-spring rounded-lg py-3 text-sm font-bold bg-[#d4af37] text-[#070d0a] shadow-[0_4px_14px_-4px_rgba(212,175,55,0.5)]';
+      var MODE_IDLE = 'mode-pill btn-spring rounded-lg py-3 text-sm font-semibold text-[#93a39a] hover:text-[#f3f6f4] hover:bg-white/[0.04]';
+
+      function centsToInput(c) {
+        if (c === null) return '';
+        return c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2);
+      }
+
+      function renderSettleRows() {
+        var host = currentHost();
+        settleList.innerHTML = state.players.map(function (p) {
+          var name = escapeHtml(p.name);
+          var isHost = host && host.id === p.id;
+          return '' +
+            '<li data-id="' + p.id + '" class="flex items-start justify-between gap-4 py-3.5">' +
+              '<div class="min-w-0 flex-1">' +
+                '<div class="font-semibold text-[#f3f6f4] [overflow-wrap:anywhere]">' + name +
+                  '<span data-host-tag class="' + (isHost && state.settle.mode === 'host' ? '' : 'hidden ') + 'ml-2 rounded-md bg-[#d4af37]/15 px-1.5 py-0.5 text-xs font-bold text-gold">Host</span></div>' +
+                '<div class="mt-0.5 tabular-nums text-sm text-[#93a39a]">In ' + fmt(totalIn(p)) + ' <span data-net></span></div>' +
+                '<p data-err class="mt-1 hidden text-sm text-rose-300">Enter an amount like 250 or 250.50</p>' +
+              '</div>' +
+              '<div class="relative w-32 shrink-0">' +
+                '<span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#93a39a]" aria-hidden="true">$</span>' +
+                '<input data-cashout type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Final stack for ' + name + '" placeholder="0" value="' + centsToInput(p.cashOut) + '" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4] placeholder-[#8a9a91] aria-[invalid=true]:border-rose-400/60" />' +
+              '</div>' +
+            '</li>';
+        }).join('');
+
+        var host2 = currentHost();
+        hostSelect.innerHTML = state.players.map(function (p) {
+          return '<option value="' + p.id + '"' + (host2 && host2.id === p.id ? ' selected' : '') + '>' + escapeHtml(p.name) + '</option>';
+        }).join('');
+      }
+
+      var CHECK_ICON = '<svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12.5 11 15.5 16 9.5"></polyline></svg>';
+      var WARN_ICON = '<svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>';
+
+      function updateSettle() {
+        var mode = state.settle.mode;
+        var host = currentHost();
+
+        settleMode.querySelectorAll('button[data-mode]').forEach(function (b) {
+          var active = b.dataset.mode === mode;
+          b.setAttribute('aria-checked', String(active));
+          b.className = active ? MODE_ACTIVE : MODE_IDLE;
+        });
+
+        hostRow.classList.toggle('hidden', mode !== 'host');
+        settleHint.textContent = mode === 'host'
+          ? 'Players who are down pay the host. The host pays players who are up.'
+          : 'No host: the fewest payments directly between players.';
+
+        state.players.forEach(function (p) {
+          var li = settleList.querySelector('li[data-id="' + p.id + '"]');
+          if (!li) return;
+          var netEl = li.querySelector('[data-net]');
+          if (!anyStackEntered()) {
+            netEl.textContent = '';
+          } else {
+            var net = stackOf(p) - totalIn(p);
+            netEl.textContent = '\u00b7 Net ' + fmtSigned(net);
+            netEl.className = net > 0 ? 'text-emerald-300 font-semibold' : net < 0 ? 'text-rose-300 font-semibold' : 'font-semibold';
+          }
+          var tag = li.querySelector('[data-host-tag]');
+          tag.classList.toggle('hidden', !(mode === 'host' && host && host.id === p.id));
+        });
+
+        var t = settleTotals();
+
+        // Always-visible pot vs final stacks comparison (pinned under the dialog title).
+        var status;
+        if (!anyStackEntered()) status = { cls: 'text-[#93a39a]', icon: '', text: 'Enter final stacks' };
+        else if (t.diff === 0) status = { cls: 'text-emerald-300', icon: CHECK_ICON, text: 'Matches the pot' };
+        else if (t.diff > 0) status = { cls: 'text-amber-300', icon: WARN_ICON, text: fmt(t.diff) + ' short' };
+        else status = { cls: 'text-amber-300', icon: WARN_ICON, text: fmt(-t.diff) + ' over' };
+        settleSummary.innerHTML =
+          '<p class="tabular-nums text-[#93a39a]">Pot <span class="font-bold text-[#f3f6f4]">' + fmt(t.pot) + '</span>' +
+            ' <span aria-hidden="true">\u00b7</span> Final stacks <span class="font-bold text-[#f3f6f4]">' + fmt(t.sumOut) + '</span></p>' +
+          '<p class="flex items-center gap-1.5 font-semibold ' + status.cls + '">' + status.icon + '<span>' + escapeHtml(status.text) + '</span></p>';
+
+        var msg;
+        var good = false;
+        if (!anyStackEntered()) {
+          msg = 'Enter each player\u2019s final stack. Leave a field empty for $0.';
+        } else if (t.diff === 0) {
+          msg = 'Balanced: final stacks add up to the ' + fmt(t.pot) + ' pot.';
+          good = true;
+        } else if (t.diff > 0) {
+          msg = 'Final stacks are ' + fmt(t.diff) + ' short of the ' + fmt(t.pot) + ' pot. Check the numbers before paying out.';
+        } else {
+          msg = 'Final stacks are ' + fmt(-t.diff) + ' over the ' + fmt(t.pot) + ' pot. Check the numbers before paying out.';
+        }
+        settleCheck.className = 'flex items-start gap-2 text-sm leading-relaxed ' + (good ? 'text-emerald-300' : !anyStackEntered() ? 'text-[#93a39a]' : 'text-amber-300');
+        settleCheck.innerHTML = (good ? CHECK_ICON : !anyStackEntered() ? '' : WARN_ICON) + '<span>' + escapeHtml(msg) + '</span>';
+
+        var s = settlement();
+        settleResult.innerHTML = s.groups.map(function (g) {
+          var body = g.lines.length
+            ? '<ul class="mt-1 divide-y divide-white/[0.08]">' + g.lines.map(function (l) {
+                return '<li class="flex items-baseline justify-between gap-4 py-3">' +
+                  '<span class="min-w-0 text-[#f3f6f4] [overflow-wrap:anywhere]">' + escapeHtml(l.text) + '</span>' +
+                  '<span class="tabular-nums shrink-0 text-lg font-bold text-gold">' + fmt(l.amt) + '</span>' +
+                '</li>';
+              }).join('') + '</ul>'
+            : '<p class="py-2 text-sm text-[#93a39a]">' + escapeHtml(g.empty) + '</p>';
+          return '<section class="mt-4 first:mt-0"><h3 class="text-sm font-semibold text-[#f3f6f4]">' + escapeHtml(g.title) + '</h3>' + body + '</section>';
+        }).join('') + (s.footer ? '<p class="mt-4 text-sm text-[#93a39a]">' + escapeHtml(s.footer) + '</p>' : '');
+
+        var anyEntered = anyStackEntered();
+        settleCopy.disabled = !anyEntered;
+        settleShare.disabled = !anyEntered;
+        settleClear.disabled = !anyEntered;
+        settleClear.classList.toggle('opacity-40', !anyEntered);
+        settleClear.classList.toggle('pointer-events-none', !anyEntered);
+      }
+
+      settleBtn.addEventListener('click', function () {
+        if (!state.players.length) { showToast('Add players first'); return; }
+        renderSettleRows();
+        updateSettle();
+        openDialog(settleDialog);
+      });
+      settleClose.addEventListener('click', function () { closeDialog(settleDialog); });
+
+      settleMode.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-mode]');
+        if (!b) return;
+        state.settle.mode = b.dataset.mode;
+        saveState();
+        updateSettle();
+      });
+
+      hostSelect.addEventListener('change', function () {
+        state.settle.hostId = hostSelect.value;
+        saveState();
+        updateSettle();
+      });
+
+      settleList.addEventListener('input', function (e) {
+        var input = e.target.closest('input[data-cashout]');
+        if (!input) return;
+        var li = input.closest('li');
+        var player = state.players.find(function (p) { return p.id === li.dataset.id; });
+        if (!player) return;
+        var parsed = parseMoney(input.value);
+        var err = li.querySelector('[data-err]');
+        if (parsed.invalid) {
+          player.cashOut = null;
+          input.setAttribute('aria-invalid', 'true');
+          err.classList.remove('hidden');
+        } else {
+          player.cashOut = parsed.value;
+          input.removeAttribute('aria-invalid');
+          err.classList.add('hidden');
+        }
+        saveState();
+        updateSettle();
+      });
+
+      settleClear.addEventListener('click', function () {
+        commit('Cleared final stacks', { full: true });
+        state.players.forEach(function (p) { p.cashOut = null; });
+        renderSettleRows();
+        render();
+        updateSettle();
+        showToast('Final stacks cleared', { undo: true });
+      });
+
+      settleCopy.addEventListener('click', function () {
+        copyMessage(buildSettleText(), 'the settle-up');
+      });
+
+      settleCopyTotals.addEventListener('click', function () {
+        if (anyStackEntered()) copyMessage(buildTotalsText(), 'the buy-ins and final stacks');
+        else copyMessage(buildSummary(), 'the buy-ins');
+      });
+
+      settleShare.addEventListener('click', function () {
+        systemShare(buildSettleText());
+      });
+
+      /* ---------- init ---------- */
+
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
