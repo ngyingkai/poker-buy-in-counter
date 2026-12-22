@@ -190,6 +190,9 @@
 
   <main class="mx-auto max-w-3xl px-4 pt-6 sm:px-6 space-y-6">
 
+    <!-- PLO variations reference -->
+    <button id="plo-btn" type="button" aria-haspopup="dialog" class="surface-card btn-spring flex h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-gold hover:bg-[#13221a]">PLO variations</button>
+
     <!-- Buy-in amount for NEW buy-ins ($100, $200, $500, $1,000) -->
     <section>
       <div class="mb-3 flex items-center justify-between gap-2 px-1">
@@ -306,6 +309,20 @@
       <button id="toast-undo" type="button" class="btn-spring hidden h-9 shrink-0 rounded-full bg-[#d4af37]/15 px-4 text-sm font-bold text-gold hover:bg-[#d4af37]/25">Undo</button>
     </div>
   </div>
+
+  <!-- PLO variations dialog -->
+  <dialog id="plo-dialog" class="sheet" aria-labelledby="plo-title">
+    <div class="p-6">
+      <h2 id="plo-title" class="text-lg font-bold text-[#f3f6f4]">PLO variations</h2>
+      <p class="mt-2 text-sm leading-relaxed text-[#93a39a]">Hole cards / boards, one 52-card deck. Use exactly 2 hole cards with 3 from a board.</p>
+      <table class="mt-4 w-full text-center text-sm tabular-nums">
+        <thead class="text-[#93a39a]"><tr id="plo-head"></tr></thead>
+        <tbody id="plo-body" class="divide-y divide-white/[0.08]"></tbody>
+      </table>
+      <p class="mt-4 text-xs leading-relaxed text-[#93a39a]">Numbers are cards left after dealing every hand and board, before burns. Amber: fewer than 3 left, so not enough to burn on every street. &ndash; not enough cards.</p>
+      <button id="plo-close" type="button" autofocus class="btn-spring mt-4 h-12 w-full rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Close</button>
+    </div>
+  </dialog>
 
   <!-- Reset dialog -->
   <dialog id="reset-dialog" class="sheet" aria-labelledby="reset-title" aria-describedby="reset-summary">
@@ -457,6 +474,34 @@
 
       var toastTimer = null;
       var flashId = null;
+
+      /* ---------- PLO variations ---------- */
+
+      var PLO_GAMES = [[4, 2], [5, 2], [6, 1], [6, 2]]; // [hole cards, boards]
+      var ploDialog = $('plo-dialog');
+
+      function ploCell(players, game) {
+        var spare = 52 - players * game[0] - 5 * game[1];
+        if (spare < 0) return '<td class="py-2.5 text-[#93a39a]">&ndash;</td>';
+        var tone = spare >= 3 ? 'text-emerald-300' : 'text-amber-300';
+        return '<td class="py-2.5 font-bold ' + tone + '">' + spare + '</td>';
+      }
+
+      function openPlo() {
+        var seated = state.players.length;
+        $('plo-head').innerHTML = '<th class="py-2 font-semibold">Players</th>' + PLO_GAMES.map(function (g) {
+          return '<th class="py-2 font-semibold">' + g[0] + '/' + g[1] + '</th>';
+        }).join('');
+        $('plo-body').innerHTML = [6, 7, 8, 9, 10].map(function (n) {
+          return '<tr' + (n === seated ? ' class="bg-white/[0.08]" aria-current="true"' : '') + '>' +
+            '<th scope="row" class="py-2.5 font-bold">' + n + '</th>' +
+            PLO_GAMES.map(function (g) { return ploCell(n, g); }).join('') + '</tr>';
+        }).join('');
+        ploDialog.showModal();
+      }
+
+      $('plo-btn').addEventListener('click', openPlo);
+      $('plo-close').addEventListener('click', function () { ploDialog.close(); });
 
       /* ---------- helpers ---------- */
 
