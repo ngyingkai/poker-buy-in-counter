@@ -384,10 +384,10 @@
       <div>
         <div class="mb-1 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">
           <span>Players</span>
-          <span>Final stack (SGD)</span>
+          <span>Final stack or net (SGD)</span>
         </div>
         <ul id="settle-list" class="divide-y divide-white/[0.08]"></ul>
-        <p class="mt-2 text-xs text-[#93a39a]">Enter what each player cashes out with, not their profit. Empty counts as $0.</p>
+        <p class="mt-2 text-xs text-[#93a39a]">Stack = total chips they cash out with. Net = profit or loss after buy-ins (e.g. -300). Pick per player. Empty counts as $0.</p>
       </div>
 
       <p id="settle-check" class="flex items-start gap-2 text-sm leading-relaxed"></p>
@@ -419,7 +419,7 @@
       // Money is stored as integer cents. Each player holds a list of buy-ins (cents each).
       var state = {
         buyInUnit: 10000,
-        players: [],   // { id, name, buyIns: [cents], cashOut: cents | null }
+        players: [],   // { id, name, buyIns: [cents], mode: 'stack'|'net', cashOut: cents | null }; cashOut is what was typed: a final stack, or a net result (may be negative)
         history: [],   // newest first: { id, time, text, full, snap: { players, buyInUnit } }
         settle: { mode: 'host', hostId: null },
         redo: []       // newest first: { entry, after: { players, buyInUnit } }; cleared by any new action
@@ -571,7 +571,7 @@
 
       function clonePlayers(players) {
         return players.map(function (p) {
-          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), cashOut: p.cashOut };
+          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), mode: p.mode, cashOut: p.cashOut };
         });
       }
 
@@ -590,8 +590,9 @@
         var buyIns = Array.isArray(p.buyIns)
           ? p.buyIns.filter(function (n) { return Number.isInteger(n) && n !== 0 && Math.abs(n) <= MAX_CENTS; })
           : [];
-        var cashOut = Number.isInteger(p.cashOut) && p.cashOut >= 0 && p.cashOut <= MAX_CENTS ? p.cashOut : null;
-        return { id: id, name: name, buyIns: buyIns, cashOut: cashOut };
+        var mode = p.mode === 'net' ? 'net' : 'stack';
+        var cashOut = Number.isInteger(p.cashOut) && Math.abs(p.cashOut) <= MAX_CENTS && (mode === 'net' || p.cashOut >= 0) ? p.cashOut : null;
+        return { id: id, name: name, buyIns: buyIns, mode: mode, cashOut: cashOut };
       }
 
       function cleanPlayers(list) {
@@ -678,7 +679,7 @@
           // Final stacks typed after this action must survive undoing the action.
           var current = {};
           state.players.forEach(function (p) { current[p.id] = p; });
-          restored.forEach(function (p) { if (current[p.id]) p.cashOut = current[p.id].cashOut; });
+          restored.forEach(function (p) { if (current[p.id]) { p.cashOut = current[p.id].cashOut; p.mode = current[p.id].mode; } });
         }
         state.players = restored;
         state.buyInUnit = entry.snap.buyInUnit;
@@ -694,7 +695,7 @@
         if (!r.entry.full) {
           var current = {};
           state.players.forEach(function (p) { current[p.id] = p; });
-          restored.forEach(function (p) { if (current[p.id]) p.cashOut = current[p.id].cashOut; });
+          restored.forEach(function (p) { if (current[p.id]) { p.cashOut = current[p.id].cashOut; p.mode = current[p.id].mode; } });
         }
         state.players = restored;
         state.buyInUnit = r.after.buyInUnit;
@@ -854,17 +855,22 @@
 
       /* ---------- settle-up maths (integer cents) ---------- */
 
-      function parseMoney(str) {
-        var cleaned = String(str).replace(/[\s,$]/g, '');
+      // allowSign: net results may be negative ("-300", "+200").
+      function parseMoney(str, allowSign) {
+        var cleaned = String(str).replace(/[\s,$]/g, '').replace(/[\u2212\u2013]/g, '-');
         if (cleaned === '') return { value: null };
-        if (!/^\d+(\.\d{0,2})?$/.test(cleaned)) return { invalid: true };
+        if (!(allowSign ? /^[+-]?\d+(\.\d{0,2})?$/ : /^\d+(\.\d{0,2})?$/).test(cleaned)) return { invalid: true };
         var cents = Math.round(parseFloat(cleaned) * 100);
         if (!isFinite(cents) || cents > MAX_CENTS) return { invalid: true };
         return { value: cents };
       }
 
       // An empty final-stack field counts as $0, so only players with chips need typing.
-      function stackOf(p) { return p.cashOut === null ? 0 : p.cashOut; }
+      // In net mode the typed number is profit/loss, so the stack is buy-ins plus that (never below $0).
+      function stackOf(p) {
+        if (p.cashOut === null) return 0;
+        return p.mode === 'net' ? Math.max(0, totalIn(p) + p.cashOut) : p.cashOut;
+      }
       function anyStackEntered() { return state.players.some(function (p) { return p.cashOut !== null; }); }
 
       function settleTotals() {
@@ -1096,7 +1102,7 @@
         var name = Array.from(playerNameInput.value.trim()).slice(0, MAX_NAME).join('');
         if (!name) { playerNameInput.focus(); return; }
         commit('Added ' + name + ' (1 buy-in, ' + fmt(state.buyInUnit) + ')');
-        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], cashOut: null };
+        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null };
         state.players.push(player);
         flashId = player.id;
         playerNameInput.value = '';
@@ -1197,9 +1203,13 @@
       var MODE_ACTIVE = 'mode-pill btn-spring rounded-lg py-3 text-sm font-bold bg-[#d4af37] text-[#070d0a] shadow-[0_4px_14px_-4px_rgba(212,175,55,0.5)]';
       var MODE_IDLE = 'mode-pill btn-spring rounded-lg py-3 text-sm font-semibold text-[#93a39a] hover:text-[#f3f6f4] hover:bg-white/[0.04]';
 
+      var ROW_MODE_ACTIVE = 'btn-spring rounded-md bg-[#d4af37] py-1.5 text-xs font-bold text-[#070d0a]';
+      var ROW_MODE_IDLE = 'btn-spring rounded-md py-1.5 text-xs font-semibold text-[#93a39a] hover:text-[#f3f6f4]';
+
       function centsToInput(c) {
         if (c === null) return '';
-        return c % 100 === 0 ? String(c / 100) : (c / 100).toFixed(2);
+        var a = Math.abs(c);
+        return (c < 0 ? '-' : '') + (a % 100 === 0 ? String(a / 100) : (a / 100).toFixed(2));
       }
 
       function renderSettleRows() {
@@ -1207,17 +1217,24 @@
         settleList.innerHTML = state.players.map(function (p) {
           var name = escapeHtml(p.name);
           var isHost = host && host.id === p.id;
+          var isNet = p.mode === 'net';
           return '' +
             '<li data-id="' + p.id + '" class="flex items-start justify-between gap-4 py-3.5">' +
               '<div class="min-w-0 flex-1">' +
                 '<div class="font-semibold text-[#f3f6f4] [overflow-wrap:anywhere]">' + name +
                   '<span data-host-tag class="' + (isHost && state.settle.mode === 'host' ? '' : 'hidden ') + 'ml-2 rounded-md bg-[#d4af37]/15 px-1.5 py-0.5 text-xs font-bold text-gold">Host</span></div>' +
                 '<div class="mt-0.5 tabular-nums text-sm text-[#93a39a]">In ' + fmt(totalIn(p)) + ' <span data-net></span></div>' +
-                '<p data-err class="mt-1 hidden text-sm text-rose-300">Enter an amount like 250 or 250.50</p>' +
+                '<p data-err class="mt-1 hidden text-sm text-rose-300"></p>' +
               '</div>' +
-              '<div class="relative w-32 shrink-0">' +
-                '<span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#93a39a]" aria-hidden="true">$</span>' +
-                '<input data-cashout type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-label="Final stack for ' + name + '" placeholder="0" value="' + centsToInput(p.cashOut) + '" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4] placeholder-[#8a9a91] aria-[invalid=true]:border-rose-400/60" />' +
+              '<div class="w-36 shrink-0">' +
+                '<div role="radiogroup" aria-label="What ' + name + ' is entering" class="mb-1.5 grid grid-cols-2 gap-1 rounded-lg border border-white/[0.06] bg-[#070d0a] p-1">' +
+                  '<button type="button" role="radio" data-pmode="stack" aria-checked="' + !isNet + '" class="' + (isNet ? ROW_MODE_IDLE : ROW_MODE_ACTIVE) + '">Stack</button>' +
+                  '<button type="button" role="radio" data-pmode="net" aria-checked="' + isNet + '" class="' + (isNet ? ROW_MODE_ACTIVE : ROW_MODE_IDLE) + '">Net</button>' +
+                '</div>' +
+                '<div class="relative">' +
+                  '<span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#93a39a]" aria-hidden="true">$</span>' +
+                  '<input data-cashout type="text" inputmode="' + (isNet ? 'text' : 'decimal') + '" autocomplete="off" enterkeyhint="done" aria-label="' + (isNet ? 'Net result' : 'Final stack') + ' for ' + name + '" placeholder="0" value="' + centsToInput(p.cashOut) + '" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4] placeholder-[#8a9a91] aria-[invalid=true]:border-rose-400/60" />' +
+                '</div>' +
               '</div>' +
             '</li>';
         }).join('');
@@ -1277,7 +1294,7 @@
         var msg;
         var good = false;
         if (!anyStackEntered()) {
-          msg = 'Enter each player\u2019s final stack. Leave a field empty for $0.';
+          msg = 'Enter each player\u2019s final stack, or switch them to Net to enter profit or loss. Leave a field empty for $0.';
         } else if (t.diff === 0) {
           msg = 'Balanced: final stacks add up to the ' + fmt(t.pot) + ' pot.';
           good = true;
@@ -1338,10 +1355,17 @@
         var li = input.closest('li');
         var player = state.players.find(function (p) { return p.id === li.dataset.id; });
         if (!player) return;
-        var parsed = parseMoney(input.value);
+        var isNet = player.mode === 'net';
+        var parsed = parseMoney(input.value, isNet);
+        if (isNet && typeof parsed.value === 'number' && parsed.value < -totalIn(player)) {
+          parsed = { invalid: true, tooLow: true };
+        }
         var err = li.querySelector('[data-err]');
         if (parsed.invalid) {
           player.cashOut = null;
+          err.textContent = parsed.tooLow
+            ? 'A loss can\u2019t be more than the ' + fmt(totalIn(player)) + ' put in'
+            : (isNet ? 'Enter a result like 250 or -300' : 'Enter an amount like 250 or 250.50');
           input.setAttribute('aria-invalid', 'true');
           err.classList.remove('hidden');
         } else {
@@ -1351,6 +1375,24 @@
         }
         saveState();
         updateSettle();
+      });
+
+      // Switching Stack/Net keeps the player's result the same and re-expresses it in the new mode.
+      settleList.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-pmode]');
+        if (!btn) return;
+        var li = btn.closest('li');
+        var player = state.players.find(function (p) { return p.id === li.dataset.id; });
+        if (!player || player.mode === btn.dataset.pmode) return;
+        if (player.cashOut !== null) {
+          player.cashOut = btn.dataset.pmode === 'net' ? player.cashOut - totalIn(player) : stackOf(player);
+        }
+        player.mode = btn.dataset.pmode;
+        saveState();
+        renderSettleRows();
+        updateSettle();
+        var again = settleList.querySelector('li[data-id="' + player.id + '"] button[data-pmode="' + player.mode + '"]');
+        if (again) again.focus({ preventScroll: true });
       });
 
       settleClear.addEventListener('click', function () {
