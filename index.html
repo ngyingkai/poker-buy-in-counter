@@ -176,10 +176,6 @@
 
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
           <div class="rounded-2xl border border-white/[0.08] bg-[#0f1a14]/90 px-3.5 py-2 sm:px-4 text-right">
-            <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#93a39a]">Buy-ins</div>
-            <div id="hero-total-buyins" class="tabular-nums text-lg sm:text-xl font-bold text-[#f3f6f4] leading-tight">0</div>
-          </div>
-          <div class="rounded-2xl border border-white/[0.08] bg-[#0f1a14]/90 px-3.5 py-2 sm:px-4 text-right">
             <div class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#93a39a]">Players</div>
             <div id="hero-total-players" class="tabular-nums text-lg sm:text-xl font-bold text-[#f3f6f4] leading-tight">0</div>
           </div>
@@ -428,7 +424,6 @@
       function $(id) { return document.getElementById(id); }
 
       var heroTotalPot = $('hero-total-pot');
-      var heroTotalBuyins = $('hero-total-buyins');
       var heroTotalPlayers = $('hero-total-players');
       var srStatus = $('sr-status');
       var presetPills = document.querySelectorAll('.preset-pill');
@@ -477,7 +472,7 @@
 
       /* ---------- PLO variations ---------- */
 
-      var PLO_GAMES = [[4, 2], [5, 1], [5, 2], [6, 1], [6, 2], [7, 1]]; // [hole cards, boards]
+      var PLO_GAMES = [[4, 1], [4, 2], [5, 1], [5, 2], [6, 1], [6, 2], [7, 1], [7, 2]]; // [hole cards, boards]
       var ploDialog = $('plo-dialog');
 
       function ploCell(players, game) {
@@ -539,9 +534,7 @@
 
       // A player's list holds buy-ins (positive cents) and deductions (negative cents).
       function totalIn(p) { return sum(p.buyIns); }
-      function buyInCount(p) { return p.buyIns.filter(function (a) { return a > 0; }).length; }
       function totalPot() { return sum(state.players.map(totalIn)); }
-      function totalBuyIns() { return sum(state.players.map(buyInCount)); }
 
       // Buy-ins first (smallest to largest), then deductions.
       function groupAmounts(buyIns) {
@@ -814,16 +807,14 @@
 
       function buildSummary() {
         var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
-        var n = totalBuyIns();
         var lines = [
           'Poker buy-ins \u00b7 ' + date,
-          'Pot: ' + fmt(totalPot()) + ' (' + n + ' ' + plural(n, 'buy-in', 'buy-ins') + ')',
+          'Pot: ' + fmt(totalPot()),
           ''
         ];
         state.players.forEach(function (p) {
-          var c = buyInCount(p);
           var mix = breakdownText(p.buyIns, ', ');
-          lines.push(p.name + ': ' + c + ' ' + plural(c, 'buy-in', 'buy-ins') + ' \u00b7 ' + fmt(totalIn(p)) + (mix ? ' (' + mix + ')' : ''));
+          lines.push(p.name + ': ' + fmt(totalIn(p)) + (mix ? ' (' + mix + ')' : ''));
         });
         return lines.join('\n');
       }
@@ -993,7 +984,6 @@
       }
 
       function cardHtml(p) {
-        var count = buyInCount(p);
         var total = totalIn(p);
         var name = escapeHtml(p.name);
         var mix = breakdownText(p.buyIns, ' \u00b7 ');
@@ -1008,12 +998,8 @@
               '</button>' +
             '</div>' +
             '<div>' +
-              '<div class="flex items-baseline justify-between gap-3">' +
-                '<div class="tabular-nums text-4xl font-extrabold leading-none tracking-tight text-[#f3f6f4]">' + count +
-                  '<span class="ml-2 text-sm font-semibold tracking-normal text-[#93a39a]">' + plural(count, 'buy-in', 'buy-ins') + '</span></div>' +
-                '<div class="tabular-nums text-xl font-bold text-gold">' + fmt(total) +
-                  '<span class="ml-1 text-sm font-medium text-[#93a39a]">in</span></div>' +
-              '</div>' +
+              '<div class="tabular-nums text-4xl font-extrabold leading-none tracking-tight text-gold">' + fmt(total) +
+                '<span class="ml-2 text-sm font-semibold tracking-normal text-[#93a39a]">in</span></div>' +
               (mix ? '<div class="mt-1.5 tabular-nums text-xs text-[#93a39a]">' + mix + '</div>' : '') +
             '</div>' +
             '<div class="flex items-center gap-2">' +
@@ -1055,12 +1041,10 @@
         saveState();
         renderPills();
 
-        var buyIns = totalBuyIns();
         var pot = totalPot();
         heroTotalPot.textContent = fmt(pot);
-        heroTotalBuyins.textContent = buyIns;
         heroTotalPlayers.textContent = state.players.length;
-        srStatus.textContent = 'Pot ' + fmt(pot) + ', ' + buyIns + ' ' + plural(buyIns, 'buy-in', 'buy-ins') + ', ' + state.players.length + ' ' + plural(state.players.length, 'player', 'players');
+        srStatus.textContent = 'Pot ' + fmt(pot) + ', ' + state.players.length + ' ' + plural(state.players.length, 'player', 'players');
 
         if (!state.players.length) {
           emptyState.classList.remove('hidden');
@@ -1101,7 +1085,7 @@
         e.preventDefault();
         var name = Array.from(playerNameInput.value.trim()).slice(0, MAX_NAME).join('');
         if (!name) { playerNameInput.focus(); return; }
-        commit('Added ' + name + ' (1 buy-in, ' + fmt(state.buyInUnit) + ')');
+        commit('Added ' + name + ' (' + fmt(state.buyInUnit) + ' in)');
         var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null };
         state.players.push(player);
         flashId = player.id;
@@ -1140,8 +1124,7 @@
           render();
           refocus(id, 'dec');
         } else if (action === 'remove') {
-          var n = buyInCount(player);
-          commit('Removed ' + player.name + ' (' + n + ' ' + plural(n, 'buy-in', 'buy-ins') + ')');
+          commit('Removed ' + player.name + ' (' + fmt(totalIn(player)) + ' in)');
           state.players.splice(idx, 1);
           render();
           showToast('Removed ' + player.name, { undo: true });
@@ -1169,15 +1152,13 @@
       resetBtn.addEventListener('click', function () {
         if (!state.players.length) { showToast('The table is already empty'); return; }
         var n = state.players.length;
-        var b = totalBuyIns();
-        resetSummary.textContent = n + ' ' + plural(n, 'player', 'players') + ' \u00b7 ' + b + ' ' + plural(b, 'buy-in', 'buy-ins') + ' \u00b7 ' + fmt(totalPot()) + ' in the pot.';
+        resetSummary.textContent = n + ' ' + plural(n, 'player', 'players') + ' \u00b7 ' + fmt(totalPot()) + ' in the pot.';
         openDialog(resetDialog);
       });
       cancelReset.addEventListener('click', function () { closeDialog(resetDialog); });
 
       confirmResetCounts.addEventListener('click', function () {
-        var b = totalBuyIns();
-        commit('New round (cleared ' + b + ' ' + plural(b, 'buy-in', 'buy-ins') + ')', { full: true });
+        commit('New round (cleared ' + fmt(totalPot()) + ')', { full: true });
         state.players.forEach(function (p) { p.buyIns = []; p.cashOut = null; });
         closeDialog(resetDialog);
         render();
