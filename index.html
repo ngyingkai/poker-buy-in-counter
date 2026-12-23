@@ -144,6 +144,48 @@
       pointer-events: auto;
     }
 
+    /* Table view: 10 seats around an upright oval */
+    .felt { position: relative; width: 100%; max-width: 26rem; height: 31rem; margin: 0 auto; }
+    .felt-top {
+      position: absolute;
+      inset: 1.75rem 2.6rem;
+      border-radius: 999px;
+      border: 8px solid #1d2a23;
+      background: radial-gradient(ellipse at 50% 40%, #14583f 0%, #0c3a29 75%);
+      box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35), 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+    }
+    .felt-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 9.25rem;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .felt-center button { width: 100%; margin-top: 0.75rem; padding: 0.5rem 0; border-radius: 0.75rem; }
+    .felt-games { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 0.6rem; }
+    .seat {
+      position: absolute;
+      width: 5.5rem;
+      height: 3.5rem;
+      margin: -1.75rem 0 0 -2.75rem;
+      padding: 0 0.4rem;
+      border-radius: 0.875rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background-color: var(--bg-card);
+      box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.8);
+      text-align: center;
+      line-height: 1.25;
+    }
+    @media (max-width: 359px) {
+      .seat { width: 4.75rem; margin-left: -2.375rem; }
+      .felt-center { width: 8rem; }
+    }
+    .seat:hover { background-color: #13221a; }
+    .seat-empty { border-style: dashed; background-color: #0a130e; color: var(--text-muted); }
+    .seat-target { border-color: rgba(212, 175, 55, 0.7); }
+    .seat-moving { border: 2px solid var(--gold); }
+
     .subtle-scroll::-webkit-scrollbar { width: 6px; }
     .subtle-scroll::-webkit-scrollbar-track { background: transparent; }
     .subtle-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 999px; }
@@ -203,8 +245,27 @@
       </div>
     </section>
 
+    <!-- Player cards -->
+    <section class="space-y-3">
+      <div class="flex items-center justify-between gap-3 px-1">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">Active Players</h2>
+        <div id="view-toggle" role="radiogroup" aria-label="Show players as" class="surface-card grid w-full grid-cols-2 gap-1.5 rounded-xl p-1.5" style="max-width: 11.5rem">
+          <button type="button" role="radio" data-view="list" aria-checked="true">List</button>
+          <button type="button" role="radio" data-view="table" aria-checked="false">Table</button>
+        </div>
+      </div>
+
+      <div id="table-view" class="hidden">
+        <div id="move-bar" class="hidden mb-3 surface-card flex items-center justify-between gap-3 rounded-xl py-2 pl-4 pr-2 text-sm">
+          <span id="move-text" class="min-w-0 [overflow-wrap:anywhere]" role="status"></span>
+          <button id="move-cancel" type="button" class="btn-spring h-10 shrink-0 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3.5 font-semibold hover:bg-white/[0.08]">Cancel</button>
+        </div>
+        <div id="felt" class="felt"></div>
+        <p id="unseated-note" class="hidden mt-2 text-center text-sm text-[#93a39a]"></p>
+      </div>
+
     <!-- Add Player -->
-    <section class="surface-card rounded-2xl p-4 sm:p-5">
+    <section id="add-player-section" class="surface-card rounded-2xl p-4 sm:p-5">
       <form id="add-player-form" class="flex gap-2.5 sm:gap-3">
         <input
           id="player-name-input"
@@ -224,12 +285,6 @@
       </form>
     </section>
 
-    <!-- Player cards -->
-    <section class="space-y-3">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">Active Players</h2>
-        <span class="text-xs text-[#93a39a]">Starts with 1 buy-in</span>
-      </div>
 
       <div id="empty-state" class="surface-card rounded-2xl border-dashed border-white/[0.12] px-6 py-14 text-center">
         <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] border border-white/[0.08] text-[#d4af37]">
@@ -317,6 +372,40 @@
       </table>
       <p class="mt-4 text-xs leading-relaxed text-[#93a39a]">Numbers are cards left after dealing every hand and board, before burns. Amber: fewer than 3 left, so not enough to burn on every street. &ndash; not enough cards.</p>
       <button id="plo-close" type="button" autofocus class="btn-spring mt-4 h-12 w-full rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Seat dialog: add a player to an empty seat -->
+  <dialog id="seat-add-dialog" class="sheet" aria-labelledby="seat-add-title">
+    <form id="seat-add-form" class="p-6">
+      <h2 id="seat-add-title" class="text-lg font-bold text-[#f3f6f4]"></h2>
+      <input id="seat-name" type="text" maxlength="24" autocomplete="off" autocapitalize="words" enterkeyhint="done" aria-label="Player name" placeholder="Player name" class="mt-4 w-full rounded-xl border border-white/[0.1] bg-[#070d0a] px-4 py-3 text-base font-medium text-[#f3f6f4] placeholder-[#8a9a91]" />
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <button id="seat-add-cancel" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.06] text-sm font-bold text-[#f3f6f4] hover:bg-white/[0.1]">Cancel</button>
+        <button id="seat-add-submit" type="submit" class="btn-spring tabular-nums h-12 rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Seat dialog: actions for a seated player -->
+  <dialog id="seat-dialog" class="sheet" aria-labelledby="seat-title">
+    <div class="p-6">
+      <div class="flex items-start justify-between gap-3">
+        <h2 id="seat-title" class="min-w-0 pt-1 text-lg font-bold leading-snug text-[#f3f6f4] [overflow-wrap:anywhere]"></h2>
+        <button id="seat-close" type="button" aria-label="Close" class="btn-spring -mr-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#93a39a] hover:bg-white/[0.06] hover:text-[#f3f6f4]">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="mt-1 tabular-nums text-3xl font-extrabold text-gold"><span id="seat-total"></span> <span class="text-sm font-semibold text-[#93a39a]">in</span></div>
+      <div id="seat-mix" class="mt-1 tabular-nums text-xs text-[#93a39a]"></div>
+      <div class="mt-4 flex items-center gap-2">
+        <button type="button" data-seat-action="dec" class="btn-spring tabular-nums flex h-12 min-w-[4.5rem] shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#070d0a] px-3 text-base font-bold text-[#93a39a] hover:text-[#f3f6f4] disabled:opacity-30 disabled:pointer-events-none"></button>
+        <button type="button" data-seat-action="inc" autofocus class="btn-spring tabular-nums flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-500 px-4 text-base font-bold text-[#070d0a] hover:bg-emerald-400"></button>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <button type="button" data-seat-action="move" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Move seat</button>
+        <button type="button" data-seat-action="remove" class="btn-spring h-12 rounded-xl border border-rose-500/35 bg-rose-500/10 text-sm font-semibold text-rose-300 hover:bg-rose-500/20">Remove player</button>
+      </div>
     </div>
   </dialog>
 
@@ -415,9 +504,10 @@
       // Money is stored as integer cents. Each player holds a list of buy-ins (cents each).
       var state = {
         buyInUnit: 10000,
-        players: [],   // { id, name, buyIns: [cents], mode: 'stack'|'net', cashOut: cents | null }; cashOut is what was typed: a final stack, or a net result (may be negative)
+        players: [],   // { id, name, buyIns: [cents], mode: 'stack'|'net', cashOut: cents | null, seat: 0-9 | null }; cashOut is what was typed: a final stack, or a net result (may be negative)
         history: [],   // newest first: { id, time, text, full, snap: { players, buyInUnit } }
         settle: { mode: 'host', hostId: null },
+        view: 'list',  // 'list' | 'table'
         redo: []       // newest first: { entry, after: { players, buyInUnit } }; cleared by any new action
       };
 
@@ -466,6 +556,16 @@
       var toastEl = $('toast');
       var toastMessage = $('toast-message');
       var toastUndo = $('toast-undo');
+
+      var viewToggle = $('view-toggle');
+      var tableView = $('table-view');
+      var felt = $('felt');
+      var seatDialog = $('seat-dialog');
+      var seatAddDialog = $('seat-add-dialog');
+      var seatName = $('seat-name');
+      var openSeat = null;   // seat number the add dialog is for
+      var openPlayer = null; // player id the seat dialog is for
+      var movingId = null;   // player id being moved to another seat
 
       var toastTimer = null;
       var flashId = null;
@@ -564,7 +664,35 @@
 
       function clonePlayers(players) {
         return players.map(function (p) {
-          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), mode: p.mode, cashOut: p.cashOut };
+          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), mode: p.mode, cashOut: p.cashOut, seat: p.seat };
+        });
+      }
+
+      /* ---------- seats ---------- */
+
+      // Seat centres as [left %, top %], clockwise from top left.
+      var SEATS = [[31, 6], [69, 6], [87, 27], [87, 50], [87, 73], [69, 94], [31, 94], [13, 73], [13, 50], [13, 27]];
+
+      // Keeps seats unique and gives anyone without one the first free seat. Players past the 10th stay unseated.
+      function ensureSeats() {
+        var taken = {};
+        state.players.forEach(function (p) {
+          if (p.seat === null || taken[p.seat]) p.seat = null;
+          else taken[p.seat] = true;
+        });
+        state.players.forEach(function (p) {
+          for (var i = 0; p.seat === null && i < SEATS.length; i++) {
+            if (!taken[i]) { p.seat = i; taken[i] = true; }
+          }
+        });
+      }
+
+      // Snapshots saved before seats existed have none: keep people where they sit now.
+      function keepSeats(restored) {
+        restored.forEach(function (p) {
+          if (p.seat !== null) return;
+          var now = state.players.filter(function (q) { return q.id === p.id; })[0];
+          if (now) p.seat = now.seat;
         });
       }
 
@@ -585,7 +713,8 @@
           : [];
         var mode = p.mode === 'net' ? 'net' : 'stack';
         var cashOut = Number.isInteger(p.cashOut) && Math.abs(p.cashOut) <= MAX_CENTS && (mode === 'net' || p.cashOut >= 0) ? p.cashOut : null;
-        return { id: id, name: name, buyIns: buyIns, mode: mode, cashOut: cashOut };
+        var seat = Number.isInteger(p.seat) && p.seat >= 0 && p.seat < SEATS.length ? p.seat : null;
+        return { id: id, name: name, buyIns: buyIns, mode: mode, cashOut: cashOut, seat: seat };
       }
 
       function cleanPlayers(list) {
@@ -609,6 +738,7 @@
             };
           }).filter(Boolean).slice(0, MAX_HISTORY);
         }
+        if (parsed.view === 'table') state.view = 'table';
         if (parsed.settle && typeof parsed.settle === 'object') {
           if (parsed.settle.mode === 'host' || parsed.settle.mode === 'net') state.settle.mode = parsed.settle.mode;
           if (typeof parsed.settle.hostId === 'string') state.settle.hostId = parsed.settle.hostId;
@@ -674,6 +804,7 @@
           state.players.forEach(function (p) { current[p.id] = p; });
           restored.forEach(function (p) { if (current[p.id]) { p.cashOut = current[p.id].cashOut; p.mode = current[p.id].mode; } });
         }
+        keepSeats(restored);
         state.players = restored;
         state.buyInUnit = entry.snap.buyInUnit;
         showToast('Undid: ' + entry.text);
@@ -690,6 +821,7 @@
           state.players.forEach(function (p) { current[p.id] = p; });
           restored.forEach(function (p) { if (current[p.id]) { p.cashOut = current[p.id].cashOut; p.mode = current[p.id].mode; } });
         }
+        keepSeats(restored);
         state.players = restored;
         state.buyInUnit = r.after.buyInUnit;
         state.history.unshift(r.entry);
@@ -742,7 +874,7 @@
         else d.removeAttribute('open');
       }
 
-      [resetDialog, copyDialog, settleDialog].forEach(function (d) {
+      [resetDialog, copyDialog, settleDialog, seatDialog, seatAddDialog].forEach(function (d) {
         d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
       });
 
@@ -1009,6 +1141,72 @@
           '</article>';
       }
 
+      function renderView() {
+        var isTable = state.view === 'table';
+        viewToggle.querySelectorAll('button').forEach(function (b) {
+          var active = b.dataset.view === state.view;
+          b.setAttribute('aria-checked', String(active));
+          b.className = 'btn-spring rounded-lg py-2 text-sm ' + (active ? 'bg-[#d4af37] font-bold text-[#070d0a]' : 'font-semibold text-[#93a39a] hover:text-[#f3f6f4]');
+        });
+        tableView.classList.toggle('hidden', !isTable);
+        $('add-player-section').classList.toggle('hidden', isTable);
+        playersList.classList.toggle('hidden', isTable);
+        emptyState.classList.toggle('hidden', isTable || state.players.length > 0);
+        if (isTable) renderFelt();
+      }
+
+      function gamesHtml(n) {
+        return PLO_GAMES.map(function (g) {
+          var spare = 52 - n * g[0] - 5 * g[1];
+          if (spare < 0) return '';
+          return '<span class="' + (spare >= 3 ? 'text-emerald-300' : 'text-amber-300') + '">' + g[0] + '/' + g[1] + '</span>';
+        }).join('');
+      }
+
+      function renderFelt() {
+        var moving = state.players.filter(function (p) { return p.id === movingId; })[0];
+        if (!moving) movingId = null;
+        $('move-bar').classList.toggle('hidden', !moving);
+        $('move-text').textContent = moving ? 'Tap a seat for ' + moving.name : '';
+
+        var bySeat = {};
+        var unseated = [];
+        state.players.forEach(function (p) {
+          if (p.seat === null) unseated.push(p.name);
+          else bySeat[p.seat] = p;
+        });
+
+        var n = state.players.length;
+        var games = n >= 2 ? gamesHtml(n) : '';
+        var html = '<div class="felt-top"></div>' +
+          '<div class="felt-center">' +
+            '<div class="text-xs font-semibold text-[#f3f6f4]/90">Pot</div>' +
+            '<div class="tabular-nums text-xl font-extrabold text-gold">' + fmt(totalPot()) + '</div>' +
+            (n >= 2 ? '<button type="button" data-plo class="btn-spring hover:bg-white/[0.06]" aria-label="PLO variations for ' + n + ' players">' +
+              '<span class="block text-xs text-[#f3f6f4]/90">PLO for ' + n + '</span>' +
+              '<span class="felt-games mt-1 tabular-nums text-sm font-bold">' + (games || '<span class="text-xs font-medium text-[#f3f6f4]/90">Too many players</span>') + '</span>' +
+            '</button>' : '<p class="mt-2 text-xs text-[#f3f6f4]/90">Tap a seat to add a player</p>') +
+          '</div>';
+
+        html += SEATS.map(function (pos, i) {
+          var p = bySeat[i];
+          var at = ' data-seat="' + i + '" style="left:' + pos[0] + '%;top:' + pos[1] + '%"';
+          var target = moving && moving !== p ? ' seat-target' : '';
+          if (!p) {
+            return '<button type="button"' + at + ' class="seat seat-empty' + target + '" aria-label="' + (moving ? 'Move ' + escapeHtml(moving.name) + ' to seat ' : 'Add a player to seat ') + (i + 1) + '">' +
+              '<span class="block text-xl leading-none" aria-hidden="true">+</span><span class="text-xs">Seat ' + (i + 1) + '</span></button>';
+          }
+          return '<button type="button"' + at + ' class="seat' + target + (moving === p ? ' seat-moving' : '') + (flashId === p.id ? ' flash-gold' : '') + '" aria-label="Seat ' + (i + 1) + ', ' + escapeHtml(p.name) + ', ' + fmt(totalIn(p)) + ' in">' +
+            '<span class="block truncate text-sm font-semibold text-[#f3f6f4]">' + escapeHtml(p.name) + '</span>' +
+            '<span class="block truncate tabular-nums text-sm font-bold text-gold">' + fmt(totalIn(p)) + '</span></button>';
+        }).join('');
+        felt.innerHTML = html;
+
+        var note = $('unseated-note');
+        note.classList.toggle('hidden', !unseated.length);
+        note.textContent = unseated.length ? 'No seat for ' + unseated.join(', ') + '. Use the list to manage ' + plural(unseated.length, 'this player', 'these players') + '.' : '';
+      }
+
       function renderLog() {
         logCountEl.textContent = state.history.length;
         if (!state.history.length) {
@@ -1038,6 +1236,7 @@
       }
 
       function render() {
+        ensureSeats();
         saveState();
         renderPills();
 
@@ -1046,13 +1245,8 @@
         heroTotalPlayers.textContent = state.players.length;
         srStatus.textContent = 'Pot ' + fmt(pot) + ', ' + state.players.length + ' ' + plural(state.players.length, 'player', 'players');
 
-        if (!state.players.length) {
-          emptyState.classList.remove('hidden');
-          playersList.innerHTML = '';
-        } else {
-          emptyState.classList.add('hidden');
-          playersList.innerHTML = state.players.map(cardHtml).join('');
-        }
+        playersList.innerHTML = state.players.map(cardHtml).join('');
+        renderView();
         flashId = null;
 
         renderLog();
@@ -1086,7 +1280,7 @@
         var name = Array.from(playerNameInput.value.trim()).slice(0, MAX_NAME).join('');
         if (!name) { playerNameInput.focus(); return; }
         commit('Added ' + name + ' (' + fmt(state.buyInUnit) + ' in)');
-        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null };
+        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: null };
         state.players.push(player);
         flashId = player.id;
         playerNameInput.value = '';
@@ -1094,15 +1288,11 @@
         render();
       });
 
-      playersList.addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-action]');
-        if (!btn) return;
-        var action = btn.dataset.action;
-        var id = btn.dataset.id;
+      // Shared by the list cards and the table's seat dialog. Returns false if nothing changed.
+      function playerAction(id, action) {
         var idx = state.players.findIndex(function (p) { return p.id === id; });
-        if (idx === -1) return;
+        if (idx === -1) return false;
         var player = state.players[idx];
-
         var unit = state.buyInUnit;
         if (action === 'inc') {
           // If a deduction of this exact amount exists, adding cancels it out.
@@ -1111,25 +1301,123 @@
           if (deductionAt !== -1) player.buyIns.splice(deductionAt, 1);
           else player.buyIns.push(unit);
           flashId = player.id;
-          render();
-          refocus(id, 'inc');
         } else if (action === 'dec') {
           // Deducts the amount currently selected, not whatever was added last.
-          if (totalIn(player) < unit) return;
+          if (totalIn(player) < unit) return false;
           var buyInAt = player.buyIns.lastIndexOf(unit);
           commit('\u2212' + fmt(unit) + ' from ' + player.name);
           if (buyInAt !== -1) player.buyIns.splice(buyInAt, 1);
           else player.buyIns.push(-unit);
           flashId = player.id;
-          render();
-          refocus(id, 'dec');
         } else if (action === 'remove') {
           commit('Removed ' + player.name + ' (' + fmt(totalIn(player)) + ' in)');
           state.players.splice(idx, 1);
-          render();
-          showToast('Removed ' + player.name, { undo: true });
+        } else {
+          return false;
         }
+        render();
+        if (action === 'remove') showToast('Removed ' + player.name, { undo: true });
+        return true;
+      }
+
+      playersList.addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        var action = btn.dataset.action;
+        var id = btn.dataset.id;
+        if (playerAction(id, action) && action !== 'remove') refocus(id, action);
       });
+
+      /* ----- table view ----- */
+
+      viewToggle.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-view]');
+        if (!b || b.dataset.view === state.view) return;
+        state.view = b.dataset.view;
+        movingId = null;
+        render();
+      });
+
+      function focusSeat(i) {
+        var el = felt.querySelector('[data-seat="' + i + '"]');
+        if (el) el.focus({ preventScroll: true });
+      }
+
+      function moveTo(seat) {
+        var player = state.players.filter(function (p) { return p.id === movingId; })[0];
+        var other = state.players.filter(function (p) { return p.seat === seat; })[0];
+        movingId = null;
+        if (player && player !== other) {
+          commit(other ? 'Swapped seats: ' + player.name + ' and ' + other.name : 'Moved ' + player.name + ' to seat ' + (seat + 1));
+          if (other) other.seat = player.seat;
+          player.seat = seat;
+          flashId = player.id;
+        }
+        render();
+        focusSeat(seat);
+      }
+
+      felt.addEventListener('click', function (e) {
+        if (e.target.closest('[data-plo]')) { openPlo(); return; }
+        var btn = e.target.closest('[data-seat]');
+        if (!btn) return;
+        var seat = Number(btn.dataset.seat);
+        if (movingId) { moveTo(seat); return; }
+        var unit = fmt(state.buyInUnit);
+        var player = state.players.filter(function (p) { return p.seat === seat; })[0];
+        if (!player) {
+          openSeat = seat;
+          $('seat-add-title').textContent = 'Add a player to seat ' + (seat + 1);
+          $('seat-add-submit').textContent = 'Add with ' + unit;
+          seatName.value = '';
+          openDialog(seatAddDialog);
+          seatName.focus();
+          return;
+        }
+        openPlayer = player.id;
+        $('seat-title').textContent = player.name;
+        $('seat-total').textContent = fmt(totalIn(player));
+        $('seat-mix').textContent = breakdownText(player.buyIns, ' \u00b7 ');
+        var dec = seatDialog.querySelector('[data-seat-action="dec"]');
+        dec.textContent = '\u2212' + unit;
+        dec.disabled = totalIn(player) < state.buyInUnit;
+        seatDialog.querySelector('[data-seat-action="inc"]').textContent = '+ ' + unit + ' buy-in';
+        openDialog(seatDialog);
+      });
+
+      $('seat-add-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = Array.from(seatName.value.trim()).slice(0, MAX_NAME).join('');
+        if (!name) { seatName.focus(); return; }
+        commit('Added ' + name + ' (' + fmt(state.buyInUnit) + ' in)');
+        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: openSeat };
+        state.players.push(player);
+        flashId = player.id;
+        closeDialog(seatAddDialog);
+        render();
+        focusSeat(openSeat);
+      });
+      $('seat-add-cancel').addEventListener('click', function () { closeDialog(seatAddDialog); });
+      $('seat-close').addEventListener('click', function () { closeDialog(seatDialog); });
+
+      seatDialog.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-seat-action]');
+        if (!btn) return;
+        var player = state.players.filter(function (p) { return p.id === openPlayer; })[0];
+        closeDialog(seatDialog);
+        if (!player) return;
+        var seat = player.seat;
+        var action = btn.dataset.seatAction;
+        if (action === 'move') {
+          movingId = player.id;
+          render();
+        } else if (playerAction(player.id, action) && action !== 'remove') {
+          showToast(state.history[0].text, { undo: true });
+        }
+        focusSeat(seat);
+      });
+
+      $('move-cancel').addEventListener('click', function () { movingId = null; render(); });
 
       undoBtn.addEventListener('click', undo);
       toastUndo.addEventListener('click', function () { hideToast(); undo(); });
