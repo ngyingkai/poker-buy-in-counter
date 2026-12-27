@@ -5,23 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070d0a" />
   <script>
-    // Saved choice first, otherwise follow the device. Runs before first paint to avoid a flash.
+    // Runs before first paint to avoid a flash.
     (function () {
       var saved = null;
-      try { saved = localStorage.getItem('felt_stack_theme'); } catch (e) { /* storage blocked */ }
+      try { saved = localStorage.getItem('felt_stack_theme'); } catch (e) {}
       var light = saved ? saved === 'light' : window.matchMedia('(prefers-color-scheme: light)').matches;
       document.documentElement.dataset.theme = light ? 'light' : 'dark';
       document.querySelector('meta[name="theme-color"]').content = light ? '#f0f4f1' : '#070d0a';
     })();
   </script>
   <title>Felt & Stack — Poker Buy-In Counter</title>
-  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.bottom-0{bottom:0}.left-3{left:.75rem}.top-0{top:0}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.-mr-2{margin-right:-.5rem}.-mt-1\.5{margin-top:-.375rem}.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-3\.5{margin-bottom:.875rem}.ml-1{margin-left:.25rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.max-h-72{max-height:18rem}.w-1\.5{width:.375rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-32{width:8rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[4\.5rem\]{min-width:4.5rem}.max-w-3xl{max-width:48rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-\[1\.3fr_1\.3fr_1fr\]{grid-template-columns:1.3fr 1.3fr 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-white\/\[0\.06\]>:not([hidden])~:not([hidden]){border-color:rgba(var(--ink),.06)}.divide-white\/\[0\.08\]>:not([hidden])~:not([hidden]){border-color:rgba(var(--ink),.08)}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-rose-500\/35{border-color:rgba(244,63,94,.35)}.border-white\/\[0\.06\]{border-color:rgba(var(--ink),.06)}.border-white\/\[0\.08\]{border-color:rgba(var(--ink),.08)}.border-white\/\[0\.12\]{border-color:rgba(var(--ink),.12)}.border-white\/\[0\.14\]{border-color:rgba(var(--ink),.14)}.border-white\/\[0\.1\]{border-color:rgba(var(--ink),.1)}.bg-\[\#070d0a\]{--tw-bg-opacity:1;background-color:rgba(var(--c-inset),var(--tw-bg-opacity,1))}.bg-\[\#0f1a14\]{--tw-bg-opacity:1;background-color:rgba(var(--c-card),var(--tw-bg-opacity,1))}.bg-\[\#0f1a14\]\/90{background-color:rgba(var(--c-card),.9)}.bg-\[\#0f1a14\]\/95{background-color:rgba(var(--c-card),.95)}.bg-\[\#d4af37\]{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.bg-\[\#d4af37\]\/15{background-color:rgba(212,175,55,.15)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-transparent{background-color:transparent}.bg-white\/\[0\.04\]{background-color:rgba(var(--ink),.04)}.bg-white\/\[0\.06\]{background-color:rgba(var(--ink),.06)}.bg-white\/\[0\.08\]{background-color:rgba(var(--ink),.08)}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-\[calc\(0\.75rem\+env\(safe-area-inset-bottom\)\)\]{padding-bottom:calc(.75rem + env(safe-area-inset-bottom))}.pl-4{padding-left:1rem}.pl-7{padding-left:1.75rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-normal{letter-spacing:0}.tracking-tight{letter-spacing:-.025em}.text-\[\#070d0a\]{--tw-text-opacity:1;color:rgb(7 13 10/var(--tw-text-opacity,1))}.text-\[\#93a39a\]{--tw-text-opacity:1;color:rgba(var(--c-muted),var(--tw-text-opacity,1))}.text-\[\#c9a3a3\]{--tw-text-opacity:1;color:rgba(var(--c-rose-muted),var(--tw-text-opacity,1))}.text-\[\#d4af37\]{--tw-text-opacity:1;color:rgba(var(--c-gold),var(--tw-text-opacity,1))}.text-\[\#f3f6f4\]{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.text-\[\#f3f6f4\]\/90{color:rgba(var(--c-text),.9)}.text-amber-300{--tw-text-opacity:1;color:rgba(var(--c-amber),var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgba(var(--c-green),var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgba(var(--c-rose),var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-\[\#8a9a91\]::-moz-placeholder{--tw-placeholder-opacity:1;color:rgba(var(--c-muted),var(--tw-placeholder-opacity,1))}.placeholder-\[\#8a9a91\]::placeholder{--tw-placeholder-opacity:1;color:rgba(var(--c-muted),var(--tw-placeholder-opacity,1))}.opacity-40{opacity:.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_0_8px_rgba\(52\2c 211\2c 153\2c 0\.85\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(52\2c 211\2c 153\2c 0\.85\)\]{--tw-shadow:0 0 8px rgba(52,211,153,.85);--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_4px_14px_-4px_rgba\(212\2c 175\2c 55\2c 0\.5\)\]{--tw-shadow:0 4px 14px -4px rgba(212,175,55,.5);--tw-shadow-colored:0 4px 14px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_6px_18px_-6px_rgba\(16\2c 185\2c 129\2c 0\.5\)\]{--tw-shadow:0 6px 18px -6px rgba(16,185,129,.5);--tw-shadow-colored:0 6px 18px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_6px_20px_-6px_rgba\(212\2c 175\2c 55\2c 0\.45\)\]{--tw-shadow:0 6px 20px -6px rgba(212,175,55,.45);--tw-shadow-colored:0 6px 20px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.\[overflow-wrap\:anywhere\]{overflow-wrap:anywhere}.selection\:bg-emerald-500\/25 ::-moz-selection{background-color:rgba(16,185,129,.25)}.selection\:bg-emerald-500\/25 ::selection{background-color:rgba(16,185,129,.25)}.selection\:text-emerald-200 ::-moz-selection{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.selection\:text-emerald-200 ::selection{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.selection\:bg-emerald-500\/25::-moz-selection{background-color:rgba(16,185,129,.25)}.selection\:bg-emerald-500\/25::selection{background-color:rgba(16,185,129,.25)}.selection\:text-emerald-200::-moz-selection{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.selection\:text-emerald-200::selection{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.first\:mt-0:first-child{margin-top:0}.hover\:border-rose-500\/30:hover{border-color:rgba(244,63,94,.3)}.hover\:border-white\/\[0\.16\]:hover{border-color:rgba(var(--ink),.16)}.hover\:border-white\/\[0\.2\]:hover{border-color:rgba(var(--ink),.2)}.hover\:bg-\[\#13221a\]:hover{--tw-bg-opacity:1;background-color:rgba(var(--c-hover),var(--tw-bg-opacity,1))}.hover\:bg-\[\#d4af37\]\/25:hover{background-color:rgba(212,175,55,.25)}.hover\:bg-\[\#e0bf54\]:hover{--tw-bg-opacity:1;background-color:rgb(224 191 84/var(--tw-bg-opacity,1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/10:hover{background-color:rgba(244,63,94,.1)}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,.2)}.hover\:bg-rose-950\/25:hover{background-color:rgba(244,63,94,.12)}.hover\:bg-white\/\[0\.04\]:hover{background-color:rgba(var(--ink),.04)}.hover\:bg-white\/\[0\.06\]:hover{background-color:rgba(var(--ink),.06)}.hover\:bg-white\/\[0\.08\]:hover{background-color:rgba(var(--ink),.08)}.hover\:bg-white\/\[0\.12\]:hover{background-color:rgba(var(--ink),.12)}.hover\:bg-white\/\[0\.1\]:hover{background-color:rgba(var(--ink),.1)}.hover\:text-\[\#f3f6f4\]:hover{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgba(var(--c-rose),var(--tw-text-opacity,1))}.focus\:border-\[\#d4af37\]\/60:focus{border-color:rgba(212,175,55,.6)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus-visible\:outline:focus-visible{outline-style:solid}.focus-visible\:outline-2:focus-visible{outline-width:2px}.focus-visible\:outline-\[\#d4af37\]:focus-visible{outline-color:#d4af37}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.aria-\[invalid\=true\]\:border-rose-400\/60[aria-invalid=true]{border-color:rgba(251,113,133,.6)}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-3{gap:.75rem}.sm\:p-5{padding:1.25rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style>
-  <!-- Inter is an optional enhancement: the page falls back to the system font when offline -->
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.visible{visibility:visible}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-x-0{left:0;right:0}.inset-y-0{top:0;bottom:0}.bottom-0{bottom:0}.left-3{left:.75rem}.top-0{top:0}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.-mr-2{margin-right:-.5rem}.-mt-1\.5{margin-top:-.375rem}.mb-1{margin-bottom:.25rem}.mb-3{margin-bottom:.75rem}.mb-3\.5{margin-bottom:.875rem}.ml-2{margin-left:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-4{margin-top:1rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.max-h-72{max-height:18rem}.w-1\.5{width:.375rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[4\.5rem\]{min-width:4.5rem}.max-w-3xl{max-width:48rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-\[1\.3fr_1\.3fr_1fr\]{grid-template-columns:1.3fr 1.3fr 1fr}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-4{-moz-column-gap:1rem;column-gap:1rem}.gap-y-1{row-gap:.25rem}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem*var(--tw-space-y-reverse))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem*var(--tw-space-y-reverse))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px*var(--tw-divide-y-reverse))}.divide-white\/\[0\.06\]>:not([hidden])~:not([hidden]){border-color:rgba(var(--ink),.06)}.divide-white\/\[0\.08\]>:not([hidden])~:not([hidden]){border-color:rgba(var(--ink),.08)}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-rose-500\/35{border-color:rgba(244,63,94,.35)}.border-white\/\[0\.06\]{border-color:rgba(var(--ink),.06)}.border-white\/\[0\.08\]{border-color:rgba(var(--ink),.08)}.border-white\/\[0\.12\]{border-color:rgba(var(--ink),.12)}.border-white\/\[0\.14\]{border-color:rgba(var(--ink),.14)}.border-white\/\[0\.1\]{border-color:rgba(var(--ink),.1)}.bg-\[\#070d0a\]{--tw-bg-opacity:1;background-color:rgba(var(--c-inset),var(--tw-bg-opacity,1))}.bg-\[\#0f1a14\]{--tw-bg-opacity:1;background-color:rgba(var(--c-card),var(--tw-bg-opacity,1))}.bg-\[\#0f1a14\]\/90{background-color:rgba(var(--c-card),.9)}.bg-\[\#0f1a14\]\/95{background-color:rgba(var(--c-card),.95)}.bg-\[\#d4af37\]{--tw-bg-opacity:1;background-color:rgb(212 175 55/var(--tw-bg-opacity,1))}.bg-\[\#d4af37\]\/15{background-color:rgba(212,175,55,.15)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-transparent{background-color:transparent}.bg-white\/\[0\.04\]{background-color:rgba(var(--ink),.04)}.bg-white\/\[0\.06\]{background-color:rgba(var(--ink),.06)}.bg-white\/\[0\.08\]{background-color:rgba(var(--ink),.08)}.p-1\.5{padding:.375rem}.p-3{padding:.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-\[calc\(0\.75rem\+env\(safe-area-inset-bottom\)\)\]{padding-bottom:calc(.75rem + env(safe-area-inset-bottom))}.pl-4{padding-left:1rem}.pl-7{padding-left:1.75rem}.pr-2{padding-right:.5rem}.pr-3{padding-right:.75rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.12em\]{letter-spacing:.12em}.tracking-\[0\.14em\]{letter-spacing:.14em}.tracking-\[0\.1em\]{letter-spacing:.1em}.tracking-normal{letter-spacing:0}.tracking-tight{letter-spacing:-.025em}.text-\[\#070d0a\]{--tw-text-opacity:1;color:rgb(7 13 10/var(--tw-text-opacity,1))}.text-\[\#93a39a\]{--tw-text-opacity:1;color:rgba(var(--c-muted),var(--tw-text-opacity,1))}.text-\[\#c9a3a3\]{--tw-text-opacity:1;color:rgba(var(--c-rose-muted),var(--tw-text-opacity,1))}.text-\[\#d4af37\]{--tw-text-opacity:1;color:rgba(var(--c-gold),var(--tw-text-opacity,1))}.text-\[\#f3f6f4\]{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.text-\[\#f3f6f4\]\/90{color:rgba(var(--c-text),.9)}.text-amber-300{--tw-text-opacity:1;color:rgba(var(--c-amber),var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgba(var(--c-green),var(--tw-text-opacity,1))}.text-rose-300{--tw-text-opacity:1;color:rgba(var(--c-rose),var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-\[\#8a9a91\]::-moz-placeholder{--tw-placeholder-opacity:1;color:rgba(var(--c-muted),var(--tw-placeholder-opacity,1))}.placeholder-\[\#8a9a91\]::placeholder{--tw-placeholder-opacity:1;color:rgba(var(--c-muted),var(--tw-placeholder-opacity,1))}.opacity-40{opacity:.4}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-\[0_0_8px_rgba\(52\2c 211\2c 153\2c 0\.85\)\]{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_0_8px_rgba\(52\2c 211\2c 153\2c 0\.85\)\]{--tw-shadow:0 0 8px rgba(52,211,153,.85);--tw-shadow-colored:0 0 8px var(--tw-shadow-color)}.shadow-\[0_4px_14px_-4px_rgba\(212\2c 175\2c 55\2c 0\.5\)\]{--tw-shadow:0 4px 14px -4px rgba(212,175,55,.5);--tw-shadow-colored:0 4px 14px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_6px_18px_-6px_rgba\(16\2c 185\2c 129\2c 0\.5\)\]{--tw-shadow:0 6px 18px -6px rgba(16,185,129,.5);--tw-shadow-colored:0 6px 18px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-\[0_6px_20px_-6px_rgba\(212\2c 175\2c 55\2c 0\.45\)\]{--tw-shadow:0 6px 20px -6px rgba(212,175,55,.45);--tw-shadow-colored:0 6px 20px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.blur{--tw-blur:blur(8px)}.blur,.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px)}.backdrop-blur-md,.backdrop-filter{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.\[overflow-wrap\:anywhere\]{overflow-wrap:anywhere}.selection\:bg-emerald-500\/25 ::-moz-selection{background-color:rgba(16,185,129,.25)}.selection\:bg-emerald-500\/25 ::selection{background-color:rgba(16,185,129,.25)}.selection\:text-emerald-200 ::-moz-selection{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.selection\:text-emerald-200 ::selection{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.selection\:bg-emerald-500\/25::-moz-selection{background-color:rgba(16,185,129,.25)}.selection\:bg-emerald-500\/25::selection{background-color:rgba(16,185,129,.25)}.selection\:text-emerald-200::-moz-selection{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.selection\:text-emerald-200::selection{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.first\:mt-0:first-child{margin-top:0}.hover\:border-rose-500\/30:hover{border-color:rgba(244,63,94,.3)}.hover\:border-white\/\[0\.16\]:hover{border-color:rgba(var(--ink),.16)}.hover\:border-white\/\[0\.2\]:hover{border-color:rgba(var(--ink),.2)}.hover\:bg-\[\#13221a\]:hover{--tw-bg-opacity:1;background-color:rgba(var(--c-hover),var(--tw-bg-opacity,1))}.hover\:bg-\[\#d4af37\]\/25:hover{background-color:rgba(212,175,55,.25)}.hover\:bg-\[\#e0bf54\]:hover{--tw-bg-opacity:1;background-color:rgb(224 191 84/var(--tw-bg-opacity,1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.hover\:bg-rose-500\/10:hover{background-color:rgba(244,63,94,.1)}.hover\:bg-rose-500\/20:hover{background-color:rgba(244,63,94,.2)}.hover\:bg-rose-950\/25:hover{background-color:rgba(244,63,94,.12)}.hover\:bg-white\/\[0\.04\]:hover{background-color:rgba(var(--ink),.04)}.hover\:bg-white\/\[0\.06\]:hover{background-color:rgba(var(--ink),.06)}.hover\:bg-white\/\[0\.08\]:hover{background-color:rgba(var(--ink),.08)}.hover\:bg-white\/\[0\.12\]:hover{background-color:rgba(var(--ink),.12)}.hover\:bg-white\/\[0\.1\]:hover{background-color:rgba(var(--ink),.1)}.hover\:text-\[\#f3f6f4\]:hover{--tw-text-opacity:1;color:rgba(var(--c-text),var(--tw-text-opacity,1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgba(var(--c-rose),var(--tw-text-opacity,1))}.focus\:border-\[\#d4af37\]\/60:focus{border-color:rgba(212,175,55,.6)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus-visible\:outline:focus-visible{outline-style:solid}.focus-visible\:outline-2:focus-visible{outline-width:2px}.focus-visible\:outline-\[\#d4af37\]:focus-visible{outline-color:#d4af37}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-30:disabled{opacity:.3}.disabled\:opacity-40:disabled{opacity:.4}.aria-\[invalid\=true\]\:border-rose-400\/60[aria-invalid=true]{border-color:rgba(251,113,133,.6)}@media (min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:gap-3{gap:.75rem}.sm\:p-5{padding:1.25rem}.sm\:px-4{padding-left:1rem;padding-right:1rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}</style>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Colours are "r, g, b" so they can be used with any opacity */
     :root {
       color-scheme: dark;
       --ink: 255, 255, 255;
@@ -111,7 +109,6 @@
 
     .text-gold { color: rgb(var(--c-gold)); }
 
-    /* Visible keyboard focus on dark felt */
     :focus-visible {
       outline: 2px solid rgb(var(--c-gold));
       outline-offset: 2px;
@@ -144,7 +141,6 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Native dialogs */
     dialog.sheet {
       width: min(calc(100% - 2rem), 28rem);
       max-height: min(90vh, 46rem);
@@ -165,7 +161,6 @@
       -webkit-backdrop-filter: blur(4px);
     }
 
-    /* Toast (lives in the top layer so it also shows over dialogs) */
     #toast {
       position: fixed;
       inset: auto auto calc(6.5rem + env(safe-area-inset-bottom)) 50%;
@@ -186,10 +181,10 @@
     #toast.is-visible {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
     }
+    /* Taps go through to whatever is underneath, except on the Undo button. */
+    #toast button { pointer-events: auto; }
 
-    /* Table view: 10 seats around an upright oval */
     .felt { position: relative; width: 100%; max-width: 26rem; height: 31rem; margin: 0 auto; }
     .felt-top {
       position: absolute;
@@ -243,8 +238,7 @@
       }
     }
 
-
-    /* Utilities used by the settle-up rows but missing from the compiled Tailwind above */
+    /* Utilities used by the settle-up rows but missing from the compiled Tailwind above, which only has classes that were in use when it was built */
     .w-36 { width: 9rem; }
     .mb-1\.5 { margin-bottom: 0.375rem; }
     .gap-1 { gap: 0.25rem; }
@@ -256,10 +250,8 @@
 </head>
 <body class="antialiased selection:bg-emerald-500/25 selection:text-emerald-200">
 
-  <!-- Screen-reader announcements for the running pot -->
   <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
 
-  <!-- Sticky Overview Header -->
   <header class="sticky top-0 z-30 surface-header">
     <div class="mx-auto max-w-3xl px-4 py-4 sm:px-6">
       <div class="flex items-center justify-between gap-4">
@@ -287,10 +279,8 @@
 
   <main class="mx-auto max-w-3xl px-4 pt-6 sm:px-6 space-y-6">
 
-    <!-- PLO variations reference -->
     <button id="plo-btn" type="button" aria-haspopup="dialog" class="surface-card btn-spring flex h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-gold hover:bg-[#13221a]">PLO variations</button>
 
-    <!-- Buy-in amount for NEW buy-ins ($100, $200, $500, $1,000) -->
     <section>
       <div class="mb-3 flex items-center justify-between gap-2 px-1">
         <span class="text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">Buy-in amount</span>
@@ -304,7 +294,6 @@
       </div>
     </section>
 
-    <!-- Player cards -->
     <section class="space-y-3">
       <div class="flex items-center justify-between gap-3 px-1">
         <h2 class="text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">Active Players</h2>
@@ -323,7 +312,6 @@
         <p id="unseated-note" class="hidden mt-2 text-center text-sm text-[#93a39a]"></p>
       </div>
 
-    <!-- Add Player -->
     <section id="add-player-section" class="surface-card rounded-2xl p-4 sm:p-5">
       <form id="add-player-form" class="flex gap-2.5 sm:gap-3">
         <input
@@ -344,7 +332,6 @@
       </form>
     </section>
 
-
       <div id="empty-state" class="surface-card rounded-2xl border-dashed border-white/[0.12] px-6 py-14 text-center">
         <div class="mx-auto mb-3.5 flex h-12 w-12 items-center justify-center rounded-2xl bg-white/[0.04] border border-white/[0.08] text-[#d4af37]">
           <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><line x1="19" y1="8" x2="19" y2="14"></line><line x1="22" y1="11" x2="16" y2="11"></line></svg>
@@ -356,7 +343,6 @@
       <div id="players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
     </section>
 
-    <!-- Secondary actions -->
     <section class="grid grid-cols-2 gap-2.5 pt-2">
       <button id="toggle-log-btn" type="button" aria-expanded="false" aria-controls="activity-log-section" class="surface-card btn-spring flex h-12 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-[#f3f6f4] hover:border-white/[0.16] hover:bg-[#13221a]">
         <svg class="h-4 w-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
@@ -369,7 +355,6 @@
       </button>
     </section>
 
-    <!-- Activity log -->
     <section id="activity-log-section" class="hidden surface-card rounded-2xl overflow-hidden">
       <div class="border-b border-white/[0.08] px-4 py-3.5 sm:px-5">
         <div class="flex items-start justify-between gap-3">
@@ -383,9 +368,10 @@
       <div id="activity-log-list" class="subtle-scroll max-h-72 overflow-y-auto divide-y divide-white/[0.06] px-4 py-1 sm:px-5 text-sm"></div>
     </section>
 
+    <p class="text-center text-sm"><a href="stable/" class="inline-block px-4 py-3 text-[#93a39a]" style="text-decoration:underline">Something wrong? Use the stable version</a></p>
+
   </main>
 
-  <!-- Bottom dock: always reachable by thumb -->
   <nav id="dock" aria-label="Table actions" class="fixed inset-x-0 bottom-0 z-40 surface-dock">
     <div class="mx-auto grid max-w-3xl grid-cols-[1.3fr_1.3fr_1fr] gap-2.5 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] sm:px-6">
       <button id="undo-btn" type="button" disabled class="surface-card btn-spring flex h-14 min-w-0 items-center gap-2.5 rounded-xl px-3.5 text-left hover:bg-[#13221a] disabled:opacity-40 disabled:pointer-events-none">
@@ -411,7 +397,6 @@
     </div>
   </nav>
 
-  <!-- Toast -->
   <div id="toast" popover="manual" role="status" aria-live="polite">
     <div class="flex items-center gap-3 rounded-full border border-white/[0.12] bg-[#0f1a14]/95 py-1.5 pl-4 pr-2 text-sm font-medium text-[#f3f6f4] shadow-2xl backdrop-blur-md">
       <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
@@ -420,7 +405,6 @@
     </div>
   </div>
 
-  <!-- PLO variations dialog -->
   <dialog id="plo-dialog" class="sheet" aria-labelledby="plo-title">
     <div class="p-6">
       <h2 id="plo-title" class="text-lg font-bold text-[#f3f6f4]">PLO variations</h2>
@@ -434,7 +418,6 @@
     </div>
   </dialog>
 
-  <!-- Seat dialog: add a player to an empty seat -->
   <dialog id="seat-add-dialog" class="sheet" aria-labelledby="seat-add-title">
     <form id="seat-add-form" class="p-6">
       <h2 id="seat-add-title" class="text-lg font-bold text-[#f3f6f4]"></h2>
@@ -446,7 +429,6 @@
     </form>
   </dialog>
 
-  <!-- Seat dialog: actions for a seated player -->
   <dialog id="seat-dialog" class="sheet" aria-labelledby="seat-title">
     <div class="p-6">
       <div class="flex items-start justify-between gap-3">
@@ -455,7 +437,7 @@
           <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div class="mt-1 tabular-nums text-3xl font-extrabold text-gold"><span id="seat-total"></span> <span class="text-sm font-semibold text-[#93a39a]">in</span></div>
+      <div class="mt-1 tabular-nums text-3xl font-extrabold text-gold"><span id="seat-total" aria-live="polite"></span> <span class="text-sm font-semibold text-[#93a39a]">in</span></div>
       <div id="seat-mix" class="mt-1 tabular-nums text-xs text-[#93a39a]"></div>
       <div class="mt-4 flex items-center gap-2">
         <button type="button" data-seat-action="dec" class="btn-spring tabular-nums flex h-12 min-w-[4.5rem] shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#070d0a] px-3 text-base font-bold text-[#93a39a] hover:text-[#f3f6f4] disabled:opacity-30 disabled:pointer-events-none"></button>
@@ -468,7 +450,6 @@
     </div>
   </dialog>
 
-  <!-- Reset dialog -->
   <dialog id="reset-dialog" class="sheet" aria-labelledby="reset-title" aria-describedby="reset-summary">
     <div class="p-6">
       <h2 id="reset-title" class="text-lg font-bold text-[#f3f6f4]">Reset the table?</h2>
@@ -477,7 +458,7 @@
         <button id="cancel-reset" type="button" autofocus class="btn-spring w-full rounded-xl border border-white/[0.14] bg-white/[0.08] px-4 py-3.5 text-sm font-bold text-[#f3f6f4] hover:bg-white/[0.12]">Cancel, keep everything</button>
         <button id="confirm-reset-counts" type="button" class="btn-spring w-full rounded-xl border border-white/[0.14] bg-transparent px-4 py-3 text-left hover:bg-white/[0.06]">
           <span class="block text-sm font-bold text-[#f3f6f4]">New round, keep players</span>
-          <span class="mt-0.5 block text-xs text-[#93a39a]">Clears all buy-ins and final stacks. Everyone starts at 0.</span>
+          <span class="mt-0.5 block text-xs text-[#93a39a]">Clears all buy-ins, final stacks and who is paying for whom. Everyone starts at 0.</span>
         </button>
         <button id="confirm-clear-all" type="button" class="btn-spring w-full rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-left hover:bg-rose-500/20">
           <span class="block text-sm font-bold text-rose-300">Clear everyone</span>
@@ -488,7 +469,6 @@
     </div>
   </dialog>
 
-  <!-- Copy fallback dialog (only if sharing and clipboard both fail) -->
   <dialog id="copy-dialog" class="sheet" aria-labelledby="copy-title">
     <div class="p-6">
       <h2 id="copy-title" class="text-lg font-bold text-[#f3f6f4]">Copy this message</h2>
@@ -501,7 +481,6 @@
     </div>
   </dialog>
 
-  <!-- Settle-up dialog -->
   <dialog id="settle-dialog" class="sheet sheet-wide" aria-labelledby="settle-title">
     <div class="sticky top-0 z-10 border-b border-white/[0.08] bg-[#0f1a14]">
      <div class="flex items-center justify-between gap-3 px-5 py-3">
@@ -532,6 +511,7 @@
         </div>
         <ul id="settle-list" class="divide-y divide-white/[0.08]"></ul>
         <p class="mt-2 text-xs text-[#93a39a]">Stack = total chips they cash out with. Net = profit or loss after buy-ins (e.g. -300). Pick per player. Empty counts as $0.</p>
+        <div id="via-box" style="margin-top:12px"></div>
       </div>
 
       <p id="settle-check" class="flex items-start gap-2 text-sm leading-relaxed"></p>
@@ -554,20 +534,19 @@
       'use strict';
 
       var STORAGE_KEY = 'felt_stack_v3_state';
-      var LEGACY_KEY = 'felt_stack_v2_state';
-      var ALLOWED_UNITS = [10000, 20000, 50000, 100000]; // cents
+      var ALLOWED_UNITS = [10000, 20000, 50000, 100000];
       var MAX_HISTORY = 50;
       var MAX_NAME = 24;
       var MAX_CENTS = 1000000000;
 
-      // Money is stored as integer cents. Each player holds a list of buy-ins (cents each).
+      // All money is integer cents.
       var state = {
         buyInUnit: 10000,
-        players: [],   // { id, name, buyIns: [cents], mode: 'stack'|'net', cashOut: cents | null, seat: 0-9 | null }; cashOut is what was typed: a final stack, or a net result (may be negative)
-        history: [],   // newest first: { id, time, text, full, snap: { players, buyInUnit } }
+        players: [],
+        history: [],
         settle: { mode: 'host', hostId: null },
-        view: 'list',  // 'list' | 'table'
-        redo: []       // newest first: { entry, after: { players, buyInUnit } }; cleared by any new action
+        view: 'list',
+        redo: []
       };
 
       function $(id) { return document.getElementById(id); }
@@ -622,14 +601,12 @@
       var seatDialog = $('seat-dialog');
       var seatAddDialog = $('seat-add-dialog');
       var seatName = $('seat-name');
-      var openSeat = null;   // seat number the add dialog is for
-      var openPlayer = null; // player id the seat dialog is for
-      var movingId = null;   // player id being moved to another seat
+      var openSeat = null;
+      var openPlayer = null;
+      var movingId = null;
 
       var toastTimer = null;
       var flashId = null;
-
-      /* ---------- light / dark ---------- */
 
       var THEME_KEY = 'felt_stack_theme'; // kept apart from the game, so undo and reset never touch it
       var themeBtn = $('theme-btn');
@@ -644,18 +621,16 @@
       setTheme(document.documentElement.dataset.theme);
       themeBtn.addEventListener('click', function () {
         var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-        try { localStorage.setItem(THEME_KEY, next); } catch (e) { /* works until reload */ }
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
         setTheme(next);
       });
       if (systemLight.addEventListener) systemLight.addEventListener('change', function (e) {
         var saved = null;
-        try { saved = localStorage.getItem(THEME_KEY); } catch (err) { /* storage blocked */ }
+        try { saved = localStorage.getItem(THEME_KEY); } catch (err) {}
         if (!saved) setTheme(e.matches ? 'light' : 'dark');
       });
 
-      /* ---------- PLO variations ---------- */
-
-      var PLO_GAMES = [[4, 1], [4, 2], [5, 1], [5, 2], [6, 1], [6, 2], [7, 1], [7, 2]]; // [hole cards, boards]
+      var PLO_GAMES = [[4, 1], [4, 2], [5, 1], [5, 2], [6, 1], [6, 2], [7, 1], [7, 2]];
       var ploDialog = $('plo-dialog');
 
       function ploCell(players, game) {
@@ -680,8 +655,6 @@
 
       $('plo-btn').addEventListener('click', openPlo);
       $('plo-close').addEventListener('click', function () { ploDialog.close(); });
-
-      /* ---------- helpers ---------- */
 
       function uid() {
         return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -715,11 +688,9 @@
 
       function plural(n, one, many) { return n === 1 ? one : many; }
 
-      // A player's list holds buy-ins (positive cents) and deductions (negative cents).
       function totalIn(p) { return sum(p.buyIns); }
       function totalPot() { return sum(state.players.map(totalIn)); }
 
-      // Buy-ins first (smallest to largest), then deductions.
       function groupAmounts(buyIns) {
         var map = {};
         buyIns.forEach(function (a) { map[a] = (map[a] || 0) + 1; });
@@ -745,18 +716,18 @@
         return d.toLocaleString('en-SG', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
       }
 
+      function playerById(id, players) {
+        return (players || state.players).find(function (p) { return p.id === id; });
+      }
+
       function clonePlayers(players) {
         return players.map(function (p) {
-          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), mode: p.mode, cashOut: p.cashOut, seat: p.seat };
+          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), mode: p.mode, cashOut: p.cashOut, seat: p.seat, via: p.via };
         });
       }
 
-      /* ---------- seats ---------- */
-
-      // Seat centres as [left %, top %], clockwise from top left.
       var SEATS = [[31, 6], [69, 6], [87, 27], [87, 50], [87, 73], [69, 94], [31, 94], [13, 73], [13, 50], [13, 27]];
 
-      // Keeps seats unique and gives anyone without one the first free seat. Players past the 10th stay unseated.
       function ensureSeats() {
         var taken = {};
         state.players.forEach(function (p) {
@@ -770,21 +741,21 @@
         });
       }
 
-      // Snapshots saved before seats existed have none: keep people where they sit now.
-      function keepSeats(restored) {
+      // Someone brought back to the table keeps their old pair only if it still fits the pairs made since they left.
+      function dropStalePairs(restored) {
         restored.forEach(function (p) {
-          if (p.seat !== null) return;
-          var now = state.players.filter(function (q) { return q.id === p.id; })[0];
-          if (now) p.seat = now.seat;
+          if (!p.via || playerById(p.id)) return;
+          var payer = playerById(p.via, restored);
+          var payerIsPaidFor = payer && restored.some(function (q) { return q.id === payer.via; });
+          var paysForOthers = restored.some(function (q) { return q.via === p.id; });
+          if (payerIsPaidFor || paysForOthers) p.via = null;
         });
       }
 
       function currentHost() {
-        var found = state.players.filter(function (p) { return p.id === state.settle.hostId; })[0];
+        var found = playerById(state.settle.hostId);
         return found || state.players[0] || null;
       }
-
-      /* ---------- persistence (validates everything it reads) ---------- */
 
       function cleanPlayer(p) {
         if (!p || typeof p !== 'object') return null;
@@ -797,7 +768,8 @@
         var mode = p.mode === 'net' ? 'net' : 'stack';
         var cashOut = Number.isInteger(p.cashOut) && Math.abs(p.cashOut) <= MAX_CENTS && (mode === 'net' || p.cashOut >= 0) ? p.cashOut : null;
         var seat = Number.isInteger(p.seat) && p.seat >= 0 && p.seat < SEATS.length ? p.seat : null;
-        return { id: id, name: name, buyIns: buyIns, mode: mode, cashOut: cashOut, seat: seat };
+        var via = typeof p.via === 'string' && p.via && p.via !== id ? p.via.slice(0, 40) : null;
+        return { id: id, name: name, buyIns: buyIns, mode: mode, cashOut: cashOut, seat: seat, via: via };
       }
 
       function cleanPlayers(list) {
@@ -817,6 +789,7 @@
               time: typeof h.time === 'string' ? h.time : '',
               text: h.text.slice(0, 120),
               full: !!h.full,
+              keepVia: !!h.keepVia,
               snap: { players: cleanPlayers(h.snap.players), buyInUnit: snapUnit }
             };
           }).filter(Boolean).slice(0, MAX_HISTORY);
@@ -828,92 +801,78 @@
         }
       }
 
-      // Older versions saved { buyInUnit: dollars, players: [{ id, name, count }] }.
-      function migrateLegacy(old) {
-        if (!old || typeof old !== 'object') return;
-        var unit = ([100, 200, 500, 1000].indexOf(old.buyInUnit) !== -1 ? old.buyInUnit : 100) * 100;
-        state.buyInUnit = unit;
-        var players = Array.isArray(old.players) ? old.players : [];
-        state.players = players.map(function (p) {
-          var count = Number.isInteger(p && p.count) && p.count >= 0 && p.count <= 1000 ? p.count : 0;
-          var buyIns = [];
-          for (var i = 0; i < count; i++) buyIns.push(unit);
-          return cleanPlayer({ id: p && p.id, name: p && p.name, buyIns: buyIns, cashOut: null });
-        }).filter(Boolean);
-      }
+      var lastRaw = null;
+      var syncing = false;  // true while showing another tab's change, which must not be saved back
 
       function loadState() {
         try {
           var raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) { applyParsed(JSON.parse(raw)); return; }
-          var legacy = localStorage.getItem(LEGACY_KEY);
-          if (legacy) migrateLegacy(JSON.parse(legacy));
+          lastRaw = raw;
+          if (raw) applyParsed(JSON.parse(raw));
         } catch (err) {
           console.error('Could not read saved table:', err);
         }
       }
 
       function saveState() {
+        if (syncing) return;
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          var raw = JSON.stringify(state);
+          localStorage.setItem(STORAGE_KEY, raw);
+          lastRaw = raw;
         } catch (err) {
           console.error('Could not save table:', err);
         }
       }
 
-      /* ---------- history: strict newest-first undo ---------- */
-
       // Call BEFORE changing state, so the snapshot is the state to return to.
       function commit(text, opts) {
+        hideToast(); // its Undo button would undo this action instead of its own
         state.history.unshift({
           id: uid(),
           time: new Date().toISOString(),
           text: text,
           full: !!(opts && opts.full),
+          keepVia: !!(opts && opts.keepVia),
           snap: { players: clonePlayers(state.players), buyInUnit: state.buyInUnit }
         });
         if (state.history.length > MAX_HISTORY) state.history.length = MAX_HISTORY;
         state.redo = [];
       }
 
+      function restoreTable(snap, entry) {
+        var restored = clonePlayers(snap.players);
+        restored.forEach(function (p) {
+          var now = playerById(p.id);
+          if (!now) return;
+          // Final stacks typed after this action must survive undoing the action.
+          if (!entry.full) { p.cashOut = now.cashOut; p.mode = now.mode; }
+          if (!entry.full || entry.keepVia) p.via = now.via;
+          // Snapshots saved before seats existed have none.
+          if (p.seat === null) p.seat = now.seat;
+        });
+        if (!entry.full) dropStalePairs(restored);
+        state.players = restored;
+        state.buyInUnit = snap.buyInUnit;
+        render();
+        if (settleDialog.open) { renderSettleRows(); updateSettle(); }
+      }
+
       function undo() {
         var entry = state.history.shift();
         if (!entry) return;
         state.redo.unshift({ entry: entry, after: { players: clonePlayers(state.players), buyInUnit: state.buyInUnit } });
-        var restored = clonePlayers(entry.snap.players);
-        if (!entry.full) {
-          // Final stacks typed after this action must survive undoing the action.
-          var current = {};
-          state.players.forEach(function (p) { current[p.id] = p; });
-          restored.forEach(function (p) { if (current[p.id]) { p.cashOut = current[p.id].cashOut; p.mode = current[p.id].mode; } });
-        }
-        keepSeats(restored);
-        state.players = restored;
-        state.buyInUnit = entry.snap.buyInUnit;
+        restoreTable(entry.snap, entry);
         showToast('Undid: ' + entry.text);
-        render();
-        if (settleDialog.open) { renderSettleRows(); updateSettle(); }
       }
 
       function redo() {
         var r = state.redo.shift();
         if (!r) return;
-        var restored = clonePlayers(r.after.players);
-        if (!r.entry.full) {
-          var current = {};
-          state.players.forEach(function (p) { current[p.id] = p; });
-          restored.forEach(function (p) { if (current[p.id]) { p.cashOut = current[p.id].cashOut; p.mode = current[p.id].mode; } });
-        }
-        keepSeats(restored);
-        state.players = restored;
-        state.buyInUnit = r.after.buyInUnit;
         state.history.unshift(r.entry);
+        restoreTable(r.after, r.entry);
         showToast('Redid: ' + r.entry.text);
-        render();
-        if (settleDialog.open) { renderSettleRows(); updateSettle(); }
       }
-
-      /* ---------- toast ---------- */
 
       function showToast(msg, opts) {
         var withUndo = !!(opts && opts.undo) && state.history.length > 0;
@@ -921,7 +880,7 @@
         toastUndo.classList.toggle('hidden', !withUndo);
         try {
           if (typeof toastEl.showPopover === 'function' && toastEl.matches(':popover-open')) toastEl.hidePopover();
-        } catch (e) { /* ignore */ }
+        } catch (e) {}
         // A modal dialog makes everything outside it inert, so while one is open
         // the toast must live inside it or its Undo button can't be pressed.
         var openDialogEl = document.querySelector('dialog.sheet[open]');
@@ -929,7 +888,7 @@
         if (toastEl.parentNode !== wantedParent) wantedParent.appendChild(toastEl);
         try {
           if (typeof toastEl.showPopover === 'function') toastEl.showPopover();
-        } catch (e) { /* popover unsupported: plain fixed element still works */ }
+        } catch (e) {}
         toastEl.classList.add('is-visible');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(hideToast, withUndo ? 6000 : 2600);
@@ -939,10 +898,8 @@
         toastEl.classList.remove('is-visible');
         try {
           if (typeof toastEl.hidePopover === 'function' && toastEl.matches(':popover-open')) toastEl.hidePopover();
-        } catch (e) { /* ignore */ }
+        } catch (e) {}
       }
-
-      /* ---------- dialogs ---------- */
 
       function openDialog(d) {
         if (typeof d.showModal === 'function') {
@@ -960,8 +917,6 @@
       [resetDialog, copyDialog, settleDialog, seatDialog, seatAddDialog].forEach(function (d) {
         d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
       });
-
-      /* ---------- sharing ---------- */
 
       function copyViaClipboard(text) {
         if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
@@ -999,7 +954,6 @@
         copyText$.select();
       }
 
-      // Default action: put the plain text on the clipboard, ready to paste into a chat.
       function copyMessage(text, what) {
         return copyViaClipboard(text).then(function (ok) {
           if (!ok) ok = copyViaSelection(text);
@@ -1008,7 +962,6 @@
         });
       }
 
-      // Optional: the phone's share sheet, sending only the text (never the page).
       function systemShare(text) {
         if (typeof navigator.share !== 'function') return copyMessage(text);
         return navigator.share({ text: text }).then(
@@ -1034,7 +987,6 @@
         return lines.join('\n');
       }
 
-      // Per-player buy-in vs final stack, plus the net, for the group chat.
       function buildTotalsText() {
         var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
         var t = settleTotals();
@@ -1049,7 +1001,6 @@
         return lines.join('\n');
       }
 
-      // Activity log, oldest first so it reads like the night happened.
       function buildLogText() {
         var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
         var lines = ['Poker activity log \u00b7 ' + date, ''];
@@ -1059,9 +1010,6 @@
         return lines.join('\n');
       }
 
-      /* ---------- settle-up maths (integer cents) ---------- */
-
-      // allowSign: net results may be negative ("-300", "+200").
       function parseMoney(str, allowSign) {
         var cleaned = String(str).replace(/[\s,$]/g, '').replace(/[\u2212\u2013]/g, '-');
         if (cleaned === '') return { value: null };
@@ -1071,10 +1019,9 @@
         return { value: cents };
       }
 
-      // An empty final-stack field counts as $0, so only players with chips need typing.
-      // In net mode the typed number is profit/loss, so the stack is buy-ins plus that (never below $0).
+      // An empty field counts as the $0 it shows.
       function stackOf(p) {
-        if (p.cashOut === null) return 0;
+        if (p.cashOut === null) return p.mode === 'net' ? totalIn(p) : 0;
         return p.mode === 'net' ? Math.max(0, totalIn(p) + p.cashOut) : p.cashOut;
       }
       function anyStackEntered() { return state.players.some(function (p) { return p.cashOut !== null; }); }
@@ -1085,14 +1032,51 @@
         return { pot: pot, sumOut: sumOut, diff: pot - sumOut };
       }
 
-      // Net result of each player = final stack (empty = $0) minus what they put in.
-      function netTransfers() {
+      function netOf(p) { return stackOf(p) - totalIn(p); }
+
+      // The host holds the money, so always settles for themselves.
+      function payerOf(p) {
+        var host = state.settle.mode === 'host' ? currentHost() : null;
+        var at = p;
+        for (var i = 0; i <= state.players.length; i++) {
+          var next = at === host ? null : playerById(at.via);
+          if (!next) return at;
+          at = next;
+        }
+        return p; // a loop
+      }
+
+      function settlesFor(p) {
+        return state.players.filter(function (q) { return q !== p && payerOf(q) === p; });
+      }
+
+      function settleUnits() {
+        return state.players.filter(function (p) { return payerOf(p) === p; }).map(function (p) {
+          var members = [p].concat(settlesFor(p));
+          return { p: p, net: sum(members.map(netOf)), members: members };
+        });
+      }
+
+      function groupDetails(u, transfers) {
+        if (u.members.length < 2) return [];
+        return [u.p.name + '\u2019s group ' + fmtSigned(u.net) + (transfers > 1 ? ' over ' + transfers + ' transfers' : '') + ': ' +
+          u.members.map(function (m) { return m.name + ' ' + fmtSigned(netOf(m)); }).join(', ')];
+      }
+
+      // Groups that cancel out still get a line, so nobody thinks they were missed.
+      function evenGroups(units) {
+        var lines = units.filter(function (u) { return u.members.length > 1 && u.net === 0; }).map(function (u) {
+          return { text: u.p.name + '\u2019s group is even', amt: 0, details: groupDetails(u, 0) };
+        });
+        return lines.length ? [{ title: 'No transfer needed', lines: lines, empty: '' }] : [];
+      }
+
+      function netTransfers(units) {
         var debtors = [];
         var creditors = [];
-        state.players.forEach(function (p) {
-          var net = stackOf(p) - totalIn(p);
-          if (net < 0) debtors.push({ name: p.name, amt: -net });
-          else if (net > 0) creditors.push({ name: p.name, amt: net });
+        units.forEach(function (u) {
+          if (u.net < 0) debtors.push({ name: u.p.name, amt: -u.net, unit: u, lines: [] });
+          else if (u.net > 0) creditors.push({ name: u.p.name, amt: u.net, unit: u, lines: [] });
         });
         var byAmt = function (a, b) { return b.amt - a.amt; };
         debtors.sort(byAmt);
@@ -1102,68 +1086,90 @@
         var j = 0;
         while (i < debtors.length && j < creditors.length) {
           var t = Math.min(debtors[i].amt, creditors[j].amt);
-          out.push({ text: debtors[i].name + ' pays ' + creditors[j].name, amt: t });
+          var line = { text: debtors[i].name + ' pays ' + creditors[j].name, amt: t, details: [] };
+          out.push(line);
+          debtors[i].lines.push(line);
+          creditors[j].lines.push(line);
           debtors[i].amt -= t;
           creditors[j].amt -= t;
           if (debtors[i].amt === 0) i++;
           if (creditors[j].amt === 0) j++;
         }
+        debtors.concat(creditors).forEach(function (x) {
+          var last = x.lines[x.lines.length - 1];
+          if (last) last.details = last.details.concat(groupDetails(x.unit, x.lines.length));
+        });
         var left = 0;
         for (var a = i; a < debtors.length; a++) left += debtors[a].amt;
         for (var b = j; b < creditors.length; b++) left += creditors[b].amt;
         return { lines: out, unmatched: left };
       }
 
-      // Returns { groups: [{ title, lines: [{ text, amt }], empty }], footer }
+      function lineAmt(l) { return fmt(l.signed ? Math.abs(l.amt) : l.amt); }
+
       function settlement() {
         var none = !anyStackEntered();
         var byAmt = function (a, b) { return b.amt - a.amt; };
+        var units = none ? [] : settleUnits();
 
         if (state.settle.mode === 'net') {
-          var r = none ? { lines: [], unmatched: 0 } : netTransfers();
+          var r = none ? { lines: [], unmatched: 0 } : netTransfers(units);
           return {
             groups: [{
               title: 'Transfers between players',
               lines: r.lines,
               empty: none ? 'Enter final stacks to see who pays whom.' : 'Nobody owes anyone.'
-            }],
+            }].concat(evenGroups(units)),
             footer: r.unmatched > 0
               ? 'The last ' + fmt(r.unmatched) + ' can\u2019t be matched yet. Check every final stack is in and that they add up to the pot.'
               : ''
           };
         }
 
-        // Via host: players who are down pay the host, the host pays players who are up.
         var host = currentHost();
         var hostName = host ? host.name : 'The host';
         var pay = [];
         var payout = [];
-        state.players.forEach(function (p) {
-          if (none || (host && p.id === host.id)) return;
-          var net = stackOf(p) - totalIn(p);
-          if (net < 0) pay.push({ text: p.name + ' pays ' + hostName, amt: -net });
-          else if (net > 0) payout.push({ text: hostName + ' pays ' + p.name, amt: net });
+        var others = units.filter(function (u) { return u.p !== host; });
+        others.forEach(function (u) {
+          var details = groupDetails(u, 1);
+          if (u.net < 0) pay.push({ text: u.p.name + ' pays ' + hostName, amt: -u.net, details: details });
+          else if (u.net > 0) payout.push({ text: hostName + ' pays ' + u.p.name, amt: u.net, details: details });
         });
         pay.sort(byAmt);
         payout.sort(byAmt);
         var collected = sum(pay.map(function (l) { return l.amt; }));
         var paidOut = sum(payout.map(function (l) { return l.amt; }));
-        var footer = '';
-        if (!none) {
-          var hostNet = collected - paidOut;
-          footer = hostName + ' collects ' + fmt(collected) + ' and pays out ' + fmt(paidOut) +
-            (hostNet === 0 ? ', so ends level.' : ', so ends ' + fmtSigned(hostNet) + '.');
+        var groups = [
+          { title: 'Pay the host', lines: pay, empty: none ? 'Enter final stacks first.' : 'Nobody needs to pay the host.' },
+          { title: 'Host pays out', lines: payout, empty: none ? 'Enter final stacks first.' : 'No payouts needed.' }
+        ].concat(evenGroups(others));
+        // The host's own result is stack minus buy-ins, the same as their row. Once the stacks match the pot it equals
+        // collected minus paid out, after the friends who settle with the host privately.
+        if (!none && host) {
+          var friends = settlesFor(host);
+          var own = netOf(host);
+          var privately = friends.filter(function (p) { return netOf(p) !== 0; }).map(function (p) {
+            var net = netOf(p);
+            return {
+              text: net < 0 ? p.name + ' owes ' + hostName + ' (settled privately)' : hostName + ' owes ' + p.name + ' (settled privately)',
+              amt: Math.abs(net)
+            };
+          });
+          groups.push({
+            title: hostName + ' (host)',
+            lines: [
+              { text: 'Collects from players', amt: collected },
+              { text: 'Pays out to players', amt: paidOut }
+            ].concat(privately, [
+              { text: own > 0 ? 'Host is up' : own < 0 ? 'Host is down' : 'Host is even', amt: own, signed: true }
+            ]),
+            empty: ''
+          });
         }
-        return {
-          groups: [
-            { title: 'Pay the host', lines: pay, empty: none ? 'Enter final stacks first.' : 'Nobody is down.' },
-            { title: 'Host pays out', lines: payout, empty: none ? 'Enter final stacks first.' : 'Nobody is up.' }
-          ],
-          footer: footer
-        };
+        return { groups: groups };
       }
 
-      // Compact message for the group chat: just who pays whom.
       function buildSettleText() {
         var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
         var t = settleTotals();
@@ -1173,7 +1179,10 @@
           lines.push('');
           lines.push(g.title);
           if (g.lines.length) {
-            g.lines.forEach(function (l) { lines.push('\u2022 ' + l.text + ' ' + fmt(l.amt)); });
+            g.lines.forEach(function (l) {
+              lines.push('\u2022 ' + l.text + ' ' + lineAmt(l));
+              (l.details || []).forEach(function (d) { lines.push('   ' + d); });
+            });
           } else {
             lines.push('\u2022 ' + g.empty);
           }
@@ -1184,8 +1193,6 @@
         }
         return lines.join('\n');
       }
-
-      /* ---------- rendering ---------- */
 
       var ACTIVE_PILL = 'btn-spring tabular-nums rounded-lg py-3 text-sm sm:text-base font-bold bg-[#d4af37] text-[#070d0a] shadow-[0_4px_14px_-4px_rgba(212,175,55,0.5)]';
       var IDLE_PILL = 'btn-spring tabular-nums rounded-lg py-3 text-sm sm:text-base font-semibold text-[#93a39a] hover:text-[#f3f6f4] hover:bg-white/[0.04]';
@@ -1247,7 +1254,7 @@
       }
 
       function renderFelt() {
-        var moving = state.players.filter(function (p) { return p.id === movingId; })[0];
+        var moving = playerById(movingId);
         if (!moving) movingId = null;
         $('move-bar').classList.toggle('hidden', !moving);
         $('move-text').textContent = moving ? 'Tap a seat for ' + moving.name : '';
@@ -1345,8 +1352,6 @@
         if (el) el.focus({ preventScroll: true });
       }
 
-      /* ---------- actions ---------- */
-
       presetPills.forEach(function (pill) {
         pill.addEventListener('click', function () {
           var val = Number(pill.dataset.amount);
@@ -1363,7 +1368,7 @@
         var name = Array.from(playerNameInput.value.trim()).slice(0, MAX_NAME).join('');
         if (!name) { playerNameInput.focus(); return; }
         commit('Added ' + name + ' (' + fmt(state.buyInUnit) + ' in)');
-        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: null };
+        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: null, via: null };
         state.players.push(player);
         flashId = player.id;
         playerNameInput.value = '';
@@ -1371,21 +1376,18 @@
         render();
       });
 
-      // Shared by the list cards and the table's seat dialog. Returns false if nothing changed.
       function playerAction(id, action) {
         var idx = state.players.findIndex(function (p) { return p.id === id; });
         if (idx === -1) return false;
         var player = state.players[idx];
         var unit = state.buyInUnit;
         if (action === 'inc') {
-          // If a deduction of this exact amount exists, adding cancels it out.
           var deductionAt = player.buyIns.lastIndexOf(-unit);
           commit(deductionAt !== -1 ? '+' + fmt(unit) + ' back to ' + player.name : '+' + fmt(unit) + ' buy-in for ' + player.name);
           if (deductionAt !== -1) player.buyIns.splice(deductionAt, 1);
           else player.buyIns.push(unit);
           flashId = player.id;
         } else if (action === 'dec') {
-          // Deducts the amount currently selected, not whatever was added last.
           if (totalIn(player) < unit) return false;
           var buyInAt = player.buyIns.lastIndexOf(unit);
           commit('\u2212' + fmt(unit) + ' from ' + player.name);
@@ -1411,8 +1413,6 @@
         if (playerAction(id, action) && action !== 'remove') refocus(id, action);
       });
 
-      /* ----- table view ----- */
-
       viewToggle.addEventListener('click', function (e) {
         var b = e.target.closest('button[data-view]');
         if (!b || b.dataset.view === state.view) return;
@@ -1427,7 +1427,7 @@
       }
 
       function moveTo(seat) {
-        var player = state.players.filter(function (p) { return p.id === movingId; })[0];
+        var player = playerById(movingId);
         var other = state.players.filter(function (p) { return p.seat === seat; })[0];
         movingId = null;
         if (player && player !== other) {
@@ -1458,6 +1458,12 @@
           return;
         }
         openPlayer = player.id;
+        renderSeatDialog(player);
+        openDialog(seatDialog);
+      });
+
+      function renderSeatDialog(player) {
+        var unit = fmt(state.buyInUnit);
         $('seat-title').textContent = player.name;
         $('seat-total').textContent = fmt(totalIn(player));
         $('seat-mix').textContent = breakdownText(player.buyIns, ' \u00b7 ');
@@ -1465,15 +1471,14 @@
         dec.textContent = '\u2212' + unit;
         dec.disabled = totalIn(player) < state.buyInUnit;
         seatDialog.querySelector('[data-seat-action="inc"]').textContent = '+ ' + unit + ' buy-in';
-        openDialog(seatDialog);
-      });
+      }
 
       $('seat-add-form').addEventListener('submit', function (e) {
         e.preventDefault();
         var name = Array.from(seatName.value.trim()).slice(0, MAX_NAME).join('');
         if (!name) { seatName.focus(); return; }
         commit('Added ' + name + ' (' + fmt(state.buyInUnit) + ' in)');
-        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: openSeat };
+        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: openSeat, via: null };
         state.players.push(player);
         flashId = player.id;
         closeDialog(seatAddDialog);
@@ -1482,20 +1487,33 @@
       });
       $('seat-add-cancel').addEventListener('click', function () { closeDialog(seatAddDialog); });
       $('seat-close').addEventListener('click', function () { closeDialog(seatDialog); });
+      // +/- redraw the seats, so the browser can't return focus to the seat that opened the dialog.
+      seatDialog.addEventListener('close', function () {
+        var player = playerById(openPlayer);
+        if (player) focusSeat(player.seat);
+      });
 
       seatDialog.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-seat-action]');
         if (!btn) return;
-        var player = state.players.filter(function (p) { return p.id === openPlayer; })[0];
-        closeDialog(seatDialog);
-        if (!player) return;
-        var seat = player.seat;
+        var player = playerById(openPlayer);
         var action = btn.dataset.seatAction;
+        if (!player) { closeDialog(seatDialog); return; }
+        // Buy-ins are often several taps in a row (e.g. +$100 three times), so +/- keep the dialog open.
+        if (action === 'inc' || action === 'dec') {
+          playerAction(player.id, action);
+          renderSeatDialog(player);
+          var decBtn = seatDialog.querySelector('[data-seat-action="dec"]');
+          if (decBtn.disabled) seatDialog.querySelector('[data-seat-action="inc"]').focus();
+          return;
+        }
+        closeDialog(seatDialog);
+        var seat = player.seat;
         if (action === 'move') {
           movingId = player.id;
           render();
-        } else if (playerAction(player.id, action) && action !== 'remove') {
-          showToast(state.history[0].text, { undo: true });
+        } else {
+          playerAction(player.id, action);
         }
         focusSeat(seat);
       });
@@ -1518,8 +1536,6 @@
         if (opening) activityLogSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       });
 
-      /* ----- reset ----- */
-
       resetBtn.addEventListener('click', function () {
         if (!state.players.length) { showToast('The table is already empty'); return; }
         var n = state.players.length;
@@ -1530,7 +1546,8 @@
 
       confirmResetCounts.addEventListener('click', function () {
         commit('New round (cleared ' + fmt(totalPot()) + ')', { full: true });
-        state.players.forEach(function (p) { p.buyIns = []; p.cashOut = null; });
+        state.players.forEach(function (p) { p.buyIns = []; p.cashOut = null; p.via = null; });
+        badAmounts = {};
         closeDialog(resetDialog);
         render();
         showToast('New round started', { undo: true });
@@ -1545,12 +1562,8 @@
         showToast('Table cleared', { undo: true });
       });
 
-      /* ----- copy fallback ----- */
-
       $('copy-select').addEventListener('click', function () { copyText$.focus(); copyText$.select(); });
       $('copy-done').addEventListener('click', function () { closeDialog(copyDialog); });
-
-      /* ----- settle-up ----- */
 
       var MODE_ACTIVE = 'mode-pill btn-spring rounded-lg py-3 text-sm font-bold bg-[#d4af37] text-[#070d0a] shadow-[0_4px_14px_-4px_rgba(212,175,55,0.5)]';
       var MODE_IDLE = 'mode-pill btn-spring rounded-lg py-3 text-sm font-semibold text-[#93a39a] hover:text-[#f3f6f4] hover:bg-white/[0.04]';
@@ -1563,6 +1576,9 @@
         var a = Math.abs(c);
         return (c < 0 ? '-' : '') + (a % 100 === 0 ? String(a / 100) : (a / 100).toFixed(2));
       }
+
+      // Mistyped amounts by player id. They aren't saved, so redrawing the rows has to put them back until they are fixed.
+      var badAmounts = {};
 
       function renderSettleRows() {
         var host = currentHost();
@@ -1591,11 +1607,101 @@
             '</li>';
         }).join('');
 
+        state.players.forEach(function (p) {
+          if (!(p.id in badAmounts)) return;
+          if (p.cashOut !== null) { delete badAmounts[p.id]; return; }
+          var li = settleList.querySelector('li[data-id="' + p.id + '"]');
+          li.querySelector('input[data-cashout]').value = badAmounts[p.id];
+          readAmount(li, p);
+          saveState(); // it may be valid now, e.g. "-50" after switching to Net
+        });
+
         var host2 = currentHost();
         hostSelect.innerHTML = state.players.map(function (p) {
           return '<option value="' + p.id + '"' + (host2 && host2.id === p.id ? ' selected' : '') + '>' + escapeHtml(p.name) + '</option>';
         }).join('');
       }
+
+      var viaBox = $('via-box');
+      var viaForm = null;
+
+      function viaSelect(key, label, players, chosen) {
+        return '<label class="block text-sm text-[#93a39a]">' + label +
+          '<select data-via-field="' + key + '" class="mt-1 w-full rounded-xl border border-white/[0.1] bg-[#070d0a] text-base font-medium text-[#f3f6f4]" style="display:block;height:48px;padding:0 10px">' +
+            '<option value="">Choose\u2026</option>' +
+            players.map(function (p) {
+              return '<option value="' + escapeHtml(p.id) + '"' + (p.id === chosen ? ' selected' : '') + '>' + escapeHtml(p.name) + '</option>';
+            }).join('') +
+          '</select></label>';
+      }
+
+      function renderVia() {
+        var host = state.settle.mode === 'host' ? currentHost() : null;
+        var has = function (list, id) { return list.some(function (p) { return p.id === id; }); };
+        var payers = state.players.filter(function (p) { return payerOf(p) === p; });
+        var friends = state.players.length < 2 ? [] : payers.filter(function (p) { return p !== host && !settlesFor(p).length; });
+        var html = state.players.filter(function (p) { return payerOf(p) !== p; }).map(function (p) {
+          return '<div class="flex items-center justify-between gap-2 text-sm text-[#f3f6f4]">' +
+            '<span class="min-w-0 [overflow-wrap:anywhere]">' + escapeHtml(p.name) + ' settles through ' + escapeHtml(payerOf(p).name) + '</span>' +
+            '<button type="button" data-via-remove="' + escapeHtml(p.id) + '" aria-label="Let ' + escapeHtml(p.name) + ' settle for themselves" class="btn-spring flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#93a39a] hover:text-[#f3f6f4]">\u2715</button>' +
+          '</div>';
+        }).join('');
+        if (viaForm && !friends.length) viaForm = null;
+        if (viaForm) {
+          if (!has(friends, viaForm.who)) viaForm.who = '';
+          if (viaForm.payer === viaForm.who || !has(payers, viaForm.payer)) viaForm.payer = '';
+          var ready = viaForm.who && viaForm.payer;
+          html += '<div class="space-y-2.5 rounded-xl border border-white/[0.1] p-4">' +
+            viaSelect('who', 'Who is being paid for?', friends.filter(function (p) { return p.id !== viaForm.payer; }), viaForm.who) +
+            viaSelect('payer', 'Who is paying for them?', payers.filter(function (p) { return p.id !== viaForm.who; }), viaForm.payer) +
+            '<div class="flex gap-2.5 pt-1">' +
+              '<button type="button" class="btn-spring h-12 flex-1 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Cancel</button>' +
+              '<button type="button" data-via-save' + (ready ? '' : ' disabled') + ' class="btn-spring h-12 flex-1 rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54] disabled:opacity-40 disabled:pointer-events-none">Add</button>' +
+            '</div></div>';
+        } else if (friends.length) {
+          html += '<button type="button" data-via-open class="btn-spring h-11 w-full rounded-xl border border-white/[0.14] text-sm font-semibold text-[#93a39a] hover:text-[#f3f6f4]">+ Someone is paying for a friend</button>';
+        }
+        if (viaBox._html !== html) { viaBox.innerHTML = html; viaBox._html = html; }
+      }
+
+      function refreshVia(focusOn) {
+        updateSettle();
+        var el = viaBox.querySelector(focusOn) || viaBox.querySelector('select, button');
+        if (el) el.focus({ preventScroll: true });
+      }
+
+      viaBox.addEventListener('change', function (e) {
+        var key = e.target.dataset.viaField;
+        if (!key || !viaForm) return;
+        viaForm[key] = e.target.value;
+        refreshVia('[data-via-field="' + key + '"]');
+      });
+
+      viaBox.addEventListener('click', function (e) {
+        var btn = e.target.closest('button');
+        if (!btn) return;
+        if ('viaOpen' in btn.dataset) {
+          viaForm = { who: '', payer: '' };
+          refreshVia('[data-via-field="who"]');
+          return;
+        }
+        var id = 'viaSave' in btn.dataset ? viaForm.who : btn.dataset.viaRemove;
+        var player = playerById(id);
+        if (player) {
+          if ('viaSave' in btn.dataset) {
+            // The newest pair wins: drop saved pairs it conflicts with, including one hidden because that person is the host.
+            state.players.forEach(function (p) {
+              if (p.id === viaForm.payer || p.via === player.id) p.via = null;
+            });
+            player.via = viaForm.payer;
+          } else {
+            player.via = null;
+          }
+          saveState();
+        }
+        if (!('viaRemove' in btn.dataset)) viaForm = null;
+        refreshVia('[data-via-open]');
+      });
 
       var CHECK_ICON = '<svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12.5 11 15.5 16 9.5"></polyline></svg>';
       var WARN_ICON = '<svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>';
@@ -1623,18 +1729,23 @@
             netEl.textContent = '';
           } else {
             var net = stackOf(p) - totalIn(p);
-            netEl.textContent = '\u00b7 Net ' + fmtSigned(net);
+            netEl.textContent = '\u00b7 Net ' + fmtSigned(net).replace('\u2212', '\u2212\u2060');
             netEl.className = net > 0 ? 'text-emerald-300 font-semibold' : net < 0 ? 'text-rose-300 font-semibold' : 'font-semibold';
           }
           var tag = li.querySelector('[data-host-tag]');
           tag.classList.toggle('hidden', !(mode === 'host' && host && host.id === p.id));
         });
 
+        renderVia();
+
         var t = settleTotals();
 
-        // Always-visible pot vs final stacks comparison (pinned under the dialog title).
+        var invalid = state.players.filter(function (p) {
+          return settleList.querySelector('li[data-id="' + p.id + '"] input[aria-invalid="true"]');
+        }).map(function (p) { return p.name; });
         var status;
-        if (!anyStackEntered()) status = { cls: 'text-[#93a39a]', icon: '', text: 'Enter final stacks' };
+        if (invalid.length) status = { cls: 'text-amber-300', icon: WARN_ICON, text: invalid.length === 1 ? 'Fix 1 amount' : 'Fix ' + invalid.length + ' amounts' };
+        else if (!anyStackEntered()) status = { cls: 'text-[#93a39a]', icon: '', text: 'Enter final stacks' };
         else if (t.diff === 0) status = { cls: 'text-emerald-300', icon: CHECK_ICON, text: 'Matches the pot' };
         else if (t.diff > 0) status = { cls: 'text-amber-300', icon: WARN_ICON, text: fmt(t.diff) + ' short' };
         else status = { cls: 'text-amber-300', icon: WARN_ICON, text: fmt(-t.diff) + ' over' };
@@ -1645,8 +1756,10 @@
 
         var msg;
         var good = false;
-        if (!anyStackEntered()) {
-          msg = 'Enter each player\u2019s final stack, or switch them to Net to enter profit or loss. Leave a field empty for $0.';
+        if (invalid.length) {
+          msg = 'Fix the amount for ' + invalid.join(', ') + '. Until then the results below are wrong and can\u2019t be copied.';
+        } else if (!anyStackEntered()) {
+          msg = 'Enter each player\u2019s final stack, or switch them to Net to enter profit or loss. An empty field counts as $0.';
         } else if (t.diff === 0) {
           msg = 'Balanced: final stacks add up to the ' + fmt(t.pot) + ' pot.';
           good = true;
@@ -1655,16 +1768,17 @@
         } else {
           msg = 'Final stacks are ' + fmt(-t.diff) + ' over the ' + fmt(t.pot) + ' pot. Check the numbers before paying out.';
         }
-        settleCheck.className = 'flex items-start gap-2 text-sm leading-relaxed ' + (good ? 'text-emerald-300' : !anyStackEntered() ? 'text-[#93a39a]' : 'text-amber-300');
-        settleCheck.innerHTML = (good ? CHECK_ICON : !anyStackEntered() ? '' : WARN_ICON) + '<span>' + escapeHtml(msg) + '</span>';
+        settleCheck.className = 'flex items-start gap-2 text-sm leading-relaxed ' + (good ? 'text-emerald-300' : !invalid.length && !anyStackEntered() ? 'text-[#93a39a]' : 'text-amber-300');
+        settleCheck.innerHTML = (good ? CHECK_ICON : !invalid.length && !anyStackEntered() ? '' : WARN_ICON) + '<span>' + escapeHtml(msg) + '</span>';
 
         var s = settlement();
         settleResult.innerHTML = s.groups.map(function (g) {
           var body = g.lines.length
             ? '<ul class="mt-1 divide-y divide-white/[0.08]">' + g.lines.map(function (l) {
                 return '<li class="flex items-baseline justify-between gap-4 py-3">' +
-                  '<span class="min-w-0 text-[#f3f6f4] [overflow-wrap:anywhere]">' + escapeHtml(l.text) + '</span>' +
-                  '<span class="tabular-nums shrink-0 text-lg font-bold text-gold">' + fmt(l.amt) + '</span>' +
+                  '<span class="min-w-0 text-[#f3f6f4] [overflow-wrap:anywhere]">' + escapeHtml(l.text) +
+                    (l.details || []).map(function (d) { return '<span class="mt-0.5 block text-sm text-[#93a39a]">' + escapeHtml(d).replace(/\u2212/g, '\u2212\u2060') + '</span>'; }).join('') + '</span>' +
+                  '<span class="tabular-nums shrink-0 text-lg font-bold ' + (l.signed ? (l.amt > 0 ? 'text-emerald-300' : l.amt < 0 ? 'text-rose-300' : 'text-gold') : 'text-gold') + '">' + lineAmt(l) + '</span>' +
                 '</li>';
               }).join('') + '</ul>'
             : '<p class="py-2 text-sm text-[#93a39a]">' + escapeHtml(g.empty) + '</p>';
@@ -1672,15 +1786,18 @@
         }).join('') + (s.footer ? '<p class="mt-4 text-sm text-[#93a39a]">' + escapeHtml(s.footer) + '</p>' : '');
 
         var anyEntered = anyStackEntered();
-        settleCopy.disabled = !anyEntered;
-        settleShare.disabled = !anyEntered;
-        settleClear.disabled = !anyEntered;
-        settleClear.classList.toggle('opacity-40', !anyEntered);
-        settleClear.classList.toggle('pointer-events-none', !anyEntered);
+        settleCopy.disabled = !anyEntered || invalid.length > 0;
+        settleCopyTotals.disabled = invalid.length > 0;
+        settleShare.disabled = !anyEntered || invalid.length > 0;
+        var canClear = anyEntered || invalid.length > 0;
+        settleClear.disabled = !canClear;
+        settleClear.classList.toggle('opacity-40', !canClear);
+        settleClear.classList.toggle('pointer-events-none', !canClear);
       }
 
       settleBtn.addEventListener('click', function () {
         if (!state.players.length) { showToast('Add players first'); return; }
+        viaForm = null;
         renderSettleRows();
         updateSettle();
         openDialog(settleDialog);
@@ -1701,12 +1818,8 @@
         updateSettle();
       });
 
-      settleList.addEventListener('input', function (e) {
-        var input = e.target.closest('input[data-cashout]');
-        if (!input) return;
-        var li = input.closest('li');
-        var player = state.players.find(function (p) { return p.id === li.dataset.id; });
-        if (!player) return;
+      function readAmount(li, player) {
+        var input = li.querySelector('input[data-cashout]');
         var isNet = player.mode === 'net';
         var parsed = parseMoney(input.value, isNet);
         if (isNet && typeof parsed.value === 'number' && parsed.value < -totalIn(player)) {
@@ -1715,6 +1828,7 @@
         var err = li.querySelector('[data-err]');
         if (parsed.invalid) {
           player.cashOut = null;
+          badAmounts[player.id] = input.value;
           err.textContent = parsed.tooLow
             ? 'A loss can\u2019t be more than the ' + fmt(totalIn(player)) + ' put in'
             : (isNet ? 'Enter a result like 250 or -300' : 'Enter an amount like 250 or 250.50');
@@ -1722,19 +1836,28 @@
           err.classList.remove('hidden');
         } else {
           player.cashOut = parsed.value;
+          delete badAmounts[player.id];
           input.removeAttribute('aria-invalid');
           err.classList.add('hidden');
         }
+      }
+
+      settleList.addEventListener('input', function (e) {
+        var input = e.target.closest('input[data-cashout]');
+        if (!input) return;
+        var li = input.closest('li');
+        var player = playerById(li.dataset.id);
+        if (!player) return;
+        readAmount(li, player);
         saveState();
         updateSettle();
       });
 
-      // Switching Stack/Net keeps the player's result the same and re-expresses it in the new mode.
       settleList.addEventListener('click', function (e) {
         var btn = e.target.closest('button[data-pmode]');
         if (!btn) return;
         var li = btn.closest('li');
-        var player = state.players.find(function (p) { return p.id === li.dataset.id; });
+        var player = playerById(li.dataset.id);
         if (!player || player.mode === btn.dataset.pmode) return;
         if (player.cashOut !== null) {
           player.cashOut = btn.dataset.pmode === 'net' ? player.cashOut - totalIn(player) : stackOf(player);
@@ -1748,8 +1871,9 @@
       });
 
       settleClear.addEventListener('click', function () {
-        commit('Cleared final stacks', { full: true });
+        commit('Cleared final stacks', { full: true, keepVia: true });
         state.players.forEach(function (p) { p.cashOut = null; });
+        badAmounts = {};
         renderSettleRows();
         render();
         updateSettle();
@@ -1769,7 +1893,36 @@
         systemShare(buildSettleText());
       });
 
-      /* ---------- init ---------- */
+      // The stable and latest versions share one saved table, so reload it when coming back with the Back button.
+      window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+      // Another tab (either version) changed the table: show its version, or this tab's next save would undo it.
+      function syncFromOtherTab() {
+        var raw = null;
+        try { raw = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+        if (!raw || raw === lastRaw) return;
+        syncing = true;
+        try {
+          state.history = [];
+          state.redo = [];
+          state.view = 'list';
+          state.settle = { mode: 'host', hostId: null };
+          loadState();
+          render();
+          hideToast(); // its Undo button may now point at a different action
+          if (settleDialog.open) { renderSettleRows(); updateSettle(); }
+          if (seatDialog.open) {
+            var open = playerById(openPlayer);
+            if (open) renderSeatDialog(open);
+            else closeDialog(seatDialog);
+          }
+        } finally {
+          syncing = false;
+        }
+      }
+      window.addEventListener('storage', function (e) { if (e.key === STORAGE_KEY) syncFromOtherTab(); });
+      // Phones freeze background tabs, which can miss the event above.
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) syncFromOtherTab(); });
+      window.addEventListener('focus', syncFromOtherTab);
 
       loadState();
       render();
