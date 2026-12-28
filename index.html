@@ -154,6 +154,23 @@
       box-shadow: 0 30px 80px -20px rgba(var(--c-shadow), 0.8);
     }
     dialog.sheet.sheet-wide { width: min(calc(100% - 1.5rem), 38rem); }
+    /* Safari paints its own grey over a native select's background. */
+    dialog.sheet select {
+      -webkit-appearance: none;
+      appearance: none;
+      padding-right: 2.5rem;
+      text-overflow: ellipsis;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2378877f' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.875rem center;
+      background-size: 1rem;
+    }
+    #settle-dialog h3 { overflow-wrap: anywhere; }
+    @media (max-width: 359px) {
+      #plo-dialog { width: calc(100% - 1rem); max-width: none; }
+      #plo-dialog > div { padding: 1rem; }
+      #plo-dialog table { font-size: 0.75rem; }
+    }
     dialog.sheet[open] { animation: sheet-enter 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
     dialog.sheet::backdrop {
       background: rgba(0, 0, 0, 0.75);
@@ -413,14 +430,15 @@
 
   <dialog id="plo-dialog" class="sheet" aria-labelledby="plo-title">
     <div class="p-6">
-      <h2 id="plo-title" class="text-lg font-bold text-[#f3f6f4]">PLO variations</h2>
+      <!-- Focus starts here because focusing Close scrolls small screens past the title. -->
+      <h2 id="plo-title" tabindex="-1" autofocus style="outline:none" class="text-lg font-bold text-[#f3f6f4]">PLO variations</h2>
       <p class="mt-2 text-sm leading-relaxed text-[#93a39a]">Hole cards / boards, one 52-card deck. Use exactly 2 hole cards with 3 from a board.</p>
       <table class="mt-4 w-full text-center text-sm tabular-nums">
         <thead class="text-[#93a39a]"><tr id="plo-head"></tr></thead>
         <tbody id="plo-body" class="divide-y divide-white/[0.08]"></tbody>
       </table>
       <p class="mt-4 text-xs leading-relaxed text-[#93a39a]">Numbers are cards left after dealing every hand and board, before burns. Amber: fewer than 3 left, so not enough to burn on every street. &ndash; not enough cards.</p>
-      <button id="plo-close" type="button" autofocus class="btn-spring mt-4 h-12 w-full rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Close</button>
+      <button id="plo-close" type="button" class="btn-spring mt-4 h-12 w-full rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Close</button>
     </div>
   </dialog>
 
@@ -531,7 +549,7 @@
       <div>
         <div class="mb-1 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">
           <span>Players</span>
-          <span>Final stack or net (SGD)</span>
+          <span style="margin-left:12px;text-align:right">Final stack or net (SGD)</span>
         </div>
         <ul id="settle-list" class="divide-y divide-white/[0.08]"></ul>
         <p class="mt-2 text-xs text-[#93a39a]">Stack = total chips they cash out with. Net = profit or loss after buy-ins (e.g. -300). Pick per player. Empty counts as $0.</p>
@@ -678,6 +696,7 @@
             PLO_GAMES.map(function (g) { return ploCell(n, g); }).join('') + '</tr>';
         }).join('');
         ploDialog.showModal();
+        ploDialog.scrollTop = 0;
       }
 
       $('plo-btn').addEventListener('click', openPlo);
@@ -1740,8 +1759,8 @@
             '<li data-id="' + p.id + '" class="flex items-start justify-between gap-4 py-3.5">' +
               '<div class="min-w-0 flex-1">' +
                 '<div class="font-semibold text-[#f3f6f4] [overflow-wrap:anywhere]">' + name +
-                  '<span data-host-tag class="' + (isHost && state.settle.mode === 'host' ? '' : 'hidden ') + 'ml-2 rounded-md bg-[#d4af37]/15 px-1.5 py-0.5 text-xs font-bold text-gold">Host</span>' +
-                  (p.left ? '<span class="ml-2 rounded-md border border-white/[0.14] px-1.5 py-0.5 text-xs font-semibold text-[#93a39a]">Left</span>' : '') + '</div>' +
+                  ' <span data-host-tag class="' + (isHost && state.settle.mode === 'host' ? '' : 'hidden ') + 'inline-block rounded-md bg-[#d4af37]/15 px-1.5 py-0.5 text-xs font-bold text-gold">Host</span>' +
+                  (p.left ? ' <span class="inline-block rounded-md border border-white/[0.14] px-1.5 py-0.5 text-xs font-semibold text-[#93a39a]">Left</span>' : '') + '</div>' +
                 '<div class="mt-0.5 tabular-nums text-sm text-[#93a39a]">In ' + fmt(totalIn(p)) + ' <span data-net></span></div>' +
                 '<p data-err class="mt-1 hidden text-sm text-rose-300"></p>' +
               '</div>' +
@@ -1779,7 +1798,7 @@
 
       function viaSelect(key, label, players, chosen) {
         return '<label class="block text-sm text-[#93a39a]">' + label +
-          '<select data-via-field="' + key + '" class="mt-1 w-full rounded-xl border border-white/[0.1] bg-[#070d0a] text-base font-medium text-[#f3f6f4]" style="display:block;height:48px;padding:0 10px">' +
+          '<select data-via-field="' + key + '" class="mt-1 w-full rounded-xl border border-white/[0.1] bg-[#070d0a] text-base font-medium text-[#f3f6f4]" style="display:block;height:50px;padding-left:16px">' +
             '<option value="">Choose\u2026</option>' +
             players.map(function (p) {
               return '<option value="' + escapeHtml(p.id) + '"' + (p.id === chosen ? ' selected' : '') + '>' + escapeHtml(p.name) + '</option>';
@@ -1903,7 +1922,7 @@
         else status = { cls: 'text-amber-300', icon: WARN_ICON, text: fmt(-t.diff) + ' over' };
         settleSummary.innerHTML =
           '<p class="tabular-nums text-[#93a39a]">Pot <span class="font-bold text-[#f3f6f4]">' + fmt(t.pot) + '</span>' +
-            ' <span aria-hidden="true">\u00b7</span> Final stacks <span class="font-bold text-[#f3f6f4]">' + fmt(t.sumOut) + '</span></p>' +
+            ' <span aria-hidden="true">\u00b7</span> Final stacks <span class="font-bold text-[#f3f6f4]">' + fmt(anyStackEntered() ? t.sumOut : sum(leftPlayers().map(stackOf))) + '</span></p>' +
           '<p class="flex items-center gap-1.5 font-semibold ' + status.cls + '">' + status.icon + '<span>' + escapeHtml(status.text) + '</span></p>';
 
         var msg;
@@ -1953,6 +1972,7 @@
         renderSettleRows();
         updateSettle();
         openDialog(settleDialog);
+        settleDialog.scrollTop = 0;
       });
       settleClose.addEventListener('click', function () { closeDialog(settleDialog); });
 
