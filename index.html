@@ -423,7 +423,7 @@
   <div id="toast" popover="manual" role="status" aria-live="polite">
     <div class="flex items-center gap-3 rounded-full border border-white/[0.12] bg-[#0f1a14]/95 py-1.5 pl-4 pr-2 text-sm font-medium text-[#f3f6f4] shadow-2xl backdrop-blur-md">
       <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span>
-      <span id="toast-message" class="py-1.5">Done</span>
+      <span id="toast-message" class="min-w-0 py-1.5 [overflow-wrap:anywhere]">Done</span>
       <button id="toast-undo" type="button" class="btn-spring hidden h-9 shrink-0 rounded-full bg-[#d4af37]/15 px-4 text-sm font-bold text-gold hover:bg-[#d4af37]/25">Undo</button>
     </div>
   </div>
@@ -482,7 +482,7 @@
       <label for="cash-input" class="mt-4 block text-sm font-semibold text-[#f3f6f4]">Chips they leave with (SGD)</label>
       <div class="relative mt-1.5">
         <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#93a39a]" aria-hidden="true">$</span>
-        <input id="cash-input" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-describedby="cash-note" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4]" />
+        <input id="cash-input" type="text" inputmode="numeric" autocomplete="off" enterkeyhint="done" aria-describedby="cash-note" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4]" />
       </div>
       <p id="cash-note" role="status" class="mt-2 text-sm"></p>
       <div class="mt-4 grid grid-cols-2 gap-2.5">
@@ -490,6 +490,18 @@
         <button id="cash-submit" type="submit" class="btn-spring h-12 rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]"></button>
       </div>
     </form>
+  </dialog>
+
+  <dialog id="remove-dialog" class="sheet" aria-labelledby="remove-title" aria-describedby="remove-info">
+    <div class="p-6">
+      <h2 id="remove-title" class="text-lg font-bold text-[#f3f6f4] [overflow-wrap:anywhere]"></h2>
+      <p id="remove-info" class="mt-2 text-sm leading-relaxed text-[#93a39a]"></p>
+      <button id="remove-cash" type="button" autofocus class="btn-spring mt-4 h-12 w-full rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Cash out instead</button>
+      <div class="grid grid-cols-2 gap-2.5" style="margin-top:10px">
+        <button id="remove-cancel" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Cancel</button>
+        <button id="remove-anyway" type="button" class="btn-spring h-12 rounded-xl border border-rose-500/35 bg-rose-500/10 text-sm font-semibold text-rose-300 hover:bg-rose-500/20">Remove anyway</button>
+      </div>
+    </div>
   </dialog>
 
   <dialog id="reset-dialog" class="sheet" aria-labelledby="reset-title" aria-describedby="reset-summary">
@@ -646,6 +658,8 @@
       var cashDialog = $('cash-dialog');
       var cashInput = $('cash-input');
       var cashPlayer = null;
+      var removeDialog = $('remove-dialog');
+      var removing = null;
       var openSeat = null;
       var openPlayer = null;
       var movingId = null;
@@ -908,6 +922,7 @@
         state.buyInUnit = snap.buyInUnit;
         render();
         if (settleDialog.open) { renderSettleRows(); updateSettle(); }
+        refreshSeatDialog();
       }
 
       function undo() {
@@ -966,7 +981,7 @@
         else d.removeAttribute('open');
       }
 
-      [resetDialog, copyDialog, settleDialog, seatDialog, seatAddDialog, cashDialog].forEach(function (d) {
+      [resetDialog, copyDialog, settleDialog, seatDialog, seatAddDialog, cashDialog, removeDialog].forEach(function (d) {
         d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
       });
 
@@ -1031,7 +1046,7 @@
           'Poker buy-ins \u00b7 ' + date,
           'Pot: ' + fmt(totalPot())
         ];
-        if (leftPlayers().length) lines.push('On the table: ' + fmt(Math.max(0, onTable())));
+        if (leftPlayers().length) lines.push('On the table: ' + fmt(onTable()));
         lines.push('');
         state.players.forEach(function (p) {
           var mix = breakdownText(p.buyIns, ', ');
@@ -1066,7 +1081,7 @@
       function parseMoney(str, allowSign) {
         var cleaned = String(str).replace(/[\s,$]/g, '').replace(/[\u2212\u2013]/g, '-');
         if (cleaned === '') return { value: null };
-        if (!(allowSign ? /^[+-]?\d+(\.\d{0,2})?$/ : /^\d+(\.\d{0,2})?$/).test(cleaned)) return { invalid: true };
+        if (!(allowSign ? /^[+-]?\d+(\.0{0,2})?$/ : /^\d+(\.0{0,2})?$/).test(cleaned)) return { invalid: true };
         var cents = Math.round(parseFloat(cleaned) * 100);
         if (!isFinite(cents) || cents > MAX_CENTS) return { invalid: true };
         return { value: cents };
@@ -1080,7 +1095,7 @@
       function finalStackTyped() { return activePlayers().some(function (p) { return p.cashOut !== null; }); }
       // Early cash-outs alone don't start the settle-up, unless they took everything off the table.
       function anyStackEntered() {
-        return finalStackTyped() || (leftPlayers().length > 0 && (!activePlayers().length || onTable() === 0));
+        return finalStackTyped() || (leftPlayers().length > 0 && (!activePlayers().length || onTable() <= 0));
       }
 
       function settleTotals() {
@@ -1353,7 +1368,7 @@
         var html = '<div class="felt-top"></div>' +
           '<div class="felt-center">' +
             '<div class="text-xs font-semibold text-[#f3f6f4]/90">' + (someLeft ? 'On the table' : 'Pot') + '</div>' +
-            '<div class="tabular-nums text-xl font-extrabold text-gold">' + fmt(Math.max(0, onTable())) + '</div>' +
+            '<div class="tabular-nums text-xl font-extrabold text-gold">' + fmt(onTable()) + '</div>' +
             (someLeft ? '<div class="tabular-nums text-xs text-[#f3f6f4]/90">' + fmt(totalPot()) + ' bought in</div>' : '') +
             (n >= 2 ? '<button type="button" data-plo class="btn-spring hover:bg-white/[0.06]" aria-label="PLO variations for ' + n + ' players">' +
               '<span class="block text-xs text-[#f3f6f4]/90">PLO for ' + n + '</span>' +
@@ -1415,10 +1430,10 @@
 
         var active = activePlayers();
         var someLeft = active.length < state.players.length;
-        var pot = Math.max(0, onTable());
+        var pot = onTable();
         $('hero-label').textContent = someLeft ? 'On the table' : 'Total Table Pot';
-        $('hero-bought').classList.toggle('hidden', !someLeft);
-        $('hero-bought').textContent = fmt(totalPot()) + ' bought in';
+        $('hero-bought').className = (someLeft ? '' : 'hidden ') + 'tabular-nums mt-1 text-xs ' + (pot < 0 ? 'font-semibold text-amber-300' : 'text-[#93a39a]');
+        $('hero-bought').textContent = fmt(totalPot()) + ' bought in' + (pot < 0 ? ', but ' + fmt(totalPot() - pot) + ' has left. Check the buy-ins.' : '');
         heroTotalPot.textContent = fmt(pot);
         heroTotalPlayers.textContent = active.length;
         srStatus.textContent = (someLeft ? 'On the table ' : 'Pot ') + fmt(pot) + ', ' + active.length + ' ' + plural(active.length, 'player', 'players');
@@ -1464,7 +1479,7 @@
         render();
       });
 
-      function playerAction(id, action) {
+      function playerAction(id, action, confirmed) {
         var idx = state.players.findIndex(function (p) { return p.id === id; });
         if (idx === -1) return false;
         var player = state.players[idx];
@@ -1483,6 +1498,7 @@
           else player.buyIns.push(-unit);
           flashId = player.id;
         } else if (action === 'remove') {
+          if (!confirmed && leftPlayers().length && totalIn(player) > 0 && totalIn(player) > onTable()) { askRemove(player); return false; }
           commit('Removed ' + player.name + ' (' + fmt(totalIn(player)) + ' in)');
           state.players.splice(idx, 1);
         } else {
@@ -1490,6 +1506,7 @@
         }
         render();
         if (action === 'remove') showToast('Removed ' + player.name, { undo: true });
+        else if (action === 'dec' && onTable() < 0) showToast(fmt(-onTable()) + ' more has left than was bought in', { undo: true });
         return true;
       }
 
@@ -1504,14 +1521,14 @@
 
       /* ----- cash out early ----- */
 
-      function openCash(player) {
+      function openCash(player, amount) {
         if (!player) return;
         cashPlayer = player.id;
         $('cash-title').textContent = player.left ? 'Edit ' + player.name + '\u2019s cash-out' : 'Cash out ' + player.name;
         $('cash-info').textContent = 'In ' + fmt(totalIn(player)) + ' \u00b7 ' + fmt(cashLimit(player)) + ' on the table';
         $('cash-submit').textContent = player.left ? 'Save' : 'Cash out';
         // A final stack may already have been typed in Settle up.
-        cashInput.value = player.cashOut === null ? '' : centsToInput(stackOf(player));
+        cashInput.value = amount !== undefined ? amount : player.cashOut === null ? '' : centsToInput(stackOf(player));
         checkCash(false);
         openDialog(cashDialog);
         cashInput.focus();
@@ -1528,7 +1545,7 @@
         var parsed = parseMoney(cashInput.value);
         var error = '';
         var limit = cashLimit(player);
-        if (parsed.invalid) error = 'Enter an amount like 250 or 250.50';
+        if (parsed.invalid) error = 'Enter whole dollars, like 250';
         else if (parsed.value === null) error = submitting ? 'Enter their chips, or 0 if they\u2019re bust' : '';
         else if (parsed.value > limit) error = 'Only ' + fmt(limit) + ' is on the table. Check the amount, or add a missing buy-in first.';
         if (error) cashInput.setAttribute('aria-invalid', 'true');
@@ -1543,6 +1560,23 @@
         note.textContent = net > 0 ? 'Up ' + fmt(net) : net < 0 ? 'Down ' + fmt(-net) : 'Even';
         return parsed.value;
       }
+
+      function askRemove(player) {
+        removing = player.id;
+        $('remove-title').textContent = 'Remove ' + player.name + '?';
+        $('remove-info').textContent = 'Some of the ' + fmt(totalIn(player)) + ' they bought in with has already left with someone else. If they\u2019re bust, cash them out with 0 so the money still adds up.';
+        openDialog(removeDialog);
+      }
+
+      $('remove-cash').addEventListener('click', function () {
+        closeDialog(removeDialog);
+        openCash(playerById(removing), '0');
+      });
+      $('remove-anyway').addEventListener('click', function () {
+        closeDialog(removeDialog);
+        playerAction(removing, 'remove', true);
+      });
+      $('remove-cancel').addEventListener('click', function () { closeDialog(removeDialog); });
 
       cashInput.addEventListener('input', function () { checkCash(false); });
       $('cash-cancel').addEventListener('click', function () { closeDialog(cashDialog); });
@@ -1653,6 +1687,13 @@
       $('seat-add-cancel').addEventListener('click', function () { closeDialog(seatAddDialog); });
       $('seat-close').addEventListener('click', function () { closeDialog(seatDialog); });
       // +/- redraw the seats, so the browser can't return focus to the seat that opened the dialog.
+      function refreshSeatDialog() {
+        if (!seatDialog.open) return;
+        var player = playerById(openPlayer);
+        if (player && !player.left) renderSeatDialog(player);
+        else closeDialog(seatDialog);
+      }
+
       seatDialog.addEventListener('close', function () {
         var player = playerById(openPlayer);
         if (player) focusSeat(player.seat);
@@ -1772,7 +1813,7 @@
                 '</div>' +
                 '<div class="relative">' +
                   '<span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#93a39a]" aria-hidden="true">$</span>' +
-                  '<input data-cashout type="text" inputmode="' + (isNet ? 'text' : 'decimal') + '" autocomplete="off" enterkeyhint="done" aria-label="' + (isNet ? 'Net result' : 'Final stack') + ' for ' + name + '" placeholder="0" value="' + centsToInput(p.cashOut) + '" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4] placeholder-[#8a9a91] aria-[invalid=true]:border-rose-400/60" />' +
+                  '<input data-cashout type="text" inputmode="' + (isNet ? 'text' : 'numeric') + '" autocomplete="off" enterkeyhint="done" aria-label="' + (isNet ? 'Net result' : 'Final stack') + ' for ' + name + '" placeholder="0" value="' + centsToInput(p.cashOut) + '" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4] placeholder-[#8a9a91] aria-[invalid=true]:border-rose-400/60" />' +
                 '</div>' +
               '</div>') +
             '</li>';
@@ -2003,7 +2044,7 @@
           badAmounts[player.id] = input.value;
           err.textContent = parsed.tooLow
             ? 'A loss can\u2019t be more than the ' + fmt(totalIn(player)) + ' put in'
-            : (isNet ? 'Enter a result like 250 or -300' : 'Enter an amount like 250 or 250.50');
+            : (isNet ? 'Enter whole dollars, like 250 or -300' : 'Enter whole dollars, like 250');
           input.setAttribute('aria-invalid', 'true');
           err.classList.remove('hidden');
         } else {
@@ -2083,11 +2124,8 @@
           hideToast(); // its Undo button may now point at a different action
           if (settleDialog.open) { renderSettleRows(); updateSettle(); }
           if (cashDialog.open) closeDialog(cashDialog);
-          if (seatDialog.open) {
-            var open = playerById(openPlayer);
-            if (open && !open.left) renderSeatDialog(open);
-            else closeDialog(seatDialog);
-          }
+          if (removeDialog.open) closeDialog(removeDialog);
+          refreshSeatDialog();
         } finally {
           syncing = false;
         }
