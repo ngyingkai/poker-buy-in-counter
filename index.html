@@ -258,9 +258,10 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#93a39a]">
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.85)]"></span>
-            Total Table Pot
+            <span id="hero-label">Total Table Pot</span>
           </div>
           <div id="hero-total-pot" class="tabular-nums mt-0.5 text-3xl sm:text-4xl font-extrabold tracking-tight text-gold leading-none">$0</div>
+          <div id="hero-bought" class="hidden tabular-nums mt-1 text-xs text-[#93a39a]"></div>
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3 shrink-0">
@@ -341,6 +342,11 @@
       </div>
 
       <div id="players-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+      <div id="left-section" class="hidden pt-2">
+        <h2 class="px-1 text-xs font-semibold uppercase tracking-[0.12em] text-[#93a39a]">Cashed out</h2>
+        <ul id="left-list" style="margin-top:12px" class="surface-card rounded-2xl divide-y divide-white/[0.08] px-4"></ul>
+      </div>
     </section>
 
     <section class="grid grid-cols-2 gap-2.5 pt-2">
@@ -443,11 +449,29 @@
         <button type="button" data-seat-action="dec" class="btn-spring tabular-nums flex h-12 min-w-[4.5rem] shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-[#070d0a] px-3 text-base font-bold text-[#93a39a] hover:text-[#f3f6f4] disabled:opacity-30 disabled:pointer-events-none"></button>
         <button type="button" data-seat-action="inc" autofocus class="btn-spring tabular-nums flex h-12 flex-1 items-center justify-center rounded-xl bg-emerald-500 px-4 text-base font-bold text-[#070d0a] hover:bg-emerald-400"></button>
       </div>
-      <div class="mt-4 grid grid-cols-2 gap-2.5">
+      <button type="button" data-seat-action="cashout" class="btn-spring mt-4 h-12 w-full rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Cash out</button>
+      <div class="grid grid-cols-2 gap-2.5" style="margin-top:10px">
         <button type="button" data-seat-action="move" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Move seat</button>
         <button type="button" data-seat-action="remove" class="btn-spring h-12 rounded-xl border border-rose-500/35 bg-rose-500/10 text-sm font-semibold text-rose-300 hover:bg-rose-500/20">Remove player</button>
       </div>
     </div>
+  </dialog>
+
+  <dialog id="cash-dialog" class="sheet" aria-labelledby="cash-title">
+    <form id="cash-form" class="p-6">
+      <h2 id="cash-title" class="text-lg font-bold text-[#f3f6f4] [overflow-wrap:anywhere]"></h2>
+      <p id="cash-info" class="mt-2 tabular-nums text-sm text-[#93a39a]"></p>
+      <label for="cash-input" class="mt-4 block text-sm font-semibold text-[#f3f6f4]">Chips they leave with (SGD)</label>
+      <div class="relative mt-1.5">
+        <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#93a39a]" aria-hidden="true">$</span>
+        <input id="cash-input" type="text" inputmode="decimal" autocomplete="off" enterkeyhint="done" aria-describedby="cash-note" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4]" />
+      </div>
+      <p id="cash-note" role="status" class="mt-2 text-sm"></p>
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <button id="cash-cancel" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.06] text-sm font-bold text-[#f3f6f4] hover:bg-white/[0.1]">Cancel</button>
+        <button id="cash-submit" type="submit" class="btn-spring h-12 rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]"></button>
+      </div>
+    </form>
   </dialog>
 
   <dialog id="reset-dialog" class="sheet" aria-labelledby="reset-title" aria-describedby="reset-summary">
@@ -458,7 +482,7 @@
         <button id="cancel-reset" type="button" autofocus class="btn-spring w-full rounded-xl border border-white/[0.14] bg-white/[0.08] px-4 py-3.5 text-sm font-bold text-[#f3f6f4] hover:bg-white/[0.12]">Cancel, keep everything</button>
         <button id="confirm-reset-counts" type="button" class="btn-spring w-full rounded-xl border border-white/[0.14] bg-transparent px-4 py-3 text-left hover:bg-white/[0.06]">
           <span class="block text-sm font-bold text-[#f3f6f4]">New round, keep players</span>
-          <span class="mt-0.5 block text-xs text-[#93a39a]">Clears all buy-ins, final stacks and who is paying for whom. Everyone starts at 0.</span>
+          <span class="mt-0.5 block text-xs text-[#93a39a]">Clears all buy-ins, final stacks and who is paying for whom. Everyone starts at 0, including players who cashed out.</span>
         </button>
         <button id="confirm-clear-all" type="button" class="btn-spring w-full rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-left hover:bg-rose-500/20">
           <span class="block text-sm font-bold text-rose-300">Clear everyone</span>
@@ -601,6 +625,9 @@
       var seatDialog = $('seat-dialog');
       var seatAddDialog = $('seat-add-dialog');
       var seatName = $('seat-name');
+      var cashDialog = $('cash-dialog');
+      var cashInput = $('cash-input');
+      var cashPlayer = null;
       var openSeat = null;
       var openPlayer = null;
       var movingId = null;
@@ -641,7 +668,7 @@
       }
 
       function openPlo() {
-        var seated = state.players.length;
+        var seated = activePlayers().length;
         $('plo-head').innerHTML = '<th class="py-2 font-semibold">Players</th>' + PLO_GAMES.map(function (g) {
           return '<th class="py-2 font-semibold">' + g[0] + '/' + g[1] + '</th>';
         }).join('');
@@ -691,6 +718,12 @@
       function totalIn(p) { return sum(p.buyIns); }
       function totalPot() { return sum(state.players.map(totalIn)); }
 
+      // Players who cashed out early (left: true) stay in state.players so they are still settled.
+      // Their cashOut is always a stack, and only changes through commit().
+      function activePlayers() { return state.players.filter(function (p) { return !p.left; }); }
+      function leftPlayers() { return state.players.filter(function (p) { return p.left; }); }
+      function onTable() { return totalPot() - sum(leftPlayers().map(stackOf)); }
+
       function groupAmounts(buyIns) {
         var map = {};
         buyIns.forEach(function (a) { map[a] = (map[a] || 0) + 1; });
@@ -722,7 +755,7 @@
 
       function clonePlayers(players) {
         return players.map(function (p) {
-          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), mode: p.mode, cashOut: p.cashOut, seat: p.seat, via: p.via };
+          return { id: p.id, name: p.name, buyIns: p.buyIns.slice(), mode: p.mode, cashOut: p.cashOut, seat: p.seat, via: p.via, left: p.left };
         });
       }
 
@@ -731,11 +764,11 @@
       function ensureSeats() {
         var taken = {};
         state.players.forEach(function (p) {
-          if (p.seat === null || taken[p.seat]) p.seat = null;
+          if (p.left || p.seat === null || taken[p.seat]) p.seat = null;
           else taken[p.seat] = true;
         });
         state.players.forEach(function (p) {
-          for (var i = 0; p.seat === null && i < SEATS.length; i++) {
+          for (var i = 0; !p.left && p.seat === null && i < SEATS.length; i++) {
             if (!taken[i]) { p.seat = i; taken[i] = true; }
           }
         });
@@ -769,7 +802,7 @@
         var cashOut = Number.isInteger(p.cashOut) && Math.abs(p.cashOut) <= MAX_CENTS && (mode === 'net' || p.cashOut >= 0) ? p.cashOut : null;
         var seat = Number.isInteger(p.seat) && p.seat >= 0 && p.seat < SEATS.length ? p.seat : null;
         var via = typeof p.via === 'string' && p.via && p.via !== id ? p.via.slice(0, 40) : null;
-        return { id: id, name: name, buyIns: buyIns, mode: mode, cashOut: cashOut, seat: seat, via: via };
+        return { id: id, name: name, buyIns: buyIns, mode: mode, cashOut: cashOut, seat: seat, via: via, left: p.left === true && mode === 'stack' && cashOut !== null };
       }
 
       function cleanPlayers(list) {
@@ -846,7 +879,7 @@
           var now = playerById(p.id);
           if (!now) return;
           // Final stacks typed after this action must survive undoing the action.
-          if (!entry.full) { p.cashOut = now.cashOut; p.mode = now.mode; }
+          if (!entry.full && !p.left && !now.left) { p.cashOut = now.cashOut; p.mode = now.mode; }
           if (!entry.full || entry.keepVia) p.via = now.via;
           // Snapshots saved before seats existed have none.
           if (p.seat === null) p.seat = now.seat;
@@ -914,7 +947,7 @@
         else d.removeAttribute('open');
       }
 
-      [resetDialog, copyDialog, settleDialog, seatDialog, seatAddDialog].forEach(function (d) {
+      [resetDialog, copyDialog, settleDialog, seatDialog, seatAddDialog, cashDialog].forEach(function (d) {
         d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
       });
 
@@ -977,12 +1010,13 @@
         var date = new Date().toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
         var lines = [
           'Poker buy-ins \u00b7 ' + date,
-          'Pot: ' + fmt(totalPot()),
-          ''
+          'Pot: ' + fmt(totalPot())
         ];
+        if (leftPlayers().length) lines.push('On the table: ' + fmt(Math.max(0, onTable())));
+        lines.push('');
         state.players.forEach(function (p) {
           var mix = breakdownText(p.buyIns, ', ');
-          lines.push(p.name + ': ' + fmt(totalIn(p)) + (mix ? ' (' + mix + ')' : ''));
+          lines.push(p.name + ': ' + fmt(totalIn(p)) + (mix ? ' (' + mix + ')' : '') + (p.left ? ' \u00b7 left with ' + fmt(stackOf(p)) : ''));
         });
         return lines.join('\n');
       }
@@ -993,7 +1027,7 @@
         var lines = ['Poker buy-ins & final stacks \u00b7 ' + date, ''];
         state.players.forEach(function (p) {
           var net = stackOf(p) - totalIn(p);
-          lines.push(p.name + ': in ' + fmt(totalIn(p)) + ' \u00b7 out ' + fmt(stackOf(p)) + ' \u00b7 ' + (net > 0 ? '+' : net < 0 ? '\u2212' : '') + fmt(Math.abs(net)));
+          lines.push(p.name + ': in ' + fmt(totalIn(p)) + ' \u00b7 out ' + fmt(stackOf(p)) + ' \u00b7 ' + (net > 0 ? '+' : net < 0 ? '\u2212' : '') + fmt(Math.abs(net)) + (p.left ? ' (left early)' : ''));
         });
         lines.push('');
         lines.push('Total in: ' + fmt(t.pot) + ' \u00b7 Total out: ' + fmt(t.sumOut));
@@ -1024,7 +1058,11 @@
         if (p.cashOut === null) return p.mode === 'net' ? totalIn(p) : 0;
         return p.mode === 'net' ? Math.max(0, totalIn(p) + p.cashOut) : p.cashOut;
       }
-      function anyStackEntered() { return state.players.some(function (p) { return p.cashOut !== null; }); }
+      function finalStackTyped() { return activePlayers().some(function (p) { return p.cashOut !== null; }); }
+      // Early cash-outs alone don't start the settle-up, unless they took everything off the table.
+      function anyStackEntered() {
+        return finalStackTyped() || (leftPlayers().length > 0 && (!activePlayers().length || onTable() === 0));
+      }
 
       function settleTotals() {
         var pot = totalPot();
@@ -1215,9 +1253,12 @@
           '<article data-id="' + p.id + '" class="surface-card rounded-2xl p-4 sm:p-5 flex flex-col gap-4 ' + flash + '">' +
             '<div class="flex items-start justify-between gap-2">' +
               '<h3 class="min-w-0 pt-1 text-lg font-bold leading-snug text-[#f3f6f4] [overflow-wrap:anywhere]">' + name + '</h3>' +
-              '<button type="button" data-action="remove" data-id="' + p.id + '" aria-label="Remove ' + name + '" title="Remove player" class="btn-spring -mr-2 -mt-1.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#93a39a] hover:bg-rose-500/10 hover:text-rose-300">' +
+              '<div class="flex shrink-0 items-center gap-1 -mr-2 -mt-1.5">' +
+              '<button type="button" data-action="cashout" data-id="' + p.id + '" aria-label="Cash out ' + name + '" class="btn-spring h-11 rounded-lg px-3 text-sm font-semibold text-[#93a39a] hover:bg-white/[0.06] hover:text-[#f3f6f4]">Cash out</button>' +
+              '<button type="button" data-action="remove" data-id="' + p.id + '" aria-label="Remove ' + name + '" title="Remove player" class="btn-spring flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#93a39a] hover:bg-rose-500/10 hover:text-rose-300">' +
                 '<svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>' +
               '</button>' +
+              '</div>' +
             '</div>' +
             '<div>' +
               '<div class="tabular-nums text-4xl font-extrabold leading-none tracking-tight text-gold">' + fmt(total) +
@@ -1231,6 +1272,26 @@
           '</article>';
       }
 
+      function netClass(net) { return net > 0 ? 'text-emerald-300' : net < 0 ? 'text-rose-300' : 'text-[#93a39a]'; }
+
+      function renderLeft() {
+        var gone = leftPlayers();
+        $('left-section').classList.toggle('hidden', !gone.length);
+        $('left-list').innerHTML = gone.map(function (p) {
+          var name = escapeHtml(p.name);
+          var btn = 'class="btn-spring h-11 rounded-lg border border-white/[0.14] bg-white/[0.04] px-3 text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]"';
+          return '<li class="flex items-center justify-between gap-3 py-3">' +
+            '<div class="min-w-0">' +
+              '<div class="font-semibold text-[#f3f6f4] [overflow-wrap:anywhere]">' + name + ' <span class="tabular-nums whitespace-nowrap ' + netClass(netOf(p)) + '">' + fmtSigned(netOf(p)) + '</span></div>' +
+              '<div class="mt-0.5 tabular-nums text-sm text-[#93a39a]">In ' + fmt(totalIn(p)) + ' \u00b7 out ' + fmt(stackOf(p)) + '</div>' +
+            '</div>' +
+            '<div class="flex shrink-0 gap-2">' +
+              '<button type="button" data-left="edit" data-id="' + escapeHtml(p.id) + '" aria-label="Edit cash-out for ' + name + '" ' + btn + '>Edit</button>' +
+              '<button type="button" data-left="rejoin" data-id="' + escapeHtml(p.id) + '" aria-label="' + name + ' rejoins the table" ' + btn + '>Rejoin</button>' +
+            '</div></li>';
+        }).join('');
+      }
+
       function renderView() {
         var isTable = state.view === 'table';
         viewToggle.querySelectorAll('button').forEach(function (b) {
@@ -1241,7 +1302,8 @@
         tableView.classList.toggle('hidden', !isTable);
         $('add-player-section').classList.toggle('hidden', isTable);
         playersList.classList.toggle('hidden', isTable);
-        emptyState.classList.toggle('hidden', isTable || state.players.length > 0);
+        emptyState.classList.toggle('hidden', isTable || activePlayers().length > 0);
+        renderLeft();
         if (isTable) renderFelt();
       }
 
@@ -1261,17 +1323,19 @@
 
         var bySeat = {};
         var unseated = [];
-        state.players.forEach(function (p) {
+        activePlayers().forEach(function (p) {
           if (p.seat === null) unseated.push(p.name);
           else bySeat[p.seat] = p;
         });
 
-        var n = state.players.length;
+        var n = activePlayers().length;
+        var someLeft = leftPlayers().length > 0;
         var games = n >= 2 ? gamesHtml(n) : '';
         var html = '<div class="felt-top"></div>' +
           '<div class="felt-center">' +
-            '<div class="text-xs font-semibold text-[#f3f6f4]/90">Pot</div>' +
-            '<div class="tabular-nums text-xl font-extrabold text-gold">' + fmt(totalPot()) + '</div>' +
+            '<div class="text-xs font-semibold text-[#f3f6f4]/90">' + (someLeft ? 'On the table' : 'Pot') + '</div>' +
+            '<div class="tabular-nums text-xl font-extrabold text-gold">' + fmt(Math.max(0, onTable())) + '</div>' +
+            (someLeft ? '<div class="tabular-nums text-xs text-[#f3f6f4]/90">' + fmt(totalPot()) + ' bought in</div>' : '') +
             (n >= 2 ? '<button type="button" data-plo class="btn-spring hover:bg-white/[0.06]" aria-label="PLO variations for ' + n + ' players">' +
               '<span class="block text-xs text-[#f3f6f4]/90">PLO for ' + n + '</span>' +
               '<span class="felt-games mt-1 tabular-nums text-sm font-bold">' + (games || '<span class="text-xs font-medium text-[#f3f6f4]/90">Too many players</span>') + '</span>' +
@@ -1330,12 +1394,17 @@
         saveState();
         renderPills();
 
-        var pot = totalPot();
+        var active = activePlayers();
+        var someLeft = active.length < state.players.length;
+        var pot = Math.max(0, onTable());
+        $('hero-label').textContent = someLeft ? 'On the table' : 'Total Table Pot';
+        $('hero-bought').classList.toggle('hidden', !someLeft);
+        $('hero-bought').textContent = fmt(totalPot()) + ' bought in';
         heroTotalPot.textContent = fmt(pot);
-        heroTotalPlayers.textContent = state.players.length;
-        srStatus.textContent = 'Pot ' + fmt(pot) + ', ' + state.players.length + ' ' + plural(state.players.length, 'player', 'players');
+        heroTotalPlayers.textContent = active.length;
+        srStatus.textContent = (someLeft ? 'On the table ' : 'Pot ') + fmt(pot) + ', ' + active.length + ' ' + plural(active.length, 'player', 'players');
 
-        playersList.innerHTML = state.players.map(cardHtml).join('');
+        playersList.innerHTML = active.map(cardHtml).join('');
         renderView();
         flashId = null;
 
@@ -1368,7 +1437,7 @@
         var name = Array.from(playerNameInput.value.trim()).slice(0, MAX_NAME).join('');
         if (!name) { playerNameInput.focus(); return; }
         commit('Added ' + name + ' (' + fmt(state.buyInUnit) + ' in)');
-        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: null, via: null };
+        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: null, via: null, left: false };
         state.players.push(player);
         flashId = player.id;
         playerNameInput.value = '';
@@ -1410,7 +1479,84 @@
         if (!btn) return;
         var action = btn.dataset.action;
         var id = btn.dataset.id;
+        if (action === 'cashout') { openCash(playerById(id)); return; }
         if (playerAction(id, action) && action !== 'remove') refocus(id, action);
+      });
+
+      /* ----- cash out early ----- */
+
+      function openCash(player) {
+        if (!player) return;
+        cashPlayer = player.id;
+        $('cash-title').textContent = player.left ? 'Edit ' + player.name + '\u2019s cash-out' : 'Cash out ' + player.name;
+        $('cash-info').textContent = 'In ' + fmt(totalIn(player)) + ' \u00b7 ' + fmt(cashLimit(player)) + ' on the table';
+        $('cash-submit').textContent = player.left ? 'Save' : 'Cash out';
+        // A final stack may already have been typed in Settle up.
+        cashInput.value = player.cashOut === null ? '' : centsToInput(stackOf(player));
+        checkCash(false);
+        openDialog(cashDialog);
+        cashInput.focus();
+        cashInput.select();
+      }
+
+      // Nobody can leave with more than is on the table, counting what this player already took.
+      function cashLimit(player) { return Math.max(0, onTable() + (player.left ? stackOf(player) : 0)); }
+
+      // Shows the result while typing. Returns the amount, or null if it can't be used.
+      function checkCash(submitting) {
+        var player = playerById(cashPlayer);
+        var note = $('cash-note');
+        var parsed = parseMoney(cashInput.value);
+        var error = '';
+        var limit = cashLimit(player);
+        if (parsed.invalid) error = 'Enter an amount like 250 or 250.50';
+        else if (parsed.value === null) error = submitting ? 'Enter their chips, or 0 if they\u2019re bust' : '';
+        else if (parsed.value > limit) error = 'Only ' + fmt(limit) + ' is on the table. Check the amount, or add a missing buy-in first.';
+        if (error) cashInput.setAttribute('aria-invalid', 'true');
+        else cashInput.removeAttribute('aria-invalid');
+        if (error || parsed.value === null) {
+          note.className = 'mt-2 text-sm ' + (error ? 'text-rose-300' : 'text-[#93a39a]');
+          note.textContent = error || 'Enter 0 if they\u2019re bust.';
+          return null;
+        }
+        var net = parsed.value - totalIn(player);
+        note.className = 'mt-2 tabular-nums text-sm font-semibold ' + netClass(net);
+        note.textContent = net > 0 ? 'Up ' + fmt(net) : net < 0 ? 'Down ' + fmt(-net) : 'Even';
+        return parsed.value;
+      }
+
+      cashInput.addEventListener('input', function () { checkCash(false); });
+      $('cash-cancel').addEventListener('click', function () { closeDialog(cashDialog); });
+      $('cash-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var player = playerById(cashPlayer);
+        if (!player) { closeDialog(cashDialog); return; }
+        var amount = checkCash(true);
+        if (amount === null) { cashInput.focus(); return; }
+        closeDialog(cashDialog);
+        if (player.left && amount === player.cashOut) return;
+        var text = player.left ? 'Changed ' + player.name + '\u2019s cash-out to ' + fmt(amount) : player.name + ' cashed out ' + fmt(amount);
+        commit(text + ' (' + fmtSigned(amount - totalIn(player)) + ')');
+        player.left = true;
+        player.mode = 'stack';
+        player.cashOut = amount;
+        delete badAmounts[player.id];
+        render();
+        showToast(text, { undo: true });
+      });
+
+      $('left-list').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-left]');
+        var player = btn && playerById(btn.dataset.id);
+        if (!player) return;
+        if (btn.dataset.left === 'edit') { openCash(player); return; }
+        var text = player.name + ' rejoined with ' + fmt(stackOf(player));
+        commit(text);
+        player.left = false;
+        player.cashOut = null;
+        flashId = player.id;
+        render();
+        showToast(text, { undo: true });
       });
 
       viewToggle.addEventListener('click', function (e) {
@@ -1478,7 +1624,7 @@
         var name = Array.from(seatName.value.trim()).slice(0, MAX_NAME).join('');
         if (!name) { seatName.focus(); return; }
         commit('Added ' + name + ' (' + fmt(state.buyInUnit) + ' in)');
-        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: openSeat, via: null };
+        var player = { id: uid(), name: name, buyIns: [state.buyInUnit], mode: 'stack', cashOut: null, seat: openSeat, via: null, left: false };
         state.players.push(player);
         flashId = player.id;
         closeDialog(seatAddDialog);
@@ -1509,6 +1655,10 @@
         }
         closeDialog(seatDialog);
         var seat = player.seat;
+        if (action === 'cashout') {
+          openCash(player);
+          return;
+        }
         if (action === 'move') {
           movingId = player.id;
           render();
@@ -1546,7 +1696,7 @@
 
       confirmResetCounts.addEventListener('click', function () {
         commit('New round (cleared ' + fmt(totalPot()) + ')', { full: true });
-        state.players.forEach(function (p) { p.buyIns = []; p.cashOut = null; p.via = null; });
+        state.players.forEach(function (p) { p.buyIns = []; p.cashOut = null; p.via = null; p.left = false; });
         badAmounts = {};
         closeDialog(resetDialog);
         render();
@@ -1590,10 +1740,12 @@
             '<li data-id="' + p.id + '" class="flex items-start justify-between gap-4 py-3.5">' +
               '<div class="min-w-0 flex-1">' +
                 '<div class="font-semibold text-[#f3f6f4] [overflow-wrap:anywhere]">' + name +
-                  '<span data-host-tag class="' + (isHost && state.settle.mode === 'host' ? '' : 'hidden ') + 'ml-2 rounded-md bg-[#d4af37]/15 px-1.5 py-0.5 text-xs font-bold text-gold">Host</span></div>' +
+                  '<span data-host-tag class="' + (isHost && state.settle.mode === 'host' ? '' : 'hidden ') + 'ml-2 rounded-md bg-[#d4af37]/15 px-1.5 py-0.5 text-xs font-bold text-gold">Host</span>' +
+                  (p.left ? '<span class="ml-2 rounded-md border border-white/[0.14] px-1.5 py-0.5 text-xs font-semibold text-[#93a39a]">Left</span>' : '') + '</div>' +
                 '<div class="mt-0.5 tabular-nums text-sm text-[#93a39a]">In ' + fmt(totalIn(p)) + ' <span data-net></span></div>' +
                 '<p data-err class="mt-1 hidden text-sm text-rose-300"></p>' +
               '</div>' +
+              (p.left ? '<div class="shrink-0 text-right"><div class="tabular-nums text-base font-semibold text-[#f3f6f4]">' + fmt(stackOf(p)) + '</div><div class="mt-0.5 text-xs text-[#93a39a]">Cashed out</div></div>' :
               '<div class="w-36 shrink-0">' +
                 '<div role="radiogroup" aria-label="What ' + name + ' is entering" class="mb-1.5 grid grid-cols-2 gap-1 rounded-lg border border-white/[0.06] bg-[#070d0a] p-1">' +
                   '<button type="button" role="radio" data-pmode="stack" aria-checked="' + !isNet + '" class="' + (isNet ? ROW_MODE_IDLE : ROW_MODE_ACTIVE) + '">Stack</button>' +
@@ -1603,7 +1755,7 @@
                   '<span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-[#93a39a]" aria-hidden="true">$</span>' +
                   '<input data-cashout type="text" inputmode="' + (isNet ? 'text' : 'decimal') + '" autocomplete="off" enterkeyhint="done" aria-label="' + (isNet ? 'Net result' : 'Final stack') + ' for ' + name + '" placeholder="0" value="' + centsToInput(p.cashOut) + '" class="tabular-nums w-full rounded-xl border border-white/[0.1] bg-[#070d0a] py-3 pl-7 pr-3 text-right text-base font-semibold text-[#f3f6f4] placeholder-[#8a9a91] aria-[invalid=true]:border-rose-400/60" />' +
                 '</div>' +
-              '</div>' +
+              '</div>') +
             '</li>';
         }).join('');
 
@@ -1725,7 +1877,7 @@
           var li = settleList.querySelector('li[data-id="' + p.id + '"]');
           if (!li) return;
           var netEl = li.querySelector('[data-net]');
-          if (!anyStackEntered()) {
+          if (!anyStackEntered() && !p.left) {
             netEl.textContent = '';
           } else {
             var net = stackOf(p) - totalIn(p);
@@ -1789,7 +1941,7 @@
         settleCopy.disabled = !anyEntered || invalid.length > 0;
         settleCopyTotals.disabled = invalid.length > 0;
         settleShare.disabled = !anyEntered || invalid.length > 0;
-        var canClear = anyEntered || invalid.length > 0;
+        var canClear = finalStackTyped() || invalid.length > 0;
         settleClear.disabled = !canClear;
         settleClear.classList.toggle('opacity-40', !canClear);
         settleClear.classList.toggle('pointer-events-none', !canClear);
@@ -1872,7 +2024,7 @@
 
       settleClear.addEventListener('click', function () {
         commit('Cleared final stacks', { full: true, keepVia: true });
-        state.players.forEach(function (p) { p.cashOut = null; });
+        activePlayers().forEach(function (p) { p.cashOut = null; });
         badAmounts = {};
         renderSettleRows();
         render();
@@ -1910,9 +2062,10 @@
           render();
           hideToast(); // its Undo button may now point at a different action
           if (settleDialog.open) { renderSettleRows(); updateSettle(); }
+          if (cashDialog.open) closeDialog(cashDialog);
           if (seatDialog.open) {
             var open = playerById(openPlayer);
-            if (open) renderSeatDialog(open);
+            if (open && !open.left) renderSeatDialog(open);
             else closeDialog(seatDialog);
           }
         } finally {
