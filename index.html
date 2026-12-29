@@ -297,6 +297,15 @@
 
   <main class="mx-auto max-w-3xl px-4 pt-6 sm:px-6 space-y-6">
 
+    <section id="handed-bar" hidden class="surface-card rounded-2xl p-4" aria-label="Table handed over">
+      <p id="handed-title" class="text-sm font-bold text-amber-300"></p>
+      <p class="mt-1 text-sm leading-relaxed text-[#93a39a]">Once someone takes over, changes made here won’t reach them.</p>
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <button id="handed-resend" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Send link again</button>
+        <button id="handed-resume" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Keep tracking here</button>
+      </div>
+    </section>
+
     <button id="plo-btn" type="button" aria-haspopup="dialog" class="surface-card btn-spring flex h-12 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold text-gold hover:bg-[#13221a]">PLO variations</button>
 
     <section>
@@ -376,6 +385,7 @@
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
         Reset Table
       </button>
+      <button id="handover-btn" type="button" aria-haspopup="dialog" class="hidden surface-card btn-spring h-12 rounded-xl px-4 text-sm font-semibold text-[#f3f6f4] hover:border-white/[0.16] hover:bg-[#13221a]" style="grid-column:1/-1">Hand over to another tracker</button>
     </section>
 
     <section id="activity-log-section" class="hidden surface-card rounded-2xl overflow-hidden">
@@ -523,6 +533,41 @@
     </div>
   </dialog>
 
+  <dialog id="handover-dialog" class="sheet" aria-labelledby="handover-title" aria-describedby="handover-info">
+    <div class="p-6">
+      <h2 id="handover-title" class="text-lg font-bold text-[#f3f6f4]">Hand over this table?</h2>
+      <p id="handover-info" class="mt-2 text-sm leading-relaxed text-[#93a39a]"></p>
+      <p class="mt-2 text-sm leading-relaxed text-[#93a39a]">Send the link only to the person taking over. Anyone who has it can see the names and amounts.</p>
+      <button id="handover-share" type="button" class="mt-4 w-full btn-spring h-12 rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Share link</button>
+      <div class="grid grid-cols-2 gap-2.5" style="margin-top:16px">
+        <button id="handover-cancel" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Cancel</button>
+        <button id="handover-copy" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Copy link</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="handed-dialog" class="sheet" aria-labelledby="handed-dialog-title" aria-describedby="handed-dialog-info">
+    <div class="p-6">
+      <h2 id="handed-dialog-title" class="text-lg font-bold text-[#f3f6f4]">You sent a handover link</h2>
+      <p id="handed-dialog-info" class="mt-2 text-sm leading-relaxed text-[#93a39a]">If you both make changes, the two tables won’t match. Keep tracking here only if the other person hasn’t taken over.</p>
+      <button id="handed-leave" type="button" autofocus class="mt-4 w-full btn-spring h-12 rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Leave it handed over</button>
+      <button id="handed-dialog-resume" type="button" class="w-full btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]" style="margin-top:10px">Keep tracking here</button>
+    </div>
+  </dialog>
+
+  <dialog id="takeover-dialog" class="sheet" aria-labelledby="takeover-title" aria-describedby="takeover-info">
+    <div class="p-6">
+      <h2 id="takeover-title" class="text-lg font-bold text-[#f3f6f4]">Take over this table?</h2>
+      <p id="takeover-info" class="mt-2 tabular-nums text-sm leading-relaxed text-[#f3f6f4]"></p>
+      <p id="takeover-replace" class="mt-2 tabular-nums text-sm leading-relaxed text-amber-300"></p>
+      <p class="mt-2 text-sm leading-relaxed text-[#93a39a]">The table is saved in this browser. If the link opened inside a chat app, open it in Safari or Chrome first.</p>
+      <div class="mt-4 grid grid-cols-2 gap-2.5">
+        <button id="takeover-cancel" type="button" class="btn-spring h-12 rounded-xl border border-white/[0.14] bg-white/[0.04] text-sm font-semibold text-[#f3f6f4] hover:bg-white/[0.08]">Not now</button>
+        <button id="takeover-confirm" type="button" autofocus class="btn-spring h-12 rounded-xl bg-[#d4af37] text-sm font-bold text-[#070d0a] hover:bg-[#e0bf54]">Take over</button>
+      </div>
+    </div>
+  </dialog>
+
   <dialog id="copy-dialog" class="sheet" aria-labelledby="copy-title">
     <div class="p-6">
       <h2 id="copy-title" class="text-lg font-bold text-[#f3f6f4]">Copy this message</h2>
@@ -600,7 +645,9 @@
         history: [],
         settle: { mode: 'host', hostId: null },
         view: 'list',
-        redo: []
+        redo: [],
+        handedOver: null, // { at, code } once this table's link was sent
+        links: []         // ids of links this table was sent or taken with
       };
 
       function $(id) { return document.getElementById(id); }
@@ -660,6 +707,10 @@
       var cashPlayer = null;
       var removeDialog = $('remove-dialog');
       var removing = null;
+      var handoverDialog = $('handover-dialog');
+      var handedDialog = $('handed-dialog');
+      var takeoverDialog = $('takeover-dialog');
+      var incoming = null;
       var openSeat = null;
       var openPlayer = null;
       var movingId = null;
@@ -856,15 +907,23 @@
               text: h.text.slice(0, 120),
               full: !!h.full,
               keepVia: !!h.keepVia,
-              snap: { players: cleanPlayers(h.snap.players), buyInUnit: snapUnit }
+              takeover: typeof h.takeover === 'string' ? h.takeover : null,
+              snap: { players: cleanPlayers(h.snap.players), buyInUnit: snapUnit, settle: h.snap.settle ? cleanSettle(h.snap.settle) : null, handedOver: cleanSent(h.snap.handedOver) }
             };
           }).filter(Boolean).slice(0, MAX_HISTORY);
         }
         if (parsed.view === 'table') state.view = 'table';
-        if (parsed.settle && typeof parsed.settle === 'object') {
-          if (parsed.settle.mode === 'host' || parsed.settle.mode === 'net') state.settle.mode = parsed.settle.mode;
-          if (typeof parsed.settle.hostId === 'string') state.settle.hostId = parsed.settle.hostId;
-        }
+        if (parsed.settle) state.settle = cleanSettle(parsed.settle);
+        state.handedOver = cleanSent(parsed.handedOver);
+        if (Array.isArray(parsed.links)) state.links = parsed.links.filter(function (id) { return typeof id === 'string'; }).slice(-MAX_HISTORY);
+      }
+
+      function cleanSent(s) {
+        return s && typeof s.at === 'string' && typeof s.code === 'string' ? { at: s.at, code: s.code } : null;
+      }
+
+      function cleanSettle(s) {
+        return { mode: s.mode === 'net' ? 'net' : 'host', hostId: typeof s.hostId === 'string' ? s.hostId : null };
       }
 
       var lastRaw = null;
@@ -900,7 +959,9 @@
           text: text,
           full: !!(opts && opts.full),
           keepVia: !!(opts && opts.keepVia),
-          snap: { players: clonePlayers(state.players), buyInUnit: state.buyInUnit }
+          takeover: (opts && opts.takeover) || null,
+          // Only a takeover replaces the host and handover status too, so only its undo restores them.
+          snap: { players: clonePlayers(state.players), buyInUnit: state.buyInUnit, settle: opts && opts.takeover ? cleanSettle(state.settle) : null, handedOver: state.handedOver }
         });
         if (state.history.length > MAX_HISTORY) state.history.length = MAX_HISTORY;
         state.redo = [];
@@ -920,6 +981,10 @@
         if (!entry.full) dropStalePairs(restored);
         state.players = restored;
         state.buyInUnit = snap.buyInUnit;
+        if (snap.settle) {
+          state.settle = cleanSettle(snap.settle);
+          state.handedOver = snap.handedOver || null;
+        }
         render();
         if (settleDialog.open) { renderSettleRows(); updateSettle(); }
         refreshSeatDialog();
@@ -928,15 +993,19 @@
       function undo() {
         var entry = state.history.shift();
         if (!entry) return;
-        state.redo.unshift({ entry: entry, after: { players: clonePlayers(state.players), buyInUnit: state.buyInUnit } });
+        state.redo.unshift({ entry: entry, after: { players: clonePlayers(state.players), buyInUnit: state.buyInUnit, settle: entry.takeover ? cleanSettle(state.settle) : null } });
+        if (entry.takeover) state.links = state.links.filter(function (id) { return id !== entry.takeover; });
         restoreTable(entry.snap, entry);
         showToast('Undid: ' + entry.text);
       }
+
+      function rememberLink(id) { state.links = state.links.concat(id).slice(-MAX_HISTORY); }
 
       function redo() {
         var r = state.redo.shift();
         if (!r) return;
         state.history.unshift(r.entry);
+        if (r.entry.takeover) rememberLink(r.entry.takeover);
         restoreTable(r.after, r.entry);
         showToast('Redid: ' + r.entry.text);
       }
@@ -958,7 +1027,7 @@
         } catch (e) {}
         toastEl.classList.add('is-visible');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(hideToast, withUndo ? 6000 : 2600);
+        toastTimer = setTimeout(hideToast, withUndo || (opts && opts.long) ? 6000 : 2600);
       }
 
       function hideToast() {
@@ -981,7 +1050,7 @@
         else d.removeAttribute('open');
       }
 
-      [resetDialog, copyDialog, settleDialog, seatDialog, seatAddDialog, cashDialog, removeDialog].forEach(function (d) {
+      [resetDialog, copyDialog, settleDialog, seatDialog, seatAddDialog, cashDialog, removeDialog, handoverDialog, handedDialog, takeoverDialog].forEach(function (d) {
         d.addEventListener('click', function (e) { if (e.target === d) closeDialog(d); });
       });
 
@@ -1441,6 +1510,10 @@
         playersList.innerHTML = active.map(cardHtml).join('');
         renderView();
         flashId = null;
+
+        $('handed-bar').hidden = !state.handedOver;
+        $('handed-title').textContent = state.handedOver ? 'Handover link sent ' + fmtTime(state.handedOver.at) : '';
+        $('handover-btn').classList.toggle('hidden', !state.players.length || !!state.handedOver);
 
         renderLog();
         renderDock();
@@ -2107,6 +2180,187 @@
       });
 
       // The stable and latest versions share one saved table, so reload it when coming back with the Back button.
+      /* ----- hand the table to another phone ----- */
+
+      // The link carries the table after the "#", which browsers don't send to the website.
+      // Players refer to each other by position, so no ids from a link are ever used.
+      function encodeTable() {
+        var at = function (id) { return state.players.findIndex(function (p) { return p.id === id; }); };
+        var host = currentHost();
+        var json = JSON.stringify([
+          Date.now(),
+          state.buyInUnit / 100,
+          state.settle.mode === 'net' ? 1 : 0,
+          host ? at(host.id) : -1,
+          state.players.map(function (p) {
+            return [p.name, p.buyIns.map(function (c) { return c / 100; }), p.mode === 'net' ? 1 : 0,
+              p.cashOut === null ? null : p.cashOut / 100, p.seat, at(p.via), p.left ? 1 : 0];
+          })
+        ]);
+        var bytes = '';
+        new TextEncoder().encode(json).forEach(function (b) { bytes += String.fromCharCode(b); });
+        var data = btoa(bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        return data + '.' + checkCode(data);
+      }
+
+      // Chat apps can cut long links short. Also ends the link in a letter or digit, which they never trim.
+      function checkCode(data) {
+        var h = 2166136261;
+        for (var i = 0; i < data.length; i++) h = Math.imul(h ^ data.charCodeAt(i), 16777619) >>> 0;
+        return h.toString(36);
+      }
+
+      function decodeTable(code) {
+        try {
+          var parts = code.split('.');
+          if (parts.length !== 2 || checkCode(parts[0]) !== parts[1]) return null;
+          var bytes = atob(parts[0].replace(/-/g, '+').replace(/_/g, '/'));
+          var t = JSON.parse(new TextDecoder().decode(Uint8Array.from(bytes, function (c) { return c.charCodeAt(0); })));
+          var toCents = function (n) { return typeof n === 'number' ? Math.round(n * 100) : null; };
+          var ids = t[4].map(uid);
+          var players = cleanPlayers(t[4].slice(0, 100).map(function (p, i) {
+            return { id: ids[i], name: p[0], buyIns: p[1].slice(0, 500).map(toCents), mode: p[2] ? 'net' : 'stack', cashOut: toCents(p[3]), seat: p[4], via: ids[p[5]], left: p[6] === 1 };
+          }));
+          if (!players.length || !Number.isInteger(t[0])) return null;
+          return {
+            id: parts[1],
+            sent: new Date(t[0]).toISOString(),
+            buyInUnit: ALLOWED_UNITS.indexOf(toCents(t[1])) !== -1 ? toCents(t[1]) : ALLOWED_UNITS[0],
+            settle: { mode: t[2] ? 'net' : 'host', hostId: ids[t[3]] || null },
+            players: players
+          };
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function countText(players) { return players.length + ' ' + plural(players.length, 'player', 'players') + ', ' + fmt(sum(players.map(totalIn))) + ' bought in'; }
+
+      function agoText(iso) {
+        var mins = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+        if (mins < 1) return 'just now';
+        if (mins < 60) return mins + ' ' + plural(mins, 'minute', 'minutes') + ' ago';
+        var hours = Math.floor(mins / 60);
+        if (hours < 24) return hours + ' ' + plural(hours, 'hour', 'hours') + ' ago';
+        var days = Math.floor(hours / 24);
+        return days + ' ' + plural(days, 'day', 'days') + ' ago';
+      }
+
+      function openHandover() {
+        $('handover-title').textContent = state.handedOver ? 'Send the link again?' : 'Hand over this table?';
+        $('handover-info').textContent = 'This makes a link with everyone\u2019s buy-ins, seats and cash-outs (' + countText(state.players) + '). Whoever opens it can carry on from here. The activity log stays on this phone.';
+        $('handover-share').classList.toggle('hidden', typeof navigator.share !== 'function');
+        openDialog(handoverDialog);
+      }
+
+      function sendHandover(share) {
+        var sent = state.handedOver || { at: new Date().toISOString(), code: encodeTable() };
+        var link = location.href.split('#')[0] + '#t=' + sent.code;
+        var text = 'Take over tracking our poker table (' + countText(state.players) + '). Open this in Safari or Chrome:\n' + link;
+        var done = function (msg) {
+          closeDialog(handoverDialog);
+          state.handedOver = sent;
+          rememberLink(sent.code.split('.')[1]);
+          render();
+          hideToast();
+          if (msg) showToast(msg);
+        };
+        var copy = function () {
+          return copyViaClipboard(text).then(function (ok) {
+            if (ok || copyViaSelection(text)) { done('Copied the link. Send it to the person taking over.'); return; }
+            done();
+            openCopyDialog(text);
+          });
+        };
+        if (!share) return copy();
+        return navigator.share({ text: text }).then(function () { done('Link shared. This phone now asks before any change.'); }, function (err) {
+          // Cancelled, or a second tap while the share sheet is open.
+          if (!err || (err.name !== 'AbortError' && err.name !== 'InvalidStateError')) return copy();
+        });
+      }
+
+      function keepTracking() {
+        closeDialog(handedDialog);
+        state.handedOver = null;
+        render();
+      }
+
+      $('handover-btn').addEventListener('click', openHandover);
+      $('handed-resend').addEventListener('click', openHandover);
+      $('handover-share').addEventListener('click', function () { sendHandover(true); });
+      $('handover-copy').addEventListener('click', function () { sendHandover(false); });
+      $('handover-cancel').addEventListener('click', function () { closeDialog(handoverDialog); });
+      $('handed-resume').addEventListener('click', keepTracking);
+      $('handed-dialog-resume').addEventListener('click', keepTracking);
+      $('handed-leave').addEventListener('click', function () { closeDialog(handedDialog); });
+
+      // Every way to change the table starts at one of these.
+      var CHANGES_TABLE = '#buyin-segmented button, #add-player-section, #players-list button, #left-list button, #felt button:not([data-plo]), #reset-modal-btn, #dock button';
+      document.addEventListener('click', function (e) {
+        if (!state.handedOver || !e.target.closest(CHANGES_TABLE)) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openDialog(handedDialog);
+      }, true);
+
+      function readLink() {
+        var match = /^#t=([\w-]*\.?[a-z0-9]*)/.exec(location.hash);
+        if (!match) return;
+        incoming = decodeTable(match[1]);
+        if (!incoming) {
+          dropLink();
+          showToast('This handover link is incomplete. Ask for it to be sent again.', { long: true });
+          return;
+        }
+        if (state.handedOver && state.handedOver.code === match[1]) {
+          dropLink();
+          showToast('This is the link you sent. Open it on the other phone.', { long: true });
+          return;
+        }
+        document.querySelectorAll('dialog.sheet[open]').forEach(closeDialog);
+        askTakeover();
+      }
+
+      function askTakeover() {
+        // People reopen the app from the link in the chat, which must not take them back to the old numbers.
+        if (state.links.indexOf(incoming.id) !== -1 && state.players.length) {
+          closeDialog(takeoverDialog);
+          dropLink();
+          showToast('You already have this table, or a newer one.', { long: true });
+          return;
+        }
+        $('takeover-info').textContent = countText(incoming.players) + '. Sent ' + agoText(incoming.sent) + ' (' + fmtTime(incoming.sent) + ').';
+        $('takeover-replace').textContent = state.players.length ? 'This replaces the table on this phone (' + countText(state.players) + '). You can undo it.' : '';
+        $('takeover-replace').classList.toggle('hidden', !state.players.length);
+        openDialog(takeoverDialog);
+      }
+
+      function dropLink() {
+        incoming = null;
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+
+      // This event arrives late, when another link may already have reopened the dialog.
+      takeoverDialog.addEventListener('close', function () { if (!takeoverDialog.open) dropLink(); });
+      $('takeover-cancel').addEventListener('click', function () { closeDialog(takeoverDialog); dropLink(); });
+      $('takeover-confirm').addEventListener('click', function () {
+        syncFromOtherTab();
+        var t = incoming;
+        if (!t) return;
+        commit('Took over a table (' + countText(t.players) + ')', { full: true, takeover: t.id });
+        state.players = t.players;
+        state.buyInUnit = t.buyInUnit;
+        state.settle = t.settle;
+        state.handedOver = null;
+        rememberLink(t.id);
+        badAmounts = {};
+        closeDialog(takeoverDialog);
+        dropLink();
+        render();
+        showToast('You\u2019re tracking this table now', { undo: true });
+      });
+      window.addEventListener('hashchange', readLink);
+
       window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
       // Another tab (either version) changed the table: show its version, or this tab's next save would undo it.
       function syncFromOtherTab() {
@@ -2119,12 +2373,16 @@
           state.redo = [];
           state.view = 'list';
           state.settle = { mode: 'host', hostId: null };
+          state.handedOver = null;
+          state.links = [];
           loadState();
           render();
+          if (state.handedOver) document.querySelectorAll('dialog.sheet[open]').forEach(closeDialog);
           hideToast(); // its Undo button may now point at a different action
           if (settleDialog.open) { renderSettleRows(); updateSettle(); }
           if (cashDialog.open) closeDialog(cashDialog);
           if (removeDialog.open) closeDialog(removeDialog);
+          if (takeoverDialog.open && incoming) askTakeover();
           refreshSeatDialog();
         } finally {
           syncing = false;
@@ -2137,6 +2395,7 @@
 
       loadState();
       render();
+      readLink();
     })();
   </script>
 </body>
